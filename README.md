@@ -39,7 +39,7 @@ En el celular aparecen botones táctiles.
 
 | | Respiración | Arma | Estilo |
 |---|---|---|---|
-| **Sakura** | del Cerezo | Bumeranes rosas | Rápida; su bumerán va y vuelve |
+| **Sakura** | del Cerezo | Bumeranes rosas | Rápida; su bumerán va y vuelve. **Ojos del Bumerán:** ve y escucha desde sus bumeranes, marca a los demonios cercanos (👁, +20% de daño) y avisa con ¡! antes de que ataquen |
 | **Sumiku** | de la Niebla | Katana | Pega más fuerte; su onda de niebla atraviesa |
 | **Shirayuki (Yuki)** | de la Nieve | Naginata | Más vida y alcance; lanza tres esquirlas de hielo |
 

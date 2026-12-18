@@ -145,13 +145,17 @@ const UPGRADES = [
   { id: 'lungs', kanji: '肺', name: 'Pulmones de Fuego', desc: '+25 de Aliento máximo y Aliento lleno.', apply: p => { p.maxBreath += 25; p.breath = p.maxBreath; } },
 ];
 
+// Ojos del Bumerán (poder de Sakura): radio de visión, segundos de marca, daño extra
+const EYE = { r: 190, time: 4.5, dmg: 1.2 };
+let lastMarkSfx = -1;
+
 // ---------------- Protagonistas ----------------
 const CHARS = {
   sakura: {
     id: 'sakura', name: 'Sakura', kanji: '桜', voice: 660, title: 'Mitad demonio, muy leal',
     breath: 'Respiración del Cerezo', weapon: 'boomerang', weaponName: 'Bumeranes rosas',
     forms: ['Bumerán de Pétalos', 'Danza del Cerezo', 'Eclipse de Sakura'],
-    desc: 'Rápida y equilibrada. Su bumerán va y vuelve, golpeando dos veces.',
+    desc: 'Rápida. Ve y escucha desde sus bumeranes: marca a los demonios y la avisa antes de cada ataque.',
     stats: { hp: 100, dmg: 1, speed: 1.05, reach: 1 }, portrait: 'portrait',
     look: { hair1: '#ff9cc9', hair2: '#ffc2df', tip: '#ffe0ef', ribbon: '#ff5fa2', haori: '#f7a3c8', pat: 'hearts', patA: '#e0487f', patB: '#ffffff',
       legs: '#2a1a2a', boots: '#ff5fa2', skirt: '#f06aa8', pleat: '#c94485', top: '#e84d8f', belt: '#1a1018', chain: true, eyeF: '#3aa0ff', eyeB: '#ff4f9a', orn: 'sakura', sleeve: '#f7a3c8' },
@@ -639,6 +643,7 @@ function pickType() {
 
 function damageEnemy(e, dmg, dir, kb, stagger, big = false) {
   if (e.dead) return;
+  if (e.marked > 0) dmg *= EYE.dmg;   // marcado por los Ojos del Bumerán
   dmg = Math.round(dmg);
   e.hp -= dmg; e.flash = 0.12;
   if (e.type !== 'boss') {
@@ -874,7 +879,16 @@ function updateBoss(e, dt, dx, adx, sgn, fr, ds) {
 
 // ---------------- Bucle de actualización ----------------
 function updateWorld(dt) {
-  for (const e of enemies) updateEnemy(e, dt);
+  for (const e of enemies) {
+    const before = e.state;
+    updateEnemy(e, dt);
+    if (e.marked > 0) {
+      e.marked -= dt; e.markIn = Math.max(0, (e.markIn || 0) - dt);
+      // "escucha" que se prepara para atacar: suena un aviso y sale ¡!
+      if (e.state === 'windup' && before !== 'windup') { e.warn = Math.max(0.5, e.timer + 0.15); Sound.sfx.warn(); }
+    }
+    if (e.warn > 0) e.warn -= dt;
+  }
   enemies = enemies.filter(e => !e.dead);
 
   for (const pr of projectiles) {
@@ -898,6 +912,13 @@ function updateWorld(dt) {
         }
       }
       if (Math.random() < 0.9) addParticle(pr.x, pr.y + rand(-8, 8), rand(-30, 30), rand(-30, 30), 0.4, rand(2, 3.2), pick(['#ffb3d6', '#ff8fc4', '#ffffff']), 'petal');
+      // Ojos del Bumerán: Sakura ve y escucha desde sus bumeranes
+      for (const e of enemies) {
+        if (e.dead || Math.hypot(e.x - pr.x, (e.y - e.h / 2) - pr.y) > EYE.r) continue;
+        if (!(e.marked > 0)) { e.markIn = 0.35; if (time - lastMarkSfx > 0.25) { Sound.sfx.mark(); lastMarkSfx = time; } }
+        e.marked = EYE.time;
+        tip('eyes');
+      }
       const box = { x: pr.x - pr.r, y: pr.y - pr.r, w: pr.r * 2, h: pr.r * 2 };
       for (const e of enemies) {
         if (e.dead || e.emerging > 0 || pr.hit.has(e)) continue;
@@ -2223,6 +2244,7 @@ function tipText(id) {
     fury: 'Si golpeas sin parar, los demonios se enfurecen (brillo rojo) y atacan igual. ¡Esquiva!',
     ult: K(`¡Aliento lleno! Pulsa I para la Forma Final: ${c.forms[2]}.`, `¡Aliento lleno! Toca 蝕 para la Forma Final: ${c.forms[2]}.`),
     flower: 'Las flores de glicina que sueltan los demonios te curan.',
+    eyes: 'Sakura ve y escucha desde sus bumeranes: 👁 = recibe más daño · ¡! = va a atacar.',
     boss: 'Akaitsuki avisa antes de atacar: cuando brille, ¡aléjate o esquiva!',
   }[id];
 }
@@ -2358,6 +2380,45 @@ function drawBackStreet() {
 }
 
 // Flechas en el borde de la pantalla para los demonios que no se ven
+function drawEyeMarks() {
+  // círculo de visión alrededor de cada bumerán
+  for (const pr of projectiles) {
+    if (pr.kind !== 'boomerang') continue;
+    const sx = pr.x - cam.x;
+    ctx.save();
+    ctx.strokeStyle = `rgba(255,140,200,${0.18 + Math.sin(time * 10) * 0.06})`; ctx.lineWidth = 2; ctx.setLineDash([6, 8]);
+    ctx.beginPath(); ctx.arc(sx, pr.y, EYE.r, time * 2, time * 2 + TAU); ctx.stroke();
+    ctx.restore();
+  }
+  for (const e of enemies) {
+    if (!(e.marked > 0) && !(e.warn > 0)) continue;
+    const sx = e.x - cam.x;
+    if (sx < -60 || sx > W + 60) continue;
+    const top = e.y - e.h - (e.type === 'boss' ? 30 : 16);
+    ctx.save();
+    if (e.marked > 0) {
+      // ojito rosado encima del demonio (se abre al marcarlo y parpadea al terminar)
+      const open = 1 - (e.markIn || 0) / 0.35, fadeA = e.marked < 1 ? (Math.sin(time * 18) > 0 ? 0.9 : 0.3) : 0.95;
+      ctx.globalAlpha = fadeA; ctx.save(); ctx.translate(sx, top - 8);
+      ctx.fillStyle = '#fff0f7'; ctx.strokeStyle = '#ff5fa2'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.ellipse(0, 0, 11, 6 * open + 0.5, 0, 0, TAU); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#ff3d8f'; ctx.beginPath(); ctx.arc(0, 0, 3.6 * open, 0, TAU); ctx.fill();
+      ctx.restore();
+      // barrita de vida
+      if (e.maxHp && e.type !== 'boss') {
+        ctx.globalAlpha = 0.85; const bw = 36;
+        ctx.fillStyle = 'rgba(0,0,0,0.6)'; ctx.fillRect(sx - bw / 2, top + 2, bw, 4);
+        ctx.fillStyle = '#ff7ab8'; ctx.fillRect(sx - bw / 2, top + 2, bw * clamp(e.hp / e.maxHp, 0, 1), 4);
+      }
+    }
+    if (e.warn > 0) {
+      ctx.globalAlpha = 1; ctx.font = `800 26px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      strokeText('¡!', sx + 20, top - 18 + Math.sin(time * 30) * 2, '#ffe14a', 'rgba(60,0,20,0.9)', 5);
+    }
+    ctx.restore();
+  }
+}
+
 function drawOffscreen() {
   for (const side of [-1, 1]) {
     let n = 0, nearest = 1e9, isBoss = false;
@@ -2371,6 +2432,10 @@ function drawOffscreen() {
     const a = clamp(1 - nearest / 900, 0.35, 1) * (0.75 + Math.sin(time * 8) * 0.25);
     ctx.save(); ctx.globalAlpha = a;
     ctx.fillStyle = isBoss ? '#ff2a2a' : '#ff6a7a';
+    if (enemies.some(e => e.marked > 0 && !e.dead && ((side < 0 && e.x - cam.x < -10) || (side > 0 && e.x - cam.x > W + 10)))) {
+      ctx.fillStyle = '#ff7ab8'; ctx.font = `800 13px ${FONT}`; ctx.textAlign = 'center'; strokeText('👁', x - side * 4, y - 26, '#ffffff', 'rgba(0,0,0,0.7)', 3);
+      ctx.fillStyle = '#ff7ab8';
+    }
     ctx.beginPath(); ctx.moveTo(x + side * 10, y); ctx.lineTo(x - side * 6, y - 13); ctx.lineTo(x - side * 6, y + 13); ctx.closePath(); ctx.fill();
     if (n > 1) { ctx.font = `800 14px ${FONT}`; ctx.textAlign = 'center'; strokeText('×' + n, x - side * 4, y + 30, '#ffd0d6', 'rgba(0,0,0,0.8)', 3); }
     ctx.restore();
@@ -2389,7 +2454,7 @@ function render() {
   drawBackStreet();
   drawGround();
   drawPickups();
-  if (state !== 'title' && state !== 'select') for (const e of enemies) drawEnemy(e);
+  if (state !== 'title' && state !== 'select') { for (const e of enemies) drawEnemy(e); drawEyeMarks(); }
   if (state !== 'select') drawPlayer();
   drawProjectiles();
   drawSlashes();

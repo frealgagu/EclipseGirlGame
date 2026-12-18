@@ -127,6 +127,8 @@ const Sound = (() => {
     // --- Sonidos de la introducción ---
     voice(p) { tone(p * (0.9 + Math.random() * 0.25), 0.055, 'square', 0.03); tone(p * 2, 0.04, 'sine', 0.015); },
     papercut() { noise(0.12, 0.35, 7000, 3000, 2, 'bandpass'); tone(2400, 0.08, 'triangle', 0.05, 1600); tone(500, 0.25, 'square', 0.06, 300, 0.12); },
+    mark() { tone(1760, 0.1, 'sine', 0.035, 2350); },
+    warn() { tone(988, 0.09, 'square', 0.045); tone(988, 0.09, 'square', 0.045, null, 0.12); },
     drip() { tone(1200, 0.12, 'sine', 0.09, 380); },
     sizzle() { noise(1.0, 0.25, 4000, 8000, 0.7, 'highpass'); tone(160, 1.0, 'sawtooth', 0.05, 60); },
     heartbeat() { tone(65, 0.18, 'sine', 0.5, 40); tone(60, 0.2, 'sine', 0.4, 38, 0.24); },
