@@ -45,6 +45,16 @@ En el celular aparecen botones táctiles.
 
 Se elige la cazadora antes de cada partida.
 
+## Menú de programador (secreto)
+
+Pulsa **3 veces a la derecha y luego 3 veces a la izquierda** (→ → → ← ← ←, o con los botones ◀ ▶ del celular mientras juegas). Se abre un menú para probar el juego:
+
+- Invencible y Aliento infinito.
+- Ir directo a cualquier noche (con o sin su historia).
+- Terminar la noche actual o eliminar a todos los demonios.
+- Ver la introducción o la escena final.
+- Cambiar el modo fácil / normal y borrar el progreso guardado.
+
 ## Cómo editar la historia (motor de diálogos)
 
 Todo el guion está en **`js/story.js`**:

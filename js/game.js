@@ -55,7 +55,7 @@ window.addEventListener('keydown', e => {
   Sound.init();
   const k = KEYMAP[e.code];
   if (!k) return;
-  if (!e.repeat) pressed[k] = true;
+  if (!e.repeat) { pressed[k] = true; devCode(k); }
   keys[k] = true;
   e.preventDefault();
 });
@@ -63,13 +63,24 @@ window.addEventListener('keyup', e => { const k = KEYMAP[e.code]; if (k) keys[k]
 window.addEventListener('blur', () => { for (const k in keys) keys[k] = false; if (state === 'play') setPaused(true); });
 document.addEventListener('visibilitychange', () => { if (document.hidden && state === 'play') setPaused(true); });
 
+// Clave secreta: 3 veces a la derecha y 3 veces a la izquierda = menú de programador
+let devSeq = [];
+function devCode(k) {
+  if (k !== 'left' && k !== 'right') { devSeq = []; return; }
+  const now = performance.now();
+  devSeq = devSeq.filter(x => now - x.t < 3000);
+  devSeq.push({ k, t: now });
+  if (devSeq.length > 6) devSeq.shift();
+  if (devSeq.map(x => x.k).join() === 'right,right,right,left,left,left') { devSeq = []; openDev(); }
+}
+
 // Controles táctiles
 const touchEl = document.getElementById('touch');
 const isTouch = ('ontouchstart' in window) || window.matchMedia('(pointer: coarse)').matches;
 // los botones táctiles se muestran al empezar a jugar (ver setState)
 touchEl.querySelectorAll('button').forEach(b => {
   const k = b.dataset.k;
-  const down = e => { e.preventDefault(); Sound.init(); keys[k] = true; pressed[k] = true; b.classList.add('on'); b.setPointerCapture?.(e.pointerId); };
+  const down = e => { e.preventDefault(); Sound.init(); keys[k] = true; pressed[k] = true; devCode(k); b.classList.add('on'); b.setPointerCapture?.(e.pointerId); };
   const up = e => { e.preventDefault(); keys[k] = false; b.classList.remove('on'); };
   b.addEventListener('pointerdown', down);
   b.addEventListener('pointerup', up);
@@ -85,6 +96,7 @@ function toGame(ev) {
 canvas.addEventListener('pointerdown', ev => {
   Sound.init();
   const { x, y } = toGame(ev);
+  if (state === 'dev') { devTap(x, y); return; }
   if (state === 'title') { if ((x >= STORY_BTN.x && x <= STORY_BTN.x + STORY_BTN.w && y >= STORY_BTN.y && y <= STORY_BTN.y + STORY_BTN.h)) startIntro(); else beginFromTitle(); }
   else if (state === 'intro') introAdvance();
   else if (state === 'select' && stateT > 0.3 && modeAt(x, y)) setMode(modeAt(x, y));
@@ -299,7 +311,7 @@ function chooseChar(i) {
 function setState(s) {
   state = s; stateT = 0;
   // Los botones táctiles solo se ven cuando se está jugando (no tapan la portada ni los menús)
-  if (isTouch) touchEl.classList.toggle('hidden', ['title', 'select', 'intro', 'upgrade', 'gameover'].includes(s));
+  if (isTouch) touchEl.classList.toggle('hidden', ['title', 'select', 'intro', 'upgrade', 'gameover', 'dev'].includes(s));
 }
 let pausedFrom = 'play';
 function setPaused(on) {
@@ -570,7 +582,7 @@ function updateEclipse(dt) {
 
 function hurtPlayer(dmg, srcX, src = '?') {
   const p = player;
-  if (p.invuln > 0 || state !== 'play' || p.dead) return;
+  if (p.invuln > 0 || state !== 'play' || p.dead || dev.god) return;
   dmg = Math.round(dmg * (EASY() ? 0.5 : 1));
   p.hp -= dmg; p.invuln = EASY() ? 1.4 : 1.0;
   if (window.__eclipseLog) window.__eclipseLog.push({ t: time, night, src, dmg }); p.hurtT = 0.3;
@@ -1121,11 +1133,15 @@ function update(dt) {
       player.x = cam.x + W / 2; player.facing = 1;
       break;
     case 'play':
+      if (dev.breath) player.breath = player.maxBreath;
       if (pressed.pause) { setPaused(true); break; }
       updatePlay(dt);
       break;
     case 'paused':
       if (pressed.pause || pressed.confirm) setPaused(false);
+      break;
+    case 'dev':
+      updateDev();
       break;
     case 'dawn':
       updateDawn(dt);
@@ -2187,6 +2203,90 @@ function modeAt(x, y) {
   return null;
 }
 
+// ---------------- Menú de programador (clave: → → → ← ← ←) ----------------
+const dev = { god: false, breath: false, night: 1, sel: 0, from: 'title' };
+const inGame = s => ['play', 'paused', 'dawn', 'upgrade'].includes(s);
+function devItems() {
+  const g = inGame(dev.from);
+  return [
+    { label: `Invencible: ${dev.god ? 'SÍ' : 'no'}`, act: () => { dev.god = !dev.god; } },
+    { label: `Aliento infinito: ${dev.breath ? 'SÍ' : 'no'}`, act: () => { dev.breath = !dev.breath; } },
+    { label: `◀  Ir a la noche ${dev.night}  ▶`, night: true, act: () => devGo(dev.night, false) },
+    { label: `Ver la historia y jugar la noche ${dev.night}`, act: () => devGo(dev.night, true) },
+    { label: 'Terminar esta noche (amanecer)', off: !g, act: () => {
+      setState('play');
+      const hadBoss = enemies.some(e => e.type === 'boss' && !e.dead);
+      for (const e of enemies) if (!e.dead) damageEnemy(e, e.hp + 9999, 1, 0, 0, true);
+      if (!isBossNight) nightTimer = 0.01; else if (!hadBoss) beginDawn();
+    } },
+    { label: 'Eliminar a todos los demonios', off: !g, act: () => { setState('play'); for (const e of enemies) if (!e.dead && e.type !== 'boss') damageEnemy(e, e.hp + 9999, 1, 0, 0, true); } },
+    { label: 'Ver la introducción', act: () => playCutscene(STORY.intro, () => setState(inGame(dev.from) ? 'play' : 'title'), 'intro') },
+    { label: 'Ver la escena final', act: () => playCutscene(STORY.final || [], () => setState(inGame(dev.from) ? 'play' : 'title'), 'final') },
+    { label: `Modo: ${EASY() ? 'fácil' : 'normal'}`, act: () => setMode(EASY() ? 'normal' : 'facil') },
+    { label: 'Borrar progreso (récords, consejos, intro vista)', act: () => {
+      for (const k of Object.keys(localStorage)) if (k.startsWith('eclipse_')) localStorage.removeItem(k);
+      tipsSeen.clear(); best = 0; bestNight = 0; addText(player.x, player.y - 100, 'Progreso borrado', '#ffffff', 16);
+    } },
+    { label: 'Cerrar', act: () => closeDev() },
+  ];
+}
+function openDev() {
+  if (state === 'dev' || state === 'intro') return;
+  dev.from = state === 'paused' ? pausedFrom : state;
+  dev.sel = 0;
+  if (inGame(dev.from)) dev.night = night;
+  for (const k in keys) keys[k] = false;
+  Sound.sfx.shimmer();
+  setState('dev');
+}
+function closeDev() { for (const k in keys) keys[k] = false; setState(dev.from === 'paused' ? 'play' : dev.from); }
+function devGo(n, withStory) {
+  if (!inGame(dev.from) || !player || player.dead) startGame();
+  intro = null; enemies = []; projectiles = []; pickups = []; shockwaves = [];
+  if (n >= FINAL_NIGHT + 1) endless = true;
+  if (withStory) beginNight(n); else startNight(n);
+}
+function devRow(i) { return { x: W / 2 - 230, y: 96 + i * 36, w: 460, h: 32 }; }
+function devTap(x, y) {
+  const items = devItems();
+  items.forEach((it, i) => {
+    const r = devRow(i);
+    if (x < r.x || x > r.x + r.w || y < r.y || y > r.y + r.h) return;
+    dev.sel = i;
+    if (it.night && x < r.x + 70) dev.night = Math.max(1, dev.night - 1);
+    else if (it.night && x > r.x + r.w - 70) dev.night = Math.min(30, dev.night + 1);
+    else if (!it.off) { Sound.sfx.select(); it.act(); }
+  });
+}
+function updateDev() {
+  const items = devItems();
+  if (pressed.jump) dev.sel = (dev.sel + items.length - 1) % items.length;
+  if (pressed.focus) dev.sel = (dev.sel + 1) % items.length;
+  const it = items[dev.sel];
+  if (it.night && pressed.left) dev.night = Math.max(1, dev.night - 1);
+  if (it.night && pressed.right) dev.night = Math.min(30, dev.night + 1);
+  if (pressed.pause) { closeDev(); return; }
+  if ((pressed.confirm || pressed.attack) && !it.off) { Sound.sfx.select(); it.act(); }
+}
+function drawDev() {
+  ctx.fillStyle = 'rgba(6,10,20,0.92)'; ctx.fillRect(0, 0, W, H);
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.font = `800 30px ${FONT}`;
+  strokeText('Menú de programador', W / 2, 42, '#9affd0', 'rgba(0,0,0,0.9)', 5);
+  ctx.font = `600 13px ${FONT}`;
+  ctx.fillStyle = '#8fb3a8';
+  ctx.fillText(isTouch ? 'Toca una opción · en la noche, toca ◀ o ▶ para cambiarla' : '↑ ↓ elegir · ← → cambiar la noche · ENTER usar · Esc cerrar', W / 2, 72);
+  devItems().forEach((it, i) => {
+    const r = devRow(i), sel = i === dev.sel;
+    ctx.fillStyle = sel ? 'rgba(80,255,180,0.22)' : 'rgba(255,255,255,0.06)';
+    ctx.fillRect(r.x, r.y, r.w, r.h);
+    if (sel) { ctx.strokeStyle = '#9affd0'; ctx.lineWidth = 2; ctx.strokeRect(r.x, r.y, r.w, r.h); }
+    ctx.font = `700 16px ${FONT}`;
+    ctx.fillStyle = it.off ? '#56606a' : (sel ? '#ffffff' : '#cfe8e0');
+    ctx.fillText(it.label, W / 2, r.y + r.h / 2 + 1);
+  });
+}
+
 function drawPause() {
   ctx.fillStyle = 'rgba(5,2,12,0.6)'; ctx.fillRect(0, 0, W, H);
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
@@ -2470,7 +2570,8 @@ function render() {
   vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,0.55)');
   ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
 
-  if (state === 'title') drawTitle();
+  if (state === 'dev') { drawDev(); }
+  else if (state === 'title') drawTitle();
   else if (state === 'select') drawSelect();
   else {
     if (state === 'play') drawOffscreen();
