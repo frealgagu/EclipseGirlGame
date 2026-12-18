@@ -295,7 +295,7 @@ function chooseChar(i) {
 function setState(s) {
   state = s; stateT = 0;
   // Los botones táctiles solo se ven cuando se está jugando (no tapan la portada ni los menús)
-  if (isTouch) touchEl.classList.toggle('hidden', s === 'title' || s === 'select' || s === 'intro');
+  if (isTouch) touchEl.classList.toggle('hidden', ['title', 'select', 'intro', 'upgrade', 'gameover'].includes(s));
 }
 let pausedFrom = 'play';
 function setPaused(on) {
@@ -2024,7 +2024,7 @@ function drawUpgrade() {
     ctx.fillStyle = sel ? 'rgba(255,210,122,0.9)' : 'rgba(201,179,255,0.5)';
     ctx.fillText(u.kanji, r.x + r.w / 2, r.y + 60 + lift);
     ctx.font = `800 19px ${FONT}`; ctx.fillStyle = '#ffe9b8';
-    ctx.fillText(u.name, r.x + r.w / 2, r.y + 124 + lift);
+    ctx.fillText(u.name, r.x + r.w / 2, r.y + 124 + lift, r.w - 20);
     ctx.font = `600 14px ${FONT}`; ctx.fillStyle = '#d8ccf5';
     wrapText(u.desc, r.x + r.w / 2, r.y + 156 + lift, r.w - 30, 20);
     ctx.font = `700 12px sans-serif`; ctx.fillStyle = '#8f7fb8';
