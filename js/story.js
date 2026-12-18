@@ -147,6 +147,15 @@ window.STORY = {
           ['akaitsuki', '¿Te arde la sangre, pequeña? Únete a mí y nunca más te dolerá.'],
           ['sakura', 'Ahora me acuerdo... la gotita... la cara de mi familia...', 'dolor'],
         ] },
+      // Sakura recuerda lo que de verdad pasó aquella noche (versión demonio del cómic)
+      { scene: 'panel', img: 'r1', bubble: true, shake: true, sfx: [[0.2, 'heartbeat'], [1.0, 'heartbeat']],
+        lines: [['narr', 'Y Sakura recordó lo que de verdad pasó aquella noche...'], ['sakura', '¡Me arde!']] },
+      { scene: 'panel', img: 'r2', bubble: true, sfx: [[0.2, 'transform']],
+        lines: [['chiquita', '¡Está brillando!'], ['narr', 'Le salieron cuernos y garras. Su familia estaba muy asustada.']] },
+      { scene: 'panel', img: 'r3', bubble: true, shake: true, sfx: [[0.2, 'stinger']],
+        lines: [['sakura', '¡Soy yo! ¡Soy Sakura!']] },
+      { scene: 'panel', img: 'r4', bubble: true, sfx: [[0.2, 'roar']],
+        lines: [['narr', 'Aunque era un demonio, se puso delante de su familia... para protegerla.'], ['sakura', '...Los protegeré.']] },
       // Imagen de la forma demonio de Sakura (img/sakura-demonio.jpg)
       { scene: 'panel', img: 'demon', shake: true, dur: 6, sfx: [[0.2, 'transform'], [0.4, 'roar']],
         lines: [

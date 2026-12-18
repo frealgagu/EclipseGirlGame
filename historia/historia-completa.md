@@ -129,6 +129,8 @@ La luna volvió a ponerse roja. Akaitsuki apareció frente a Sakura con una voz 
 
 Sakura sintió un mareo… y **empezó a recordar**: la gotita, la sombra del demonio, la cara asustada de su familia.
 
+Recordó **lo que de verdad pasó**: aquella noche le salieron cuernos y garras, y su familia estaba aterrada… pero ella, aun siendo un demonio, se puso delante de ellos para **protegerlos**. *(Imágenes: `img/recuerdo-*.jpg`.)*
+
 > **Sakura:** Ahora me acuerdo… Me ardía… pero era yo. ¡Soy Sakura! ¡Y nunca seré tuya!
 
 Entonces llegaron los **Kirigaya**, la familia de Sumiku, y vieron los ojos de demonio de Sakura. La mamá de Sumiku levantó su espada.

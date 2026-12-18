@@ -108,6 +108,7 @@ canvas.addEventListener('pointermove', ev => {
 const IMG = {};
 for (const [k, src] of [['trio', 'img/trio.jpg'], ['portrait', 'img/sakura-portrait.png'], ['kimono', 'img/sakura-kimono.jpg'], ['portrait_sumiku', 'img/sumiku-portrait.png'], ['portrait_yuki', 'img/yuki-portrait.png'],
   ['p1', 'img/comic-p1.jpg'], ['p2', 'img/comic-p2.jpg'], ['p3', 'img/comic-p3.jpg'], ['p4', 'img/comic-p4.jpg'], ['demon', 'img/sakura-demonio.jpg'],
+  ['r1', 'img/recuerdo-arde.jpg'], ['r2', 'img/recuerdo-brilla.jpg'], ['r3', 'img/recuerdo-soyyo.jpg'], ['r4', 'img/recuerdo-protejo.jpg'],
   ['m1', 'img/comic2-arde.jpg'], ['m2', 'img/comic2-brilla.jpg'], ['m3', 'img/comic2-soyyo.jpg'],
   ['f1', 'img/comic-fin-sola.jpg'], ['f2', 'img/comic-fin-abrazo.jpg'], ['f3', 'img/comic-fin-fuerza.jpg'], ['f4', 'img/comic-fin-gracias.jpg']]) {
   const im = new Image(); im.src = src; IMG[k] = im;
