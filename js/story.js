@@ -22,6 +22,20 @@ window.STORY = {
     todos:  { name: 'Todos',  color: '#ffffff', pitch: 380 },
   },
 
+  // Fichas de las protagonistas (para próximas historias y personajes jugables)
+  characters: {
+    sakura: {
+      name: 'Sakura',
+      look: 'Pelo largo, esponjoso y rosado como algodón de azúcar. Un ojo azul y el otro rosado. Siempre de rosa. Bumeranes rosas.',
+      story: 'Una gotita de sangre de demonio cayó en un cortecito de su dedo y la convirtió en mitad demonio. No recuerda lo que pasó.',
+    },
+    sumiku: {
+      name: 'Sumiku', // pendiente de confirmar el nombre
+      story: 'Toda su familia era de cazadores de demonios y estaba muy en contra de ellos, porque los demonios hacían mucho mal. '
+           + 'Ella decidió ser cazadora también, pero sin dejar de ser quien es por dentro. Por eso es tan feliz.',
+    },
+  },
+
   intro: [
     { scene: 'title', dur: 4.5, sfx: [[0.2, 'gong']], lines: [] },
 
