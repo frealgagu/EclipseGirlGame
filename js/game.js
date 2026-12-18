@@ -2058,6 +2058,49 @@ function drawPerson(x, y, s, o, t) {
   ctx.restore();
 }
 
+// Sombra del demonio que sale de la hojita del techo
+function drawDemonShadow(t) {
+  const a = clamp(t / 1.5, 0, 1);
+  ctx.save();
+  ctx.globalAlpha = a * 0.85;
+  // humo que baja desde la hoja
+  ctx.fillStyle = '#12020a';
+  ctx.beginPath(); ctx.moveTo(545, 60); ctx.quadraticCurveTo(470 + Math.sin(t * 2) * 10, 120, 480, 170); ctx.lineTo(520, 170); ctx.quadraticCurveTo(560, 110, 575, 60); ctx.fill();
+  // cuerpo y cabeza
+  const by = 150 + Math.sin(t * 1.5) * 4;
+  const g = ctx.createRadialGradient(480, by, 10, 480, by, 170);
+  g.addColorStop(0, 'rgba(40,0,20,0.95)'); g.addColorStop(0.7, 'rgba(25,0,15,0.8)'); g.addColorStop(1, 'rgba(20,0,10,0)');
+  ctx.fillStyle = g; ctx.beginPath(); ctx.ellipse(480, by + 10, 170, 120, 0, 0, TAU); ctx.fill();
+  ctx.fillStyle = '#1a0410';
+  ctx.beginPath(); ctx.ellipse(480, by - 40, 48, 44, 0, 0, TAU); ctx.fill();
+  // cuernos
+  ctx.beginPath(); ctx.moveTo(450, by - 70); ctx.quadraticCurveTo(420, by - 120, 440, by - 140); ctx.quadraticCurveTo(445, by - 105, 468, by - 80); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(510, by - 70); ctx.quadraticCurveTo(540, by - 120, 520, by - 140); ctx.quadraticCurveTo(515, by - 105, 492, by - 80); ctx.fill();
+  // garras sobre Sakura
+  ctx.strokeStyle = '#1a0410'; ctx.lineWidth = 14; ctx.lineCap = 'round';
+  for (const sd of [-1, 1]) {
+    const hx = 480 + sd * (70 + Math.sin(t * 3) * 6), hy = 215 + Math.cos(t * 3) * 6;
+    line(480 + sd * 60, by, hx, hy);
+    ctx.lineWidth = 4;
+    for (let i = -1; i <= 1; i++) line(hx, hy, hx + sd * i * 8 - sd * 4, hy + 22);
+    ctx.lineWidth = 14;
+  }
+  // ojos rojos
+  ctx.globalAlpha = a;
+  ctx.globalCompositeOperation = 'lighter';
+  for (const ex of [462, 498]) {
+    const eg = ctx.createRadialGradient(ex, by - 42, 1, ex, by - 42, 22);
+    eg.addColorStop(0, 'rgba(255,40,40,0.9)'); eg.addColorStop(1, 'rgba(255,0,0,0)');
+    ctx.fillStyle = eg; circle(ex, by - 42, 22);
+  }
+  ctx.globalCompositeOperation = 'source-over';
+  ctx.fillStyle = '#ff3030'; ctx.fillRect(452, by - 44, 18, 4); ctx.fillRect(490, by - 44, 18, 4);
+  // sonrisa
+  ctx.strokeStyle = '#ff6060'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.arc(480, by - 28, 16, 0.2, Math.PI - 0.2); ctx.stroke();
+  ctx.restore();
+}
+
 function introPetals(t, n = 30, cols = ['#ffb3d6', '#ffd6ea', '#ff8fc4']) {
   for (let i = 0; i < n; i++) {
     const x = (i * 137 + t * (30 + (i % 5) * 8)) % (W + 40) - 20;
@@ -2288,6 +2331,7 @@ const SCENES = {
     const look = mode !== 'eat', tr = mode === 'transform';
     const leafGlow = mode === 'eat' ? 0.15 : 0.6 + Math.sin(t * 5) * 0.3;
     drawLeaf(560, 52, 1.4, t, leafGlow);
+    if (shot.demon) drawDemonShadow(t);
     const fam = (o, extra) => ({ ...o, lookUp: look && !tr, ...extra });
     drawPerson(240, 372, 1.55, fam(FAMILY.mama, tr ? { expr: 'shock', stand: 6 } : {}), t);
     drawPerson(360, 372, 1.5, fam(FAMILY.mayor, tr ? { expr: 'shock', tremble: true } : {}), t);
@@ -2388,6 +2432,30 @@ const SCENES = {
         ctx.fillStyle = g; circle(x, H / 2, 160);
       }
       ctx.restore();
+    }
+  },
+  wake(t) {
+    roomBg(t);
+    // cama
+    ctx.fillStyle = '#d9508f'; ctx.fillRect(180, 360, 600, 120);
+    ctx.fillStyle = '#ffb3d6'; ctx.fillRect(180, 350, 600, 24);
+    drawPerson(480, 400, 1.9, { ...SAKURA_LOOK, noHands: true, expr: t < 3.2 ? 'tired' : 'normal' }, t);
+    ctx.fillStyle = '#ff8fc4'; ctx.fillRect(160, 390, 640, 110);
+    for (let i = 0; i < 6; i++) drawBlossom(210 + i * 110, 440 + (i % 2) * 20, 12, '#ffd6ea');
+    // signos de interrogación
+    if (t > 3.2) {
+      ctx.textAlign = 'center'; ctx.font = `800 44px ${FONT}`;
+      [[560, 200, 0], [600, 160, 0.6], [400, 180, 1.2]].forEach(([x, y, d]) => {
+        if (t > 3.2 + d) { ctx.globalAlpha = clamp((t - 3.2 - d) / 0.4, 0, 1); strokeText('?', x, y + Math.sin(t * 3 + d) * 6, '#ffffff', '#3a2030', 5); }
+      });
+      ctx.globalAlpha = 1;
+    }
+    // párpados que se abren
+    const k = clamp(t / 2.5, 0, 1), lid = (1 - easeOut(k)) * H / 2;
+    if (lid > 1) {
+      ctx.fillStyle = '#000';
+      ctx.beginPath(); ctx.ellipse(W / 2, 0, W * 0.8, lid + 10, 0, 0, TAU); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(W / 2, H, W * 0.8, lid + 10, 0, 0, TAU); ctx.fill();
     }
   },
   leaf(t) {

@@ -5,13 +5,14 @@
 //  - speakers: quién habla, color del nombre y tono de su "voz" (Hz).
 //  - intro: lista de planos. Cada plano tiene:
 //      scene: dibujo de fondo (ver SCENES en game.js):
-//             title, black, panel, room, cut, dinner, drop, burn, eyes, faint, leaf, card
+//             title, black, panel, room, cut, dinner, drop, burn, eyes, faint, wake, leaf, card
 //      img:   para scene 'panel', el recuadro del cómic (p1, p2, p3, p4 → img/comic-pN.jpg)
 //      bubble: true = el diálogo ya va en el globo del cómic (solo se oye la voz)
 //      dur:   duración en segundos
 //      lines: [segundo, quién, texto]   ('narr' = narrador)
 //      sfx:   [segundo, sonido]         (ver Sound.sfx en audio.js)
 //      mode:  variante de la escena 'dinner': eat, look, transform
+//      demon: true = en 'dinner' aparece la sombra del demonio
 // ============================================================
 window.STORY = {
   speakers: {
@@ -79,6 +80,14 @@ window.STORY = {
       sfx: [[0.2, 'transform']],
       lines: [[0.4, 'narr', 'Y Sakura se empezó a transformar, ahí mismo, delante de toda su familia.']] },
 
+    // La familia ve al demonio que está transformando a Sakura
+    { scene: 'dinner', mode: 'transform', demon: true, dur: 8,
+      sfx: [[0.3, 'roar'], [4.2, 'stinger']],
+      lines: [
+        [0.6, 'narr', 'Y de la hojita salió la sombra de un demonio... ¡y TODA la familia la vio!'],
+        [4.4, 'todos', '¡Un demonio! ¡Un demonio está transformando a Sakura!'],
+      ] },
+
     // Recuadro 4: Sakura transformada y la familia espantada
     { scene: 'panel', img: 'p4', bubble: true, shake: true, dur: 6,
       sfx: [[0.2, 'stinger']],
@@ -96,7 +105,16 @@ window.STORY = {
       sfx: [[0.3, 'heartbeat'], [1.3, 'heartbeat'], [2.6, 'heartbeat']],
       lines: [
         [0.4, 'narr', 'Y entonces, todo se puso oscuro. Sakura cayó inconsciente.'],
-        [4.2, 'todos', '¿Sakura...? ¿Nuestra Sakura... es un demonio?'],
+        [4.2, 'todos', '¡Sakura! ¡Despierta, Sakura!'],
+      ] },
+
+    // Sakura despierta y no sabe qué pasó
+    { scene: 'wake', dur: 10,
+      sfx: [[0.5, 'heartbeat']],
+      lines: [
+        [0.8, 'narr', 'Más tarde, Sakura abrió los ojos...'],
+        [3.4, 'sakura', '¿Eh...? ¿Qué... qué pasó?'],
+        [6.4, 'sakura', 'No me acuerdo de nada...'],
       ] },
 
     { scene: 'leaf', dur: 6,
