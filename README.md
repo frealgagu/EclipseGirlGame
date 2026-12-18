@@ -27,21 +27,58 @@ En el celular aparecen botones táctiles.
 - Después de cada noche eliges una mejora.
 - Golpea los orbes de sangre para desviarlos y recoge flores de glicina para curarte.
 
-## Cómo editar la historia
+## Las cazadoras
 
-Todo el guion de la introducción está en **`js/story.js`**. Cada plano tiene una escena, una duración y las líneas de diálogo:
+| | Respiración | Arma | Estilo |
+|---|---|---|---|
+| **Sakura** | del Cerezo | Bumeranes rosas | Rápida; su bumerán va y vuelve |
+| **Sumiku** | de la Niebla | Katana | Pega más fuerte; su onda de niebla atraviesa |
+| **Yuki** | de la Nieve | Naginata | Más vida y alcance; lanza tres esquirlas de hielo |
+
+Se elige la cazadora antes de cada partida.
+
+## Cómo editar la historia (motor de diálogos)
+
+Todo el guion está en **`js/story.js`**:
+
+- `intro`: la introducción, “Sakura: La Sangre del Demonio”.
+- `between`: diálogos que aparecen **antes de cada noche** (1, 2, 3…).
+- `characters`: fichas de las protagonistas y sus imágenes.
+
+### Escribir una escena de diálogo
 
 ```js
-{ scene: 'panel', img: 'p1', bubble: true, dur: 8,
+{ scene: 'talk', bg: 'noche',
+  chars: [{ id: 'heroina', pos: 'izq', expr: 'normal' }, { id: 'mama', pos: 'der' }],
   lines: [
-    [0.4, 'narr', 'Sakura estaba en su cuarto, estudiando...'],
-    [4.0, 'sakura', 'Esta tarea es muy cansada...'],
+    ['mama', 'Hija, vas a comer.'],
+    ['heroina', '¡Ya voy, mamá!', 'feliz'],
   ] },
 ```
 
-- Para cambiar lo que dicen los personajes, basta con editar los textos.
-- Para añadir un personaje nuevo, agrégalo en `speakers` con su nombre, su color y el tono de su voz.
-- Los dibujos del cómic están en `img/` (`comic-p1.jpg` … `comic-p4.jpg`).
+- **Quién habla:** `heroina` (la cazadora elegida), `sakura`, `sumiku`, `yuki`, `mama`, `papa`, `mayor`, `chiquita`, `akaitsuki` o `narr` (narrador).
+- **Gestos:** `normal`, `feliz`, `triste`, `enojada`, `sorpresa`, `cansada`, `dolor`, `brillo`. El tercer dato de cada línea cambia el gesto de quien habla.
+- **Posiciones:** `izq`, `centro`, `der`.
+- **Fondos:** `noche`, `luna roja`, `cuarto`, `comedor`, `negro` o una imagen propia (`'img/fondos/templo.jpg'`).
+- No hace falta poner tiempos: el juego calcula cuánto dura cada línea. Con ENTER se avanza.
+
+### Bases anime propias (imágenes)
+
+Cada personaje se dibuja con código, pero se puede reemplazar por **imágenes propias**. Basta con guardar un PNG con fondo transparente por cada gesto y anotarlo en su ficha de `characters`:
+
+```js
+sakura: {
+  images: {
+    normal: 'img/personajes/sakura/normal.png',
+    feliz: 'img/personajes/sakura/feliz.png',
+    enojada: 'img/personajes/sakura/enojada.png',
+  },
+}
+```
+
+Si falta la imagen de un gesto, se usa `normal`. Si no hay ninguna imagen, se usa el dibujo hecho con código. Así se pueden ir cambiando los dibujos poco a poco sin tocar el juego.
+
+Para la introducción también se pueden usar recuadros de cómic completos (`scene: 'panel'`, como `img/comic-p1.jpg`).
 
 ## Publicar en GitHub Pages
 

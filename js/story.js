@@ -5,7 +5,7 @@
 //  - speakers: quién habla, color del nombre y tono de su "voz" (Hz).
 //  - intro: lista de planos. Cada plano tiene:
 //      scene: dibujo de fondo (ver SCENES en game.js):
-//             title, black, panel, room, cut, dinner, drop, burn, eyes, faint, wake, leaf, card
+//             title, black, panel, room, cut, dinner, drop, burn, eyes, faint, wake, paper, leaf, card
 //      img:   para scene 'panel', el recuadro del cómic (p1, p2, p3, p4 → img/comic-pN.jpg)
 //      bubble: true = el diálogo ya va en el globo del cómic (solo se oye la voz)
 //      dur:   duración en segundos
@@ -20,6 +20,11 @@ window.STORY = {
     mama:   { name: 'Mamá',   color: '#ffc9a8', pitch: 480 },
     sakura: { name: 'Sakura', color: '#ff9ccf', pitch: 660 },
     todos:  { name: 'Todos',  color: '#ffffff', pitch: 380 },
+    papa:   { name: 'Papá',   color: '#a8d4ff', pitch: 200 },
+    mayor:  { name: 'Hermana mayor', color: '#c9a8ff', pitch: 560 },
+    chiquita: { name: 'Hermanita', color: '#fff0a0', pitch: 900 },
+    akaitsuki: { name: 'Akaitsuki', color: '#ff5a5a', pitch: 110 },
+    // 'heroina' = la cazadora que eligió quien juega (Sakura, Sumiku o Yuki)
   },
 
   // Fichas de las protagonistas (para próximas historias y personajes jugables)
@@ -28,12 +33,18 @@ window.STORY = {
       name: 'Sakura',
       look: 'Pelo largo, esponjoso y rosado como algodón de azúcar. Un ojo azul y el otro rosado. Siempre de rosa. Bumeranes rosas.',
       portrait: 'img/sakura-portrait.png',
+      // Bases anime propias (PNG con fondo transparente). Ejemplo:
+      // images: { normal: 'img/personajes/sakura/normal.png', feliz: 'img/personajes/sakura/feliz.png' },
+      images: {},
       story: 'Una gotita de sangre de demonio cayó en un cortecito de su dedo y la convirtió en mitad demonio. No recuerda lo que pasó.',
     },
     sumiku: {
       name: 'Sumiku',
       look: 'Pelo negro largo. Kimono azul oscuro con copos de nieve. Adorno de copo de nieve en el pelo. Ojos gris azulado.',
       portrait: 'img/sumiku-portrait.png',
+      // Bases anime propias (PNG con fondo transparente). Ejemplo:
+      // images: { normal: 'img/personajes/sumiku/normal.png', feliz: 'img/personajes/sumiku/feliz.png' },
+      images: {},
       story: 'Toda su familia era de cazadores de demonios y estaba muy en contra de ellos, porque los demonios hacían mucho mal. '
            + 'Ella decidió ser cazadora también, pero sin dejar de ser quien es por dentro. Por eso es tan feliz.',
     },
@@ -41,8 +52,48 @@ window.STORY = {
       name: 'Yuki',
       look: 'Pelo negro largo con mechas azules. Kimono celeste y blanco. Adorno plateado en el pelo. Ojos azules.',
       portrait: 'img/yuki-portrait.png',
+      // Bases anime propias (PNG con fondo transparente). Ejemplo:
+      // images: { normal: 'img/personajes/yuki/normal.png', feliz: 'img/personajes/yuki/feliz.png' },
+      images: {},
       story: 'Es muy seria, porque un demonio le hizo algo a su familia. (Historia en construcción: que sea distinta a la de Sakura.)',
     },
+  },
+
+  // ==========================================================
+  //  DIÁLOGOS ENTRE NOCHES
+  //  Se muestran antes de empezar la noche indicada.
+  //  scene 'talk': escena de diálogo con fondo y personajes.
+  //    bg:    'noche', 'luna roja', 'cuarto', 'comedor', 'negro' o una imagen ('img/fondos/templo.jpg')
+  //    chars: personajes en escena: { id, pos: 'izq' | 'centro' | 'der', expr: gesto inicial }
+  //    lines: ['quién', 'texto', 'gesto']   (el gesto es opcional)
+  //  Gestos: normal, feliz, triste, enojada, sorpresa, cansada, dolor, brillo
+  // ==========================================================
+  between: {
+    1: [
+      { scene: 'talk', bg: 'noche', chars: [{ id: 'heroina', pos: 'centro', expr: 'normal' }],
+        lines: [
+          ['narr', 'Esa noche, la luna se oscureció...'],
+          ['heroina', 'Ya llegan los demonios...', 'sorpresa'],
+          ['heroina', '¡No dejaré que ninguno se acerque! ¡Resistiré hasta el amanecer!', 'enojada'],
+        ] },
+    ],
+    2: [
+      { scene: 'talk', bg: 'noche', chars: [{ id: 'heroina', pos: 'centro', expr: 'cansada' }],
+        lines: [
+          ['heroina', 'Uff... sobreviví a la primera noche.'],
+          ['heroina', 'Pero esto apenas comienza. ¡Vamos!', 'feliz'],
+        ] },
+    ],
+    3: [
+      { scene: 'talk', bg: 'luna roja', sfx: [[0.3, 'roar']],
+        chars: [{ id: 'heroina', pos: 'izq', expr: 'sorpresa' }, { id: 'akaitsuki', pos: 'der' }],
+        lines: [
+          ['akaitsuki', 'Je, je... ¿Tú eres la cazadora de la que todos hablan?'],
+          ['heroina', '¿Quién eres tú?', 'sorpresa'],
+          ['akaitsuki', 'Soy Akaitsuki, el Demonio de la Luna Carmesí.'],
+          ['heroina', '¡No te tengo miedo!', 'enojada'],
+        ] },
+    ],
   },
 
   intro: [
@@ -140,9 +191,16 @@ window.STORY = {
         [6.4, 'sakura', 'No me acuerdo de nada...'],
       ] },
 
-    { scene: 'leaf', dur: 6,
-      sfx: [[0.4, 'shimmer'], [2.4, 'shimmer']],
-      lines: [[0.5, 'narr', 'Y la hojita del techo empezó a brillar otra vez...']] },
+    // Final: la hoja de la tarea (la del cortecito) vuelve a brillar
+    { scene: 'paper', dur: 6.5,
+      sfx: [[0.4, 'shimmer'], [2.6, 'shimmer']],
+      lines: [[0.5, 'narr', 'Y en su escritorio, la hoja de la tarea con la que se cortó empezó a brillar...']] },
+
+    { scene: 'black', dur: 7,
+      lines: [
+        [0.4, 'narr', 'Sakura nunca recordó lo que pasó esa noche...'],
+        [3.6, 'narr', '...y por eso, desde entonces, se volvió más seria.'],
+      ] },
 
     { scene: 'card', dur: 5, sfx: [[0.3, 'gong']], lines: [] },
   ],
