@@ -10,6 +10,25 @@ Cada bloque gris es un prompt **listo para copiar y pegar** en Gemini (en GitHub
 
 ---
 
+## Capítulo 1 · La sangre del demonio (página 1 del cómic, corregida)
+
+La página 1 que ya hicieron quedó preciosa, pero en el **recuadro 4** la familia no es la de la historia: salieron un chico y un niño en pijama. En la historia son **mamá, papá, hermana mayor y hermanita con su peluche**. Si quieren corregirlo, pidan solo ese recuadro otra vez:
+
+### 1.4 Sakura se transforma delante de su familia
+
+📎 Adjuntar: `estilo-comic-pagina-1.jpg` (y decir: "mismo estilo y misma Sakura que en esta imagen")
+
+```
+Ilustración anime de alta calidad, estilo manga shōjo moderno a color, muy detallada, colores suaves y brillantes, iluminación mágica. Ropa recatada, apta para todo público. Formato vertical 4:5.
+
+Sakura: chica anime de 14 años, pelo rosado muy largo y esponjoso como algodón de azúcar, ojo DERECHO azul y ojo IZQUIERDO rosado, suéter blanco de casa.
+La familia de Sakura: mamá (pelo castaño en moño, suéter lila y delantal de flores), papá (pelo negro corto, camisa azul y corbata roja), hermana mayor (17 años, pelo morado largo, suéter morado) y hermanita (6 años, dos coletas castañas, vestido amarillo, abraza un osito café).
+
+Escena: en el comedor de su casa, de noche, junto a la mesa servida, Sakura se está transformando: el pelo rosado flota como si hubiera viento, sus ojos brillan muchísimo, le salen marquitas rosadas brillantes con forma de flor en los brazos y la rodean remolinos de luz rosada y pétalos. Detrás, en el techo, se ve la sombra oscura de un demonio con ojos rojos. Toda la familia mira asustada: la mamá se tapa la boca, el papá se levanta de la silla, la hermana mayor se queda espantada y la hermanita abraza fuerte su osito. Globos de diálogo con el texto: "¡¿Eh?!" y "¡¿Qué es eso?!".
+```
+
+---
+
 ## Capítulo 2 · La noche del eclipse
 
 ### 2.1 El eclipse sobre el pueblo

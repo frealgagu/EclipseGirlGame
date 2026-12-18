@@ -17,6 +17,10 @@ arte/
 └── referencias/             ← imágenes base para adjuntar en Gemini
 ```
 
+## ¿Gemini o Meta AI?
+
+Los prompts sirven igual en **Gemini** y en **Meta AI** (el de WhatsApp, que ya usaron para la página 1 del cómic). En Meta AI también se pueden **adjuntar las imágenes de referencia** con el clip 📎 antes de pegar el prompt.
+
 ## Cómo se usa (paso a paso)
 
 1. Abre **Gemini** y pide crear una imagen.
