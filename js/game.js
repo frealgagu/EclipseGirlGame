@@ -66,7 +66,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden && sta
 // Controles táctiles
 const touchEl = document.getElementById('touch');
 const isTouch = ('ontouchstart' in window) || window.matchMedia('(pointer: coarse)').matches;
-if (isTouch) touchEl.classList.remove('hidden');
+// los botones táctiles se muestran al empezar a jugar (ver setState)
 touchEl.querySelectorAll('button').forEach(b => {
   const k = b.dataset.k;
   const down = e => { e.preventDefault(); Sound.init(); keys[k] = true; pressed[k] = true; b.classList.add('on'); b.setPointerCapture?.(e.pointerId); };
@@ -292,7 +292,11 @@ function chooseChar(i) {
   startGame();
 }
 
-function setState(s) { state = s; stateT = 0; }
+function setState(s) {
+  state = s; stateT = 0;
+  // Los botones táctiles solo se ven cuando se está jugando (no tapan la portada ni los menús)
+  if (isTouch) touchEl.classList.toggle('hidden', s === 'title' || s === 'select' || s === 'intro');
+}
 let pausedFrom = 'play';
 function setPaused(on) {
   if (on && state === 'play') { pausedFrom = state; setState('paused'); }
