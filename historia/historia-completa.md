@@ -172,6 +172,15 @@ Shirayuki miró el cielo naranja y pensó en su familia y en su mejor amiga.
 
 La familia de Sumiku se acercó a Sakura y le hizo una reverencia: *"Hoy aprendimos algo. Gracias, Sakura."*
 
+Esa mañana, Sakura volvió a casa y le contó todo a su familia. Todos la abrazaron. *(Ya hay imágenes de esta parte: `arte/referencias/estilo-comic-pagina-final.jpg`.)*
+
+> **Mamá:** ¡Estamos contigo!
+> **Papá:** ¡Siempre serás nuestra niña!
+> **Hermanita:** ¡Hermana!
+> **Sakura:** ¡Ya no estoy sola…! Esta luz… ¡es mi fuerza! ¡No me rendiré!
+> **Sakura:** ¡Gracias por estar siempre conmigo!
+> **Todos:** Te amamos.
+
 Y Sakura, después de mucho tiempo, **volvió a sonreír**.
 
 Pero en la oscuridad, entre las sombras, una pequeña chispa roja escapó…

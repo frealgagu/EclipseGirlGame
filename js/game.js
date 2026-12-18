@@ -107,7 +107,9 @@ canvas.addEventListener('pointermove', ev => {
 // ---------------- Imágenes ----------------
 const IMG = {};
 for (const [k, src] of [['trio', 'img/trio.jpg'], ['portrait', 'img/sakura-portrait.png'], ['kimono', 'img/sakura-kimono.jpg'], ['portrait_sumiku', 'img/sumiku-portrait.png'], ['portrait_yuki', 'img/yuki-portrait.png'],
-  ['p1', 'img/comic-p1.jpg'], ['p2', 'img/comic-p2.jpg'], ['p3', 'img/comic-p3.jpg'], ['p4', 'img/comic-p4.jpg'], ['demon', 'img/sakura-demonio.jpg']]) {
+  ['p1', 'img/comic-p1.jpg'], ['p2', 'img/comic-p2.jpg'], ['p3', 'img/comic-p3.jpg'], ['p4', 'img/comic-p4.jpg'], ['demon', 'img/sakura-demonio.jpg'],
+  ['m1', 'img/comic2-arde.jpg'], ['m2', 'img/comic2-brilla.jpg'], ['m3', 'img/comic2-soyyo.jpg'],
+  ['f1', 'img/comic-fin-sola.jpg'], ['f2', 'img/comic-fin-abrazo.jpg'], ['f3', 'img/comic-fin-fuerza.jpg'], ['f4', 'img/comic-fin-gracias.jpg']]) {
   const im = new Image(); im.src = src; IMG[k] = im;
 }
 const imgReady = im => im && im.complete && im.naturalWidth > 0;
@@ -3286,10 +3288,12 @@ function drawIntro() {
         ctx.font = `700 18px ${FONT}`;
         const bw = Math.min(820, ctx.measureText(ln[2]).width + 50), bx = W / 2 - bw / 2;
         const lines2 = ctx.measureText(ln[2]).width > 770 ? 2 : 1;
-        ctx.fillStyle = 'rgba(255,248,236,0.94)'; ctx.fillRect(bx, 44, bw, 24 + lines2 * 24);
-        ctx.strokeStyle = '#3a2030'; ctx.lineWidth = 2; ctx.strokeRect(bx, 44, bw, 24 + lines2 * 24);
+        // En los recuadros del cómic, la narración va abajo para no tapar los globos
+        const cy = shot.bubble ? H - 54 - (24 + lines2 * 24) : 44;
+        ctx.fillStyle = 'rgba(255,248,236,0.94)'; ctx.fillRect(bx, cy, bw, 24 + lines2 * 24);
+        ctx.strokeStyle = '#3a2030'; ctx.lineWidth = 2; ctx.strokeRect(bx, cy, bw, 24 + lines2 * 24);
         ctx.fillStyle = '#3a2030'; ctx.textAlign = lines2 > 1 ? 'left' : 'center';
-        if (lines2 > 1) wrapText(text, bx + 25, 68, bw - 50, 24); else ctx.fillText(text, W / 2, 68);
+        if (lines2 > 1) wrapText(text, bx + 25, cy + 24, bw - 50, 24); else ctx.fillText(text, W / 2, cy + 24);
       }
     } else if (!shot.bubble) {
       const bx = 90, by = H - 140, bw = W - 180, bh = 92;

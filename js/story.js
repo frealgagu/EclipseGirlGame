@@ -208,6 +208,19 @@ window.STORY = {
         ['yuki', 'Sí. Lo que importa es lo que llevas dentro.', 'feliz'],
         ['narr', 'Y Sakura, después de mucho tiempo, volvió a sonreír.', { sakura: 'feliz' }],
       ] },
+    // Página final del cómic: Sakura vuelve a casa y su familia la abraza
+    { scene: 'panel', img: 'f2', bubble: true,
+      lines: [
+        ['narr', 'Esa mañana, Sakura volvió a casa y le contó todo a su familia.'],
+        ['mama', '¡Estamos contigo!'],
+        ['papa', '¡Siempre serás nuestra niña!'],
+        ['chiquita', '¡Hermana!'],
+      ] },
+    { scene: 'panel', img: 'f1', bubble: true, lines: [['sakura', '¡Ya no estoy sola...!']] },
+    { scene: 'panel', img: 'f3', bubble: true, sfx: [[0.3, 'shimmer']],
+      lines: [['sakura', 'Esta luz... ¡es mi fuerza!'], ['sakura', '¡No me rendiré!']] },
+    { scene: 'panel', img: 'f4', bubble: true,
+      lines: [['sakura', '¡Gracias por estar siempre conmigo!'], ['todos', 'Te amamos.']] },
     { scene: 'black', sfx: [[0.5, 'roar']],
       lines: [
         ['narr', 'Pero entre las sombras, una pequeña chispa roja escapó...'],
@@ -263,16 +276,21 @@ window.STORY = {
         [4.6, 'narr', '...¡y cayó justo, justo en su cortecito!'],
       ] },
 
-    { scene: 'burn', dur: 8.5,
+    // Página 2 del cómic: "¡Me arde!"
+    { scene: 'panel', img: 'm1', bubble: true, shake: true, dur: 8.5,
       sfx: [[0.2, 'heartbeat'], [1.2, 'heartbeat'], [2.1, 'heartbeat'], [3.0, 'heartbeat'], [3.8, 'heartbeat']],
       lines: [
         [0.4, 'sakura', '¡Ay! ¡Me arde! ¡Me arde!'],
         [3.6, 'narr', 'Esa gotita era sangre de demonio. Había quedado escondida en el techo desde hace muchos años.'],
       ] },
 
-    { scene: 'dinner', mode: 'transform', dur: 6.5,
+    // Página 2 del cómic: se empieza a transformar
+    { scene: 'panel', img: 'm2', bubble: true, dur: 7.5,
       sfx: [[0.2, 'transform']],
-      lines: [[0.4, 'narr', 'Y Sakura se empezó a transformar, ahí mismo, delante de toda su familia.']] },
+      lines: [
+        [0.4, 'narr', 'Y Sakura se empezó a transformar, ahí mismo, delante de toda su familia.'],
+        [4.2, 'todos', '¡¿Eh?! ¡Está brillando!'],
+      ] },
 
     // La familia ve al demonio que está transformando a Sakura
     { scene: 'dinner', mode: 'transform', demon: true, dur: 8,
@@ -287,11 +305,12 @@ window.STORY = {
       sfx: [[0.2, 'stinger']],
       lines: [[0.6, 'todos', '¡¿Eh?! ¡¿Qué es eso?!']] },
 
-    { scene: 'eyes', dur: 8.5,
+    // Página 2 del cómic: "¡Soy yo! ¡Soy Sakura!"
+    { scene: 'panel', img: 'm3', bubble: true, dur: 8,
       sfx: [[1.8, 'heartbeat'], [2.8, 'heartbeat']],
       lines: [
         [0.4, 'todos', '¡¡SAKURA!!'],
-        [2.6, 'sakura', 'Me arde... pero soy yo... soy Sakura...'],
+        [2.6, 'sakura', 'Me arde... ¡pero soy yo! ¡Soy Sakura!'],
       ] },
 
     // Se desmaya, y la familia cree que ella es el demonio
