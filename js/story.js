@@ -8,6 +8,9 @@
 //             title, black, panel, room, cut, dinner, drop, burn, eyes, faint, wake, paper, leaf, card
 //      img:   para scene 'panel', el recuadro del cómic (p1, p2, p3, p4 → img/comic-pN.jpg)
 //      bubble: true = el diálogo ya va en el globo del cómic (solo se oye la voz)
+//      focus: [x, y, ancho, alto] en fracciones (0 a 1) = acercar la cámara a una parte del dibujo
+//      fade:  'out' = se oscurece (desmayo) · 'in' = abre los ojos poco a poco
+//      tint:  color encima ('rgba(40,0,20,0.25)') · glow: true = brillo rosado que late
 //      dur:   duración en segundos
 //      lines: [segundo, quién, texto]   ('narr' = narrador)
 //      sfx:   [segundo, sonido]         (ver Sound.sfx en audio.js)
@@ -33,6 +36,7 @@ window.STORY = {
       name: 'Sakura',
       look: 'Pelo largo, esponjoso y rosado como algodón de azúcar. Un ojo azul y el otro rosado. Siempre de rosa. Bumeranes rosas.',
       portrait: 'img/sakura-portrait.png',
+      card: 'img/carta-sakura.jpg',   // dibujo original para los diálogos (recuadro de manga)
       // Bases anime propias (PNG con fondo transparente). Ejemplo:
       // images: { normal: 'img/personajes/sakura/normal.png', feliz: 'img/personajes/sakura/feliz.png' },
       images: {},
@@ -42,6 +46,7 @@ window.STORY = {
       name: 'Sumiku',
       look: 'Pelo negro largo. Kimono azul oscuro con copos de nieve. Adorno de copo de nieve en el pelo. Ojos gris azulado.',
       portrait: 'img/sumiku-portrait.png',
+      card: 'img/carta-sumiku.jpg',   // dibujo original para los diálogos (recuadro de manga)
       // Bases anime propias (PNG con fondo transparente). Ejemplo:
       // images: { normal: 'img/personajes/sumiku/normal.png', feliz: 'img/personajes/sumiku/feliz.png' },
       images: {},
@@ -52,6 +57,7 @@ window.STORY = {
       name: 'Shirayuki',
       look: 'Pelo negro largo con mechas azules. Kimono celeste y blanco. Adorno plateado en el pelo. Ojos azules.',
       portrait: 'img/yuki-portrait.png',
+      card: 'img/carta-yuki.jpg',   // dibujo original para los diálogos (recuadro de manga)
       // Bases anime propias (PNG con fondo transparente). Ejemplo:
       // images: { normal: 'img/personajes/yuki/normal.png', feliz: 'img/personajes/yuki/feliz.png' },
       images: {},
@@ -249,7 +255,7 @@ window.STORY = {
         [4.0, 'sakura', 'Esta tarea es muy cansada...'],
       ] },
 
-    { scene: 'cut', dur: 6.5,
+    { scene: 'panel', img: 'p3', focus: [0, 0.42, 1, 0.58], dur: 6.5,
       sfx: [[0.7, 'papercut']],
       lines: [
         [0.3, 'narr', 'Se había hecho un cortecito chiquitito en el dedo con una hoja.'],
@@ -263,18 +269,18 @@ window.STORY = {
         [3.4, 'mama', 'Hija, vas a comer.'],
       ] },
 
-    { scene: 'dinner', mode: 'eat', dur: 10,
+    { scene: 'panel', img: 'm3', focus: [0, 0.6, 1, 0.4], dur: 10,
       lines: [
         [0.4, 'narr', 'Sakura bajó a comer. Y en la mesa ya estaba TODA la familia junta.'],
         [4.2, 'mama', 'Ven, siéntate con nosotros.'],
         [7.2, 'sakura', '¡Sí, mamá!'],
       ] },
 
-    { scene: 'dinner', mode: 'look', dur: 7.5,
+    { scene: 'panel', img: 'p3', focus: [0, 0, 1, 0.38], dur: 7.5,
       sfx: [[0.3, 'shimmer'], [3.6, 'shimmer']],
       lines: [
         [0.3, 'narr', 'Pero de repente, TODOS miraron para arriba.'],
-        [3.3, 'narr', 'En el techo había una hojita verde brillante, muy rara.'],
+        [3.3, 'narr', 'En el techo había una hojita brillante, muy rara.'],
       ] },
 
     // Recuadro 3: la gotita roja brillante cae justo en la cortadura
@@ -302,7 +308,7 @@ window.STORY = {
       ] },
 
     // La familia ve al demonio que está transformando a Sakura
-    { scene: 'dinner', mode: 'transform', demon: true, dur: 8,
+    { scene: 'panel', img: 'r1', focus: [0.48, 0, 0.52, 0.62], shake: true, tint: 'rgba(40,0,20,0.25)', dur: 8,
       sfx: [[0.3, 'roar'], [4.2, 'stinger']],
       lines: [
         [0.6, 'narr', 'Y de la hojita salió la sombra de un demonio... ¡y TODA la familia la vio!'],
@@ -323,7 +329,7 @@ window.STORY = {
       ] },
 
     // Se desmaya, y la familia cree que ella es el demonio
-    { scene: 'faint', dur: 9,
+    { scene: 'panel', img: 'm3', focus: [0.38, 0.12, 0.6, 0.6], fade: 'out', dur: 9,
       sfx: [[0.3, 'heartbeat'], [1.3, 'heartbeat'], [2.6, 'heartbeat']],
       lines: [
         [0.4, 'narr', 'Y entonces, todo se puso oscuro. Sakura cayó inconsciente.'],
@@ -331,7 +337,7 @@ window.STORY = {
       ] },
 
     // Sakura despierta y no sabe qué pasó
-    { scene: 'wake', dur: 10,
+    { scene: 'panel', img: 'room', fade: 'in', dur: 10,
       sfx: [[0.5, 'heartbeat']],
       lines: [
         [0.8, 'narr', 'Más tarde, Sakura abrió los ojos...'],
@@ -340,7 +346,7 @@ window.STORY = {
       ] },
 
     // Final: la hoja de la tarea (la del cortecito) vuelve a brillar
-    { scene: 'paper', dur: 6.5,
+    { scene: 'panel', img: 'p3', focus: [0.1, 0.62, 0.9, 0.38], glow: true, dur: 6.5,
       sfx: [[0.4, 'shimmer'], [2.6, 'shimmer']],
       lines: [[0.5, 'narr', 'Y en su escritorio, la hoja de la tarea con la que se cortó empezó a brillar...']] },
 

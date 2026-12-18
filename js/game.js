@@ -109,6 +109,7 @@ const IMG = {};
 for (const [k, src] of [['trio', 'img/trio.jpg'], ['portrait', 'img/sakura-portrait.png'], ['kimono', 'img/sakura-kimono.jpg'], ['portrait_sumiku', 'img/sumiku-portrait.png'], ['portrait_yuki', 'img/yuki-portrait.png'],
   ['p1', 'img/comic-p1.jpg'], ['p2', 'img/comic-p2.jpg'], ['p3', 'img/comic-p3.jpg'], ['p4', 'img/comic-p4.jpg'], ['demon', 'img/sakura-demonio.jpg'],
   ['r1', 'img/recuerdo-arde.jpg'], ['r2', 'img/recuerdo-brilla.jpg'], ['r3', 'img/recuerdo-soyyo.jpg'], ['r4', 'img/recuerdo-protejo.jpg'],
+  ['room', 'img/cuarto-sakura.jpg'],
   ['m1', 'img/comic2-arde.jpg'], ['m2', 'img/comic2-brilla.jpg'], ['m3', 'img/comic2-soyyo.jpg'],
   ['f1', 'img/comic-fin-sola.jpg'], ['f2', 'img/comic-fin-abrazo.jpg'], ['f3', 'img/comic-fin-fuerza.jpg'], ['f4', 'img/comic-fin-gracias.jpg']]) {
   const im = new Image(); im.src = src; IMG[k] = im;
@@ -2817,7 +2818,10 @@ const SCENES = {
     ctx.fillStyle = '#0a0510'; ctx.fillRect(0, 0, W, H);
     const im = IMG[shot.img];
     if (!imgReady(im)) return;
-    const iw = im.naturalWidth, ih = im.naturalHeight;
+    // focus: [x, y, w, h] en fracciones de la imagen = acercar a una parte del dibujo
+    const f = shot.focus || [0, 0, 1, 1];
+    const sx = f[0] * im.naturalWidth, sy = f[1] * im.naturalHeight;
+    const iw = f[2] * im.naturalWidth, ih = f[3] * im.naturalHeight;
     const cs = Math.max(W / iw, H / ih) * 1.15;
     if (!im._small) {
       const c = document.createElement('canvas'); c.width = 24; c.height = Math.round(24 * ih / iw);
@@ -2826,7 +2830,8 @@ const SCENES = {
     }
     ctx.save();
     ctx.globalAlpha = 0.4; ctx.imageSmoothingEnabled = true;
-    ctx.drawImage(im._small, W / 2 - iw * cs / 2, H / 2 - ih * cs / 2, iw * cs, ih * cs);
+    ctx.drawImage(im._small, f[0] * im._small.width, f[1] * im._small.height, f[2] * im._small.width, f[3] * im._small.height,
+      W / 2 - iw * cs / 2, H / 2 - ih * cs / 2, iw * cs, ih * cs);
     ctx.restore();
     const z = 1 + t * 0.015;
     const sc = Math.min((W - 120) / iw, (H - 90) / ih) * z;
@@ -2836,9 +2841,27 @@ const SCENES = {
     ctx.rotate(Math.sin(t * 0.4) * 0.006 + (shot.tilt || 0));
     ctx.fillStyle = 'rgba(0,0,0,0.5)'; ctx.fillRect(-iw * sc / 2 + 8, -ih * sc / 2 + 10, iw * sc, ih * sc);
     ctx.fillStyle = '#ffffff'; ctx.fillRect(-iw * sc / 2 - 6, -ih * sc / 2 - 6, iw * sc + 12, ih * sc + 12);
-    ctx.drawImage(im, -iw * sc / 2, -ih * sc / 2, iw * sc, ih * sc);
+    ctx.drawImage(im, sx, sy, iw, ih, -iw * sc / 2, -ih * sc / 2, iw * sc, ih * sc);
+    if (shot.glow) { // brillo rosado que late (la hoja de la tarea)
+      ctx.globalCompositeOperation = 'lighter';
+      ctx.fillStyle = `rgba(255,80,160,${0.12 + Math.sin(t * 4) * 0.1})`;
+      ctx.fillRect(-iw * sc / 2, -ih * sc / 2, iw * sc, ih * sc);
+      ctx.globalCompositeOperation = 'source-over';
+    }
     ctx.restore();
     introPetals(t, 16);
+    if (shot.tint) { ctx.fillStyle = shot.tint; ctx.fillRect(0, 0, W, H); }
+    const dur = shot.dur || 6;
+    if (shot.fade === 'out') { // se pone todo oscuro (desmayo)
+      const k = clamp((t - 1) / (dur - 2.5), 0, 1);
+      ctx.fillStyle = `rgba(0,0,0,${k * 0.92})`; ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = `rgba(120,0,40,${Math.max(0, Math.sin(t * 6)) * 0.18 * (1 - k)})`; ctx.fillRect(0, 0, W, H);
+    } else if (shot.fade === 'in') { // abre los ojos poco a poco (parpadeo)
+      const o = clamp(t / 3.5, 0, 1) * (1 - Math.max(0, Math.sin(t * 3)) * 0.25 * clamp(2.5 - t * 0.5, 0, 1));
+      const hh = (H / 2) * (1 - o);
+      ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, hh); ctx.fillRect(0, H - hh, W, hh);
+      ctx.fillStyle = `rgba(0,0,0,${0.5 * (1 - o)})`; ctx.fillRect(0, 0, W, H);
+    }
   },
   title(t) {
     ctx.fillStyle = '#05020c'; ctx.fillRect(0, 0, W, H);
@@ -3253,7 +3276,25 @@ SCENES.talk = (t, shot) => {
     const imgs = (STORY.characters && STORY.characters[id] && STORY.characters[id].images) || {};
     const src = imgs[exprName] || imgs.normal;
     const im = src && getImg(src);
-    if (im && imgReady(im)) {
+    // Recuadro de manga con el dibujo original de las autoras: STORY.characters[id].card
+    const cardSrc = STORY.characters && STORY.characters[id] && STORY.characters[id].card;
+    const cim = !im && cardSrc && getImg(cardSrc);
+    if (cim && imgReady(cim)) {
+      const h = 330 + (isSp ? 14 : 0), w = h * cim.naturalWidth / cim.naturalHeight;
+      const tilt = (x < W / 2 - 50 ? -0.035 : x > W / 2 + 50 ? 0.035 : 0) + Math.sin(t * 0.6 + x) * 0.004;
+      ctx.translate(x, H - 75 - h / 2 + hop); ctx.rotate(tilt);
+      ctx.fillStyle = 'rgba(0,0,0,0.5)'; ctx.fillRect(-w / 2 + 8, -h / 2 + 10, w, h);
+      ctx.fillStyle = '#fff'; ctx.fillRect(-w / 2 - 6, -h / 2 - 6, w + 12, h + 12);
+      ctx.drawImage(cim, -w / 2, -h / 2, w, h);
+      if (exprName === 'brillo' || exprName === 'enojada' || exprName === 'dolor') {
+        ctx.globalCompositeOperation = 'lighter';
+        ctx.fillStyle = `rgba(${exprName === 'brillo' ? '255,80,170' : '255,40,40'},${0.1 + Math.sin(t * 5) * 0.06})`;
+        ctx.fillRect(-w / 2, -h / 2, w, h);
+        ctx.globalCompositeOperation = 'source-over';
+      }
+      if (speaking && !isSp) { ctx.fillStyle = 'rgba(0,0,20,0.4)'; ctx.fillRect(-w / 2 - 6, -h / 2 - 6, w + 12, h + 12); }
+      ctx.strokeStyle = '#1a0d1a'; ctx.lineWidth = 3; ctx.strokeRect(-w / 2 - 6, -h / 2 - 6, w + 12, h + 12);
+    } else if (im && imgReady(im)) {
       const h = c.height || 430, w = h * im.naturalWidth / im.naturalHeight;
       ctx.drawImage(im, x - w / 2, H - 60 - h + hop, w, h);
       if (speaking && !isSp) { ctx.globalCompositeOperation = 'source-atop'; ctx.fillStyle = 'rgba(0,0,20,0.25)'; ctx.fillRect(x - w / 2, H - 60 - h, w, h); }
