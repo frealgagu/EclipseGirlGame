@@ -85,7 +85,7 @@ function toGame(ev) {
 canvas.addEventListener('pointerdown', ev => {
   Sound.init();
   const { x, y } = toGame(ev);
-  if (state === 'title') beginFromTitle();
+  if (state === 'title') { if ((x >= STORY_BTN.x && x <= STORY_BTN.x + STORY_BTN.w && y >= STORY_BTN.y && y <= STORY_BTN.y + STORY_BTN.h)) startIntro(); else beginFromTitle(); }
   else if (state === 'intro') introAdvance();
   else if (state === 'select' && stateT > 0.3 && modeAt(x, y)) setMode(modeAt(x, y));
   else if (state === 'select' && stateT > 0.3) { const i = selCardAt(x, y); if (i >= 0) { if (i === selectSel) chooseChar(i); else { selectSel = i; Sound.sfx.select(); } } }
@@ -97,6 +97,7 @@ canvas.addEventListener('pointerdown', ev => {
   } else if (x > W - 60 && y < 60 && state === 'play') setPaused(true);
 });
 canvas.addEventListener('pointermove', ev => {
+  { const q = toGame(ev); mouseX = q.x; mouseY = q.y; }
   if (state === 'select') { const q = toGame(ev); const i = selCardAt(q.x, q.y); if (i >= 0) selectSel = i; return; }
   if (state !== 'upgrade') return;
   const { x, y } = toGame(ev);
@@ -2073,11 +2074,17 @@ function drawTitle() {
     ctx.font = `600 13px ${FONT}`;
     strokeText(`Récord${EASY() ? ' (modo fácil)' : ''}: ${best.toLocaleString('es')} puntos · Noche ${bestNight}`, cx, 440, '#d8bfe0');
   }
-  if (localStorage.getItem('eclipse_introSeen')) {
-    ctx.font = `600 13px ${FONT}`;
-    strokeText(isTouch ? '' : 'Pulsa H para ver la historia', cx, 466, '#bfa8d0');
-  }
+  // Botón para volver a ver la introducción (sirve con dedo y con ratón)
+  const r = STORY_BTN, hov = mouseIn(r);
+  ctx.fillStyle = hov ? 'rgba(255,111,174,0.9)' : 'rgba(40,14,50,0.85)';
+  ctx.fillRect(r.x, r.y, r.w, r.h);
+  ctx.strokeStyle = '#ff9ccf'; ctx.lineWidth = 2; ctx.strokeRect(r.x, r.y, r.w, r.h);
+  ctx.font = `700 15px ${FONT}`;
+  strokeText('▶ Ver la introducción' + (isTouch ? '' : ' (H)'), r.x + r.w / 2, r.y + r.h / 2 + 1, '#fff3f8', 'rgba(0,0,0,0.6)', 3);
 }
+const STORY_BTN = { x: 250 - 115, y: 458, w: 230, h: 34 };
+let mouseX = -1, mouseY = -1;
+function mouseIn(r) { return mouseX >= r.x && mouseX <= r.x + r.w && mouseY >= r.y && mouseY <= r.y + r.h; }
 
 const SEL = { w: 270, h: 370, gap: 24, y: 112 };
 function selRect(i) { const x0 = (W - (SEL.w * 3 + SEL.gap * 2)) / 2; return { x: x0 + i * (SEL.w + SEL.gap), y: SEL.y, w: SEL.w, h: SEL.h }; }
