@@ -37,6 +37,12 @@ window.STORY = {
       story: 'Toda su familia era de cazadores de demonios y estaba muy en contra de ellos, porque los demonios hacían mucho mal. '
            + 'Ella decidió ser cazadora también, pero sin dejar de ser quien es por dentro. Por eso es tan feliz.',
     },
+    yuki: {
+      name: 'Yuki',
+      look: 'Pelo negro largo con mechas azules. Kimono celeste y blanco. Adorno plateado en el pelo. Ojos azules.',
+      portrait: 'img/yuki-portrait.png',
+      story: 'Es muy seria, porque un demonio le hizo algo a su familia. (Historia en construcción: que sea distinta a la de Sakura.)',
+    },
   },
 
   intro: [
