@@ -122,7 +122,8 @@ const ETYPES = {
   grunt:   { hp: 32,  w: 34, h: 56,  speed: [75, 110], score: 100,  color: '#7a2e3b', dark: '#3a1219', eye: '#ffd23f' },
   leaper:  { hp: 26,  w: 30, h: 46,  speed: [95, 125], score: 150,  color: '#4c6b3a', dark: '#1d2b18', eye: '#ff5a3c' },
   spitter: { hp: 40,  w: 32, h: 60,  speed: [60, 85],  score: 200,  color: '#5e3374', dark: '#26113a', eye: '#ff3c8e' },
-  boss:    { hp: 560, w: 70, h: 128, speed: [115, 115], score: 3000, color: '#c9b8b0', dark: '#3a0710', eye: '#ff2a2a' },
+  brute:   { hp: 120, w: 46, h: 82,  speed: [48, 62],  score: 350,  color: '#3e4f7a', dark: '#161c30', eye: '#7fe6ff', heavy: true },
+  boss:    { hp: 820, w: 70, h: 128, speed: [115, 115], score: 3000, color: '#c9b8b0', dark: '#3a0710', eye: '#ff2a2a' },
 };
 
 const UPGRADES = [
@@ -131,7 +132,7 @@ const UPGRADES = [
   { id: 'regen', kanji: '息', name: 'Concentración Total', desc: 'El Aliento se recupera un 40% más rápido.', apply: p => { p.stats.regen *= 1.4; } },
   { id: 'wave', kanji: '壱', name: 'Primera Forma Afilada', desc: 'La Primera Forma es más grande y hace +40% de daño.', apply: p => { p.stats.waveSize *= 1.25; p.stats.waveDmg *= 1.4; } },
   { id: 'speed', kanji: '影', name: 'Pasos de Sombra', desc: '+12% de velocidad y esquiva más frecuente.', apply: p => { p.stats.speed *= 1.12; } },
-  { id: 'flower', kanji: '藤', name: 'Bendición de Glicina', desc: 'Los demonios sueltan más flores y curan más.', apply: p => { p.stats.flowerChance += 0.08; p.stats.flowerHeal += 8; } },
+  { id: 'flower', kanji: '藤', name: 'Bendición de Glicina', desc: 'Los demonios sueltan más flores y curan más.', apply: p => { p.stats.flowerChance += 0.04; p.stats.flowerHeal += 6; } },
   { id: 'twin', kanji: '双', name: 'Técnica Gemela', desc: 'La Primera Forma se lanza también hacia atrás.', max: 1, apply: p => { p.stats.twinWave = true; } },
   { id: 'will', kanji: '志', name: 'Voluntad Inquebrantable', desc: 'Recuperas 1 de vida por cada demonio eliminado (máx. 2 veces).', max: 2, apply: p => { p.stats.killHeal += 1; } },
   { id: 'air', kanji: '跳', name: 'Salto Lunar', desc: 'Un salto adicional en el aire.', max: 2, apply: p => { p.stats.airJumps += 1; } },
@@ -198,7 +199,7 @@ function makePlayer() {
     attackTimer: 0, comboStep: -1, comboWindow: 0, attackQueued: false, attackId: 0,
     dodgeTimer: 0, dodgeDir: 1, dodgeCd: 0, invuln: 0, dashTimer: 0, dashDir: 1, dashId: 0,
     castT: 0, castFrom: 0, castTo: 0, focusing: false, walkT: 0, hurtT: 0, dead: false,
-    stats: { dmg: cs.dmg, regen: 1, speed: cs.speed, waveSize: 1, waveDmg: 1, twinWave: false, flowerChance: 0.12, flowerHeal: 15, killHeal: 0, airJumps: 1 },
+    stats: { dmg: cs.dmg, regen: 1, speed: cs.speed, waveSize: 1, waveDmg: 1, twinWave: false, flowerChance: 0.07, flowerHeal: 12, killHeal: 0, airJumps: 1 },
   };
 }
 player = makePlayer();
@@ -465,7 +466,7 @@ function attackHits(a) {
   }
 }
 
-function noBreath() { Sound.sfx.noBreath(); addText(player.x, player.y - 80, 'Sin aliento', '#9a8cc0', 16); }
+function noBreath() { tip('focus'); Sound.sfx.noBreath(); addText(player.x, player.y - 80, 'Sin aliento', '#9a8cc0', 16); }
 
 function castForm1() {
   const p = player, s = p.stats;
@@ -534,15 +535,17 @@ function updateEclipse(dt) {
   if (fx.t >= fx.dur) eclipseFx = null;
 }
 
-function hurtPlayer(dmg, srcX) {
+function hurtPlayer(dmg, srcX, src = '?') {
   const p = player;
   if (p.invuln > 0 || state !== 'play' || p.dead) return;
   dmg = Math.round(dmg);
-  p.hp -= dmg; p.invuln = 1.0; p.hurtT = 0.3;
+  p.hp -= dmg; p.invuln = 1.0;
+  if (window.__eclipseLog) window.__eclipseLog.push({ t: time, night, src, dmg }); p.hurtT = 0.3;
   p.vx = (Math.sign(p.x - srcX) || 1) * 300; p.vy = -280;
   p.attackTimer = 0; p.attackQueued = false; p.dashTimer = 0; p.castT = 0;
   shake = Math.max(shake, 11); hurtFlash = 0.4;
   if (combo >= 10) addText(p.x, p.y - 100, 'Combo roto', '#ff9a9a', 16);
+  tip('dodge');
   combo = 0;
   addText(p.x, p.y - 80, '-' + dmg, '#ff5a5a', 24);
   burst(p.x, p.y - 35, 16, ['#ff4d4d', '#a3122a', '#ffffff'], 260);
@@ -558,7 +561,7 @@ function heal(n) {
 }
 
 // ---------------- Demonios ----------------
-const dmgScale = () => 1 + (night - 1) * 0.08;
+const dmgScale = () => 1 + (night - 1) * 0.1;
 
 function spawnEnemy(type, nearX) {
   const p = player;
@@ -571,7 +574,7 @@ function spawnEnemy(type, nearX) {
   }
   x = clamp(x, 40, WORLD_W - 40);
   const T = ETYPES[type];
-  const hpScale = 1 + (night - 1) * 0.15;
+  const hpScale = 1 + (night - 1) * 0.18;
   const e = {
     type, x, y: GROUND, vx: 0, vy: 0, w: T.w, h: T.h, hp: T.hp * hpScale, maxHp: T.hp * hpScale,
     speed: rand(T.speed[0], T.speed[1]) * (1 + night * 0.025), score: T.score,
@@ -588,7 +591,7 @@ function spawnEnemy(type, nearX) {
 function spawnBoss() {
   const n = Math.floor(night / 3);
   const e = spawnEnemy('boss');
-  e.hp = e.maxHp = 560 * (1 + (n - 1) * 0.6);
+  e.hp = e.maxHp = 820 * (1 + (n - 1) * 0.55);
   boss = e; bossSpawned = true;
   shake = 14;
   banner = { title: 'Akaitsuki', sub: 'Demonio de la Luna Carmesí', t: 0, dur: 3, red: true };
@@ -598,6 +601,7 @@ function pickType() {
   const w = [['grunt', 1]];
   if (night >= 2) w.push(['leaper', 0.35 + night * 0.1]);
   if (night >= 3) w.push(['spitter', 0.25 + night * 0.08]);
+  if (night >= 5) w.push(['brute', 0.1 + night * 0.03]);
   const total = w.reduce((s, x) => s + x[1], 0);
   let r = Math.random() * total;
   for (const [t, v] of w) { if ((r -= v) <= 0) return t; }
@@ -609,9 +613,20 @@ function damageEnemy(e, dmg, dir, kb, stagger, big = false) {
   dmg = Math.round(dmg);
   e.hp -= dmg; e.flash = 0.12;
   if (e.type !== 'boss') {
-    e.vx = dir * kb;
-    if (kb > 300) e.vy = -240;
-    e.state = 'stagger'; e.timer = stagger;
+    const T = ETYPES[e.type], strong = big || stagger >= 0.45;
+    if (e.armor > 0 || (T.heavy && !strong)) {
+      // Furioso o pesado: recibe el daño pero no se detiene
+      e.vx += dir * kb * 0.12;
+    } else {
+      e.vx = dir * kb;
+      if (kb > 300) e.vy = -240;
+      e.state = 'stagger'; e.timer = stagger;
+      e.poise = (e.poise || 0) + 1;
+      if (e.poise >= poiseLimit()) {
+        e.armor = 1.1; e.poise = 0; e.state = 'walk'; e.cd = 0;
+        addText(e.x, e.y - e.h - 34, '¡Furia!', '#ff6a6a', 16);
+      }
+    }
   } else {
     e.vx += dir * 40;
     if (big && e.state === 'walk') { e.state = 'recover'; e.timer = 1.0; }
@@ -625,6 +640,8 @@ function damageEnemy(e, dmg, dir, kb, stagger, big = false) {
   if (e.hp <= 0) killEnemy(e);
 }
 
+// Golpes seguidos antes de que el demonio se enfurezca (las primeras noches no se enfurecen)
+const poiseLimit = () => (night <= 2 ? 99 : night <= 5 ? 6 : 4);
 const comboMult = () => 1 + Math.min(3, Math.floor(combo / 10) * 0.5);
 
 function killEnemy(e, burned = false) {
@@ -664,6 +681,8 @@ function updateEnemy(e, dt) {
   }
   const dx = p.x - e.x, adx = Math.abs(dx), sgn = Math.sign(dx) || 1;
   e.timer -= dt; e.cd = Math.max(0, e.cd - dt);
+  e.poise = Math.max(0, (e.poise || 0) - dt * 1.4);
+  if (e.armor > 0) { e.armor -= dt; if (Math.random() < dt * 25) addParticle(e.x + rand(-e.w / 2, e.w / 2), e.y - rand(0, e.h), 0, -70, 0.4, 2.5, '#ff4d4d', 'ember'); }
   const fr = Math.pow(0.004, dt);
   const ds = dmgScale();
 
@@ -682,9 +701,31 @@ function updateEnemy(e, dt) {
       e.vx *= fr;
       if (!e.struck) {
         const box = { x: e.facing > 0 ? e.x : e.x - 64, y: e.y - 60, w: 64, h: 56 };
-        if (overlap(box, pbox(p))) { hurtPlayer(10 * ds, e.x); e.struck = true; }
+        if (overlap(box, pbox(p))) { hurtPlayer(10 * ds, e.x, 'grunt'); e.struck = true; }
       }
       if (e.timer <= 0) { e.state = 'recover'; e.timer = 0.5; e.cd = 0.7; }
+    } else if (e.state === 'recover') {
+      e.vx *= fr;
+      if (e.timer <= 0) e.state = 'walk';
+    }
+  } else if (e.type === 'brute') {
+    if (e.state === 'walk') {
+      e.facing = sgn;
+      e.vx = adx > 70 ? sgn * e.speed : 0;
+      if (adx < 110 && Math.abs(p.y - e.y) < 110 && e.cd <= 0) { e.state = 'windup'; e.timer = 0.75; e.vx = 0; }
+    } else if (e.state === 'windup') {
+      e.vx = 0;
+      if (e.timer <= 0) { e.state = 'strike'; e.timer = 0.2; e.struck = false; e.vx = e.facing * 120; }
+    } else if (e.state === 'strike') {
+      e.vx *= fr;
+      if (!e.struck) {
+        e.struck = true;
+        const box = { x: e.facing > 0 ? e.x - 10 : e.x - 120, y: e.y - 90, w: 130, h: 92 };
+        shake = Math.max(shake, 9); Sound.sfx.slam();
+        for (let i = 0; i < 14; i++) addParticle(e.x + e.facing * 80 + rand(-30, 30), GROUND, rand(-160, 160), rand(-240, -60), 0.6, rand(3, 6), '#3b2a40', 'smoke', 600);
+        if (overlap(box, pbox(p))) hurtPlayer(20 * ds, e.x, 'brute');
+      }
+      if (e.timer <= 0) { e.state = 'recover'; e.timer = 0.9; e.cd = 1.3; }
     } else if (e.state === 'recover') {
       e.vx *= fr;
       if (e.timer <= 0) e.state = 'walk';
@@ -703,7 +744,7 @@ function updateEnemy(e, dt) {
       }
     } else if (e.state === 'air') {
       e.airT += dt;
-      if (!e.struck && overlap(ebox(e), pbox(p))) { hurtPlayer(12 * ds, e.x); e.struck = true; }
+      if (!e.struck && overlap(ebox(e), pbox(p))) { hurtPlayer(12 * ds, e.x, 'leaper'); e.struck = true; }
       if (e.airT > 0.1 && e.onGround) { e.state = 'recover'; e.timer = 0.6; e.cd = 1.4; e.vx = 0; }
     } else if (e.state === 'recover') {
       e.vx *= fr;
@@ -723,9 +764,9 @@ function updateEnemy(e, dt) {
         const tx = p.x, ty = p.y - 32;
         const d = Math.hypot(tx - sx, ty - sy) || 1;
         const sp = 330 + night * 8;
-        projectiles.push({ kind: 'orb', owner: 'enemy', x: sx, y: sy, vx: (tx - sx) / d * sp, vy: (ty - sy) / d * sp - 70, grav: 160, r: 9, life: 3, max: 3, dmg: 10 * ds });
+        projectiles.push({ kind: 'orb', owner: 'enemy', x: sx, y: sy, vx: (tx - sx) / d * sp, vy: (ty - sy) / d * sp - 70, grav: 160, r: 9, life: 3, max: 3, dmg: (night <= 4 ? 8 : 10) * ds, src: 'spitter' });
         Sound.sfx.orb();
-        e.state = 'recover'; e.timer = 0.45; e.cd = rand(2.0, 2.9);
+        e.state = 'recover'; e.timer = 0.45; e.cd = night <= 4 ? rand(2.5, 3.3) : rand(2.0, 2.9);
       }
     } else if (e.state === 'recover') {
       e.vx *= fr;
@@ -767,7 +808,7 @@ function updateBoss(e, dt, dx, adx, sgn, fr, ds) {
           const base = Math.atan2(p.y - 40 - (e.y - 90), dx);
           for (let i = 0; i < n; i++) {
             const a = base + (i - (n - 1) / 2) * 0.17;
-            projectiles.push({ kind: 'orb', owner: 'enemy', x: e.x + e.facing * 30, y: e.y - 90, vx: Math.cos(a) * 340, vy: Math.sin(a) * 340, grav: 40, r: 10, life: 3.5, max: 3.5, dmg: 11 * ds });
+            projectiles.push({ kind: 'orb', owner: 'enemy', x: e.x + e.facing * 30, y: e.y - 90, vx: Math.cos(a) * 340, vy: Math.sin(a) * 340, grav: 40, r: 10, life: 3.5, max: 3.5, dmg: 11 * ds, src: 'boss-fan' });
           }
           Sound.sfx.orb();
           e.state = 'recover'; e.timer = 0.8;
@@ -781,7 +822,7 @@ function updateBoss(e, dt, dx, adx, sgn, fr, ds) {
       break;
     case 'charge':
       if (Math.random() < 0.8) addParticle(e.x - e.facing * 30, e.y - rand(10, 110), -e.facing * 120, rand(-30, 30), 0.4, 3, '#ff3b55', 'spark');
-      if (!e.struck && overlap(ebox(e), pbox(p))) { hurtPlayer(18 * ds, e.x); e.struck = true; }
+      if (!e.struck && overlap(ebox(e), pbox(p))) { hurtPlayer(18 * ds, e.x, 'boss-charge'); e.struck = true; }
       if (e.timer <= 0 || e.x <= 21 || e.x >= WORLD_W - 21) { e.state = 'recover'; e.timer = 0.8; e.vx *= 0.3; }
       break;
     case 'slam':
@@ -791,7 +832,7 @@ function updateBoss(e, dt, dx, adx, sgn, fr, ds) {
         shockwaves.push({ x: e.x, dir: 1, life: 1.1, hit: false }, { x: e.x, dir: -1, life: 1.1, hit: false });
         shake = 16; Sound.sfx.slam();
         for (let i = 0; i < 30; i++) addParticle(e.x + rand(-40, 40), GROUND, rand(-250, 250), rand(-300, -50), 0.7, rand(3, 7), '#3b2a40', 'smoke', 600);
-        if (Math.abs(p.x - e.x) < 70 && p.y > GROUND - 90) hurtPlayer(16 * ds, e.x);
+        if (Math.abs(p.x - e.x) < 70 && p.y > GROUND - 90) hurtPlayer(16 * ds, e.x, 'boss-slam');
         e.state = 'recover'; e.timer = 0.9;
       }
       break;
@@ -854,7 +895,7 @@ function updateWorld(dt) {
       if (Math.random() < 0.5) addParticle(pr.x, pr.y, rand(-20, 20), rand(-20, 20), 0.3, 2.5, '#ff3b6b', 'ember');
       const b = pbox(player);
       const cx = clamp(pr.x, b.x, b.x + b.w), cy = clamp(pr.y, b.y, b.y + b.h);
-      if (Math.hypot(pr.x - cx, pr.y - cy) < pr.r && !player.dead) { hurtPlayer(pr.dmg, pr.x); pr.dead = true; }
+      if (Math.hypot(pr.x - cx, pr.y - cy) < pr.r && !player.dead) { hurtPlayer(pr.dmg, pr.x, pr.src || 'orb'); pr.dead = true; }
       if (pr.y > GROUND - 4) { pr.dead = true; burst(pr.x, GROUND - 4, 10, ['#ff3b6b', '#8a1430'], 160); }
     }
     if (pr.life <= 0 || pr.x < -100 || pr.x > WORLD_W + 100) pr.dead = true;
@@ -865,7 +906,7 @@ function updateWorld(dt) {
     s.life -= dt;
     s.x += s.dir * 470 * dt;
     if (Math.random() < 0.9) addParticle(s.x, GROUND, rand(-40, 40), rand(-220, -60), 0.5, rand(2, 4), pick(['#ff4d4d', '#5a2a3a']), 'spark', 500);
-    if (!s.hit && player.y > GROUND - 30 && Math.abs(player.x - s.x) < 22) { hurtPlayer(14 * dmgScale(), s.x - s.dir * 10); s.hit = true; }
+    if (!s.hit && player.y > GROUND - 30 && Math.abs(player.x - s.x) < 22) { hurtPlayer(14 * dmgScale(), s.x - s.dir * 10, 'shockwave'); s.hit = true; }
   }
   shockwaves = shockwaves.filter(s => s.life > 0 && s.x > 0 && s.x < WORLD_W);
 
@@ -938,12 +979,30 @@ function updatePlay(dt) {
   const interval = Math.max(0.6, 2.4 - night * 0.22) * (isBossNight ? 2.4 : 1);
   if (spawnTimer <= 0) {
     const canSpawn = pendingDawn <= 0 && (!isBossNight || (bossSpawned && boss)) && (isBossNight || nightTimer > 2.5);
-    if (canSpawn && alive < maxE) spawnEnemy(pickType());
+    if (canSpawn && alive < maxE) {
+      // Emboscada: desde la noche 4 a veces llegan por los dos lados a la vez
+      if (!isBossNight && night >= 4 && alive < maxE - 1 && Math.random() < Math.min(0.45, 0.15 + night * 0.03)) {
+        const l = player.x - 400, r = player.x + 400;
+        spawnEnemy(pickType(), l < 60 ? r + 200 : l);
+        spawnEnemy(pickType(), r > WORLD_W - 60 ? l - 200 : r);
+      } else spawnEnemy(pickType());
+    }
     spawnTimer = interval * rand(0.7, 1.3);
   }
 
   comboTimer -= dt;
   if (comboTimer <= 0) combo = 0;
+  if (night === 1 && nightLength - nightTimer > 1.5) tip('move');
+  if (kills >= 6) tip('form1');
+  if (player.breath >= player.maxBreath) tip('ult');
+  for (const e of enemies) if (e.emerging <= 0 && Math.abs(e.x - player.x) < 600) {
+    if (e.type === 'spitter') tip('spitter');
+    else if (e.type === 'brute') tip('brute');
+    else if (e.type === 'boss') tip('boss');
+    if (e.armor > 0) tip('fury');
+  }
+  if (pickups.length) tip('flower');
+  updateTips(dt);
   updateWorld(dt);
   updateFx(dt);
   updateCamera(dt);
@@ -1418,6 +1477,11 @@ function drawEnemy(e) {
   }
   const wb = e.flash > 0;
   const body = wb ? '#ffffff' : T.color, dark = wb ? '#dddddd' : T.dark;
+  if (e.armor > 0) {
+    const g = ctx.createRadialGradient(0, -e.h / 2, 4, 0, -e.h / 2, e.h * 0.75);
+    g.addColorStop(0, 'rgba(255,60,60,0.35)'); g.addColorStop(1, 'rgba(255,60,60,0)');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.ellipse(0, -e.h / 2, e.w * 1.3, e.h * 0.75, 0, 0, TAU); ctx.fill();
+  }
   const shakeX = e.state === 'windup' ? Math.sin(time * 60) * 1.5 : 0;
   ctx.translate(shakeX, 0);
   ctx.scale(e.facing * sc, sc);
@@ -1426,7 +1490,8 @@ function drawEnemy(e) {
   const wk = walking ? Math.sin(e.t * 9) : 0;
 
   let armA = 0.9 + wk * 0.3;
-  if (e.state === 'windup') armA = -2.3;
+  if (e.type === 'brute' && e.state === 'windup') armA = -2.3 - clamp(1 - e.timer / 0.75, 0, 1) * 0.6;
+  else if (e.state === 'windup') armA = -2.3;
   else if (e.state === 'strike') armA = 0.2;
   else if (e.state === 'stagger') armA = -1.0;
   else if (e.state === 'air') armA = -0.4;
@@ -1475,6 +1540,14 @@ function drawEnemy(e) {
     ctx.strokeStyle = body; ctx.lineWidth = 6;
     const ax = 8 + Math.cos(armA) * 22, ay = -40 + Math.sin(armA) * 22;
     line(8, -40, ax, ay);
+    if (e.type === 'brute') {
+      // garrote de hierro con púas
+      const cx2 = ax + Math.cos(armA) * 30, cy2 = ay + Math.sin(armA) * 30;
+      ctx.strokeStyle = wb ? '#fff' : '#2a2a34'; ctx.lineWidth = 9; line(ax, ay, cx2, cy2);
+      ctx.fillStyle = wb ? '#fff' : '#c8ccd8';
+      for (let k = 0; k < 4; k++) { const q = 0.35 + k * 0.2; circle(ax + (cx2 - ax) * q + Math.sin(armA) * 5, ay + (cy2 - ay) * q - Math.cos(armA) * 5, 1.8); }
+      if (e.state === 'windup') { ctx.fillStyle = 'rgba(127,230,255,0.35)'; circle(cx2, cy2, 8 + 6 * clamp(1 - e.timer / 0.75, 0, 1)); }
+    }
     ctx.strokeStyle = wb ? '#fff' : '#f2e6d0'; ctx.lineWidth = 1.6;
     for (let i = -1; i <= 1; i++) line(ax, ay, ax + Math.cos(armA + i * 0.4) * 9, ay + Math.sin(armA + i * 0.4) * 9);
     if (e.state === 'strike') {
@@ -2058,6 +2131,70 @@ function drawGameOver() {
   ctx.globalAlpha = 1;
 }
 
+// ---------------- Consejos (aparecen una sola vez) ----------------
+const tipsSeen = new Set(JSON.parse(localStorage.getItem('eclipse_tips') || '[]'));
+let tipQueue = [], tipNow = null;
+const K = (kb, touch) => (isTouch ? touch : kb);
+function tip(id) {
+  if (tipsSeen.has(id) || tipQueue.includes(id) || (tipNow && tipNow.id === id)) return;
+  tipQueue.push(id);
+}
+function tipText(id) {
+  const c = CH();
+  return {
+    move: K('Muévete con A / D y ataca con J (3 golpes seguidos hacen un combo).', 'Muévete con ◀ ▶ y ataca con 斬 (3 golpes seguidos hacen un combo).'),
+    form1: K(`Con Aliento usa la Primera Forma: K · ${c.forms[0]}.`, `Con Aliento usa la Primera Forma: 壱 · ${c.forms[0]}.`),
+    focus: K('¿Sin Aliento? Mantén S quieta para concentrarte y recuperarlo.', '¿Sin Aliento? Mantén 息 para concentrarte y recuperarlo.'),
+    dodge: K('¡Esquiva con SHIFT! Mientras esquivas, nada te hace daño.', '¡Esquiva con 避! Mientras esquivas, nada te hace daño.'),
+    spitter: 'Ese demonio escupe bolas de fuego: ¡golpéalas para desviarlas!',
+    brute: 'El ogro no se frena con golpes suaves: usa el 3.er golpe del combo o las Formas.',
+    fury: 'Si golpeas sin parar, los demonios se enfurecen (brillo rojo) y atacan igual. ¡Esquiva!',
+    ult: K(`¡Aliento lleno! Pulsa I para la Forma Final: ${c.forms[2]}.`, `¡Aliento lleno! Toca 蝕 para la Forma Final: ${c.forms[2]}.`),
+    flower: 'Las flores de glicina que sueltan los demonios te curan.',
+    boss: 'Akaitsuki avisa antes de atacar: cuando brille, ¡aléjate o esquiva!',
+  }[id];
+}
+function updateTips(dt) {
+  if (tipNow) { tipNow.t += dt; if (tipNow.t > tipNow.dur) tipNow = null; }
+  if (!tipNow && tipQueue.length && !banner) {
+    const id = tipQueue.shift();
+    tipsSeen.add(id); localStorage.setItem('eclipse_tips', JSON.stringify([...tipsSeen]));
+    tipNow = { id, text: tipText(id), t: 0, dur: 5 };
+  }
+}
+function drawTip() {
+  if (!tipNow) return;
+  const a = clamp(tipNow.t / 0.3, 0, 1) * clamp((tipNow.dur - tipNow.t) / 0.5, 0, 1);
+  ctx.save(); ctx.globalAlpha = a;
+  ctx.font = `700 17px ${FONT}`;
+  const w = Math.min(W - 80, ctx.measureText(tipNow.text).width + 60), x = (W - w) / 2, y = 106;
+  ctx.fillStyle = 'rgba(20,10,30,0.82)'; ctx.strokeStyle = 'rgba(255,210,140,0.7)'; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.roundRect(x, y, w, 36, 10); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#ffd27a'; ctx.textAlign = 'left'; ctx.fillText('💡', x + 12, y + 24);
+  ctx.fillStyle = '#fff4e0'; ctx.textAlign = 'center'; ctx.fillText(tipNow.text, W / 2 + 12, y + 24);
+  ctx.restore();
+}
+
+// Flechas en el borde de la pantalla para los demonios que no se ven
+function drawOffscreen() {
+  for (const side of [-1, 1]) {
+    let n = 0, nearest = 1e9, isBoss = false;
+    for (const e of enemies) {
+      if (e.dead || e.emerging > 0) continue;
+      const sx = e.x - cam.x;
+      if ((side < 0 && sx < -10) || (side > 0 && sx > W + 10)) { n++; nearest = Math.min(nearest, side < 0 ? -sx : sx - W); if (e.type === 'boss') isBoss = true; }
+    }
+    if (!n) continue;
+    const x = side < 0 ? 18 : W - 18, y = GROUND - 40;
+    const a = clamp(1 - nearest / 900, 0.35, 1) * (0.75 + Math.sin(time * 8) * 0.25);
+    ctx.save(); ctx.globalAlpha = a;
+    ctx.fillStyle = isBoss ? '#ff2a2a' : '#ff6a7a';
+    ctx.beginPath(); ctx.moveTo(x + side * 10, y); ctx.lineTo(x - side * 6, y - 13); ctx.lineTo(x - side * 6, y + 13); ctx.closePath(); ctx.fill();
+    if (n > 1) { ctx.font = `800 14px ${FONT}`; ctx.textAlign = 'center'; strokeText('×' + n, x - side * 4, y + 30, '#ffd0d6', 'rgba(0,0,0,0.8)', 3); }
+    ctx.restore();
+  }
+}
+
 function render() {
   ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
   if (state === 'intro') { drawIntro(); return; }
@@ -2088,7 +2225,9 @@ function render() {
   if (state === 'title') drawTitle();
   else if (state === 'select') drawSelect();
   else {
+    if (state === 'play') drawOffscreen();
     drawHUD();
+    if (state === 'play') drawTip();
     drawBanner();
     if (state === 'upgrade') drawUpgrade();
     if (state === 'paused') drawPause();
@@ -2970,10 +3109,11 @@ function drawIntro() {
 }
 
 // ---------------- Bucle principal ----------------
-let last = performance.now();
+let last = performance.now(), frozen = false;
 function frame(now) {
   const dt = Math.min(0.033, (now - last) / 1000);
   last = now;
+  if (frozen) { requestAnimationFrame(frame); return; }
   try { update(dt); render(); }
   catch (err) { console.error(err); }
   for (const k in pressed) delete pressed[k];
@@ -2986,5 +3126,20 @@ window.__eclipse = {
   get state() { return state; }, get night() { return night; }, get score() { return score; },
   get player() { return player; }, setChar(id) { charId = id; }, play(shots) { playCutscene(shots, () => setState('title')); }, get enemies() { return enemies; },
   skipNight() { if (state === 'play' && !isBossNight) nightTimer = 0.01; },
+  // Simulación rápida para el bot de pruebas
+  keys, pressed, get projectiles() { return projectiles; }, get shockwaves() { return shockwaves; },
+  get nightTimer() { return nightTimer; }, get boss() { return boss; }, get kills() { return kills; },
+  get taken() { return taken; }, get upgradeOptions() { return upgradeOptions; }, get time() { return time; },
+  freeze(on) { frozen = on; },
+  gotoNight(n) { startNight(n); },
+  start(id) { charId = id; startGame(); },
+  step(n, dt = 1 / 60, brain) {
+    for (let i = 0; i < n; i++) {
+      if (brain) brain(this);
+      update(dt);
+      for (const k in pressed) delete pressed[k];
+    }
+  },
+  draw() { render(); },
 };
 })();

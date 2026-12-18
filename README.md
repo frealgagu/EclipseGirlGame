@@ -26,6 +26,10 @@ En el celular aparecen botones táctiles.
 - Cada 3 noches aparece **Akaitsuki, el Demonio de la Luna Carmesí**.
 - Después de cada noche eliges una mejora.
 - Golpea los orbes de sangre para desviarlos y recoge flores de glicina para curarte.
+- Desde la noche 4 pueden llegar por los dos lados a la vez (las flechas rojas en el borde avisan).
+- Desde la noche 5 aparece el **ogro del garrote**: los golpes suaves no lo frenan; usa el tercer golpe del combo o las Formas.
+- Si golpeas sin parar, los demonios se **enfurecen** (brillo rojo) y atacan aunque los golpees: ¡esquiva!
+- La primera vez que pasa algo nuevo, aparece un consejo 💡 arriba.
 
 ## Las cazadoras
 
