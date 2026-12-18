@@ -1,0 +1,108 @@
+// ============================================================
+//  GUION DE LA HISTORIA (fácil de editar)
+//  "Sakura: La Sangre del Demonio"
+//
+//  - speakers: quién habla, color del nombre y tono de su "voz" (Hz).
+//  - intro: lista de planos. Cada plano tiene:
+//      scene: dibujo de fondo (ver SCENES en game.js):
+//             title, black, panel, room, cut, dinner, drop, burn, eyes, faint, leaf, card
+//      img:   para scene 'panel', el recuadro del cómic (p1, p2, p3, p4 → img/comic-pN.jpg)
+//      bubble: true = el diálogo ya va en el globo del cómic (solo se oye la voz)
+//      dur:   duración en segundos
+//      lines: [segundo, quién, texto]   ('narr' = narrador)
+//      sfx:   [segundo, sonido]         (ver Sound.sfx en audio.js)
+//      mode:  variante de la escena 'dinner': eat, look, transform
+// ============================================================
+window.STORY = {
+  speakers: {
+    narr:   { name: '',       color: '#3a2030', pitch: 0 },
+    mama:   { name: 'Mamá',   color: '#ffc9a8', pitch: 480 },
+    sakura: { name: 'Sakura', color: '#ff9ccf', pitch: 660 },
+    todos:  { name: 'Todos',  color: '#ffffff', pitch: 380 },
+  },
+
+  intro: [
+    { scene: 'title', dur: 4.5, sfx: [[0.2, 'gong']], lines: [] },
+
+    // Recuadro 1: Sakura estudiando, cansadísima
+    { scene: 'panel', img: 'p1', bubble: true, dur: 8,
+      sfx: [[0.8, 'pencil'], [1.7, 'pencil'], [4.2, 'pencil']],
+      lines: [
+        [0.4, 'narr', 'Sakura estaba en su cuarto, estudiando una tarea larguísima.'],
+        [4.0, 'sakura', 'Esta tarea es muy cansada...'],
+      ] },
+
+    { scene: 'cut', dur: 6.5,
+      sfx: [[0.7, 'papercut']],
+      lines: [
+        [0.3, 'narr', 'Se había hecho un cortecito chiquitito en el dedo con una hoja.'],
+        [3.6, 'sakura', 'Ay... es chiquitito, casi no se ve.'],
+      ] },
+
+    // Recuadro 2: la mamá, suavecito
+    { scene: 'panel', img: 'p2', bubble: true, dur: 7,
+      lines: [
+        [0.4, 'narr', 'Entonces la mamá la llamó suavecito, sin gritar.'],
+        [3.4, 'mama', 'Hija, vas a comer.'],
+      ] },
+
+    { scene: 'dinner', mode: 'eat', dur: 10,
+      lines: [
+        [0.4, 'narr', 'Sakura bajó a comer. Y en la mesa ya estaba TODA la familia junta.'],
+        [4.2, 'mama', 'Ven, siéntate con nosotros.'],
+        [7.2, 'sakura', '¡Sí, mamá!'],
+      ] },
+
+    { scene: 'dinner', mode: 'look', dur: 7.5,
+      sfx: [[0.3, 'shimmer'], [3.6, 'shimmer']],
+      lines: [
+        [0.3, 'narr', 'Pero de repente, TODOS miraron para arriba.'],
+        [3.3, 'narr', 'En el techo había una hojita verde brillante, muy rara.'],
+      ] },
+
+    // Recuadro 3: la gotita roja brillante cae justo en la cortadura
+    { scene: 'panel', img: 'p3', dur: 8,
+      sfx: [[0.4, 'shimmer'], [4.6, 'drip'], [4.7, 'sizzle']],
+      lines: [
+        [0.3, 'narr', 'De la hojita cayó una gotita roja, brillante, con estrellitas adentro...'],
+        [4.6, 'narr', '...¡y cayó justo, justo en su cortecito!'],
+      ] },
+
+    { scene: 'burn', dur: 8.5,
+      sfx: [[0.2, 'heartbeat'], [1.2, 'heartbeat'], [2.1, 'heartbeat'], [3.0, 'heartbeat'], [3.8, 'heartbeat']],
+      lines: [
+        [0.4, 'sakura', '¡Ay! ¡Me arde! ¡Me arde!'],
+        [3.6, 'narr', 'Esa gotita era sangre de demonio. Había quedado escondida en el techo desde hace muchos años.'],
+      ] },
+
+    { scene: 'dinner', mode: 'transform', dur: 6.5,
+      sfx: [[0.2, 'transform']],
+      lines: [[0.4, 'narr', 'Y Sakura se empezó a transformar, ahí mismo, delante de toda su familia.']] },
+
+    // Recuadro 4: Sakura transformada y la familia espantada
+    { scene: 'panel', img: 'p4', bubble: true, shake: true, dur: 6,
+      sfx: [[0.2, 'stinger']],
+      lines: [[0.6, 'todos', '¡¿Eh?! ¡¿Qué es eso?!']] },
+
+    { scene: 'eyes', dur: 8.5,
+      sfx: [[1.8, 'heartbeat'], [2.8, 'heartbeat']],
+      lines: [
+        [0.4, 'todos', '¡¡SAKURA!!'],
+        [2.6, 'sakura', 'Me arde... pero soy yo... soy Sakura...'],
+      ] },
+
+    // Se desmaya, y la familia cree que ella es el demonio
+    { scene: 'faint', dur: 9,
+      sfx: [[0.3, 'heartbeat'], [1.3, 'heartbeat'], [2.6, 'heartbeat']],
+      lines: [
+        [0.4, 'narr', 'Y entonces, todo se puso oscuro. Sakura cayó inconsciente.'],
+        [4.2, 'todos', '¿Sakura...? ¿Nuestra Sakura... es un demonio?'],
+      ] },
+
+    { scene: 'leaf', dur: 6,
+      sfx: [[0.4, 'shimmer'], [2.4, 'shimmer']],
+      lines: [[0.5, 'narr', 'Y la hojita del techo empezó a brillar otra vez...']] },
+
+    { scene: 'card', dur: 5, sfx: [[0.3, 'gong']], lines: [] },
+  ],
+};

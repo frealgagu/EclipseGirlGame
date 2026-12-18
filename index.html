@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+  <title>Eclipse Girl · La Cazadora de Demonios</title>
+  <meta name="description" content="Juego de acción para navegador: Sakura, cazadora de demonios con la Respiración del Cerezo, debe resistir cada noche hasta el amanecer.">
+  <meta name="theme-color" content="#0b0820">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='26' fill='%23ffd27a'/><circle cx='38' cy='28' r='24' fill='%230b0820'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main id="wrap">
+    <canvas id="game" width="960" height="540" aria-label="Eclipse Girl"></canvas>
+
+    <div id="touch" class="touch hidden" aria-hidden="true">
+      <div class="pad pad-left">
+        <button data-k="left">◀</button>
+        <button data-k="right">▶</button>
+        <button data-k="focus" class="small">息</button>
+      </div>
+      <div class="pad pad-right">
+        <button data-k="form1" class="small">壱</button>
+        <button data-k="form2" class="small">弐</button>
+        <button data-k="form3" class="small">蝕</button>
+        <button data-k="dodge" class="small">避</button>
+        <button data-k="jump">跳</button>
+        <button data-k="attack" class="big">斬</button>
+      </div>
+      <button data-k="pause" class="pause-btn">❚❚</button>
+    </div>
+  </main>
+
+  <section id="help">
+    <h2>Controles</h2>
+    <ul>
+      <li><kbd>A</kbd><kbd>D</kbd> / <kbd>←</kbd><kbd>→</kbd> Moverse</li>
+      <li><kbd>W</kbd> / <kbd>Espacio</kbd> Saltar (doble salto)</li>
+      <li><kbd>J</kbd> / <kbd>Z</kbd> Combo con bumeranes</li>
+      <li><kbd>Shift</kbd> Esquivar</li>
+      <li><kbd>S</kbd> / <kbd>↓</kbd> (mantener) Concentrar el Aliento</li>
+      <li><kbd>K</kbd> / <kbd>X</kbd> Primera Forma · Bumerán de Pétalos <small>(25)</small></li>
+      <li><kbd>L</kbd> / <kbd>C</kbd> Segunda Forma · Danza del Cerezo <small>(35)</small></li>
+      <li><kbd>I</kbd> / <kbd>V</kbd> Forma Final · Eclipse de Sakura <small>(100)</small></li>
+      <li><kbd>P</kbd> / <kbd>Esc</kbd> Pausa · <kbd>M</kbd> Sonido</li>
+    </ul>
+    <p>Golpea los orbes de sangre (o lánzales el bumerán) para desviarlos. Recoge flores de glicina para curarte.</p>
+  </section>
+
+  <script src="js/story.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
