@@ -18,6 +18,7 @@ Sakura era una chica normal hasta que una gotita de **sangre de demonio** cayó 
 | `I` / `V` | Forma Final · Eclipse de Sakura (100) |
 | `P` / `Esc` | Pausa |
 | `M` | Activar o quitar el sonido |
+| `F` (al elegir cazadora) | Cambiar entre modo fácil y normal |
 | `H` (en la portada) | Ver otra vez la historia |
 
 En el celular aparecen botones táctiles.
@@ -30,6 +31,7 @@ En el celular aparecen botones táctiles.
 - Desde la noche 5 aparece el **ogro del garrote**: los golpes suaves no lo frenan; usa el tercer golpe del combo o las Formas.
 - Si golpeas sin parar, los demonios se **enfurecen** (brillo rojo) y atacan aunque los golpees: ¡esquiva!
 - La primera vez que pasa algo nuevo, aparece un consejo 💡 arriba.
+- **🌸 Modo fácil** (para las más chiquitas): los demonios hacen la mitad de daño, tienen menos vida, llegan más despacio, no se enfurecen ni emboscan, y salen más flores. Tiene su propio récord.
 
 ## Las cazadoras
 

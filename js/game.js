@@ -49,7 +49,7 @@ const KEYMAP = {
   KeyJ: 'attack', KeyZ: 'attack', KeyK: 'form1', KeyX: 'form1', KeyL: 'form2', KeyC: 'form2',
   KeyI: 'form3', KeyV: 'form3', ShiftLeft: 'dodge', ShiftRight: 'dodge',
   KeyP: 'pause', Escape: 'pause', Enter: 'confirm', NumpadEnter: 'confirm', KeyM: 'mute',
-  KeyH: 'story', Digit1: 'opt1', Digit2: 'opt2', Digit3: 'opt3', Numpad1: 'opt1', Numpad2: 'opt2', Numpad3: 'opt3',
+  KeyH: 'story', KeyF: 'mode', Tab: 'mode', Digit1: 'opt1', Digit2: 'opt2', Digit3: 'opt3', Numpad1: 'opt1', Numpad2: 'opt2', Numpad3: 'opt3',
 };
 window.addEventListener('keydown', e => {
   Sound.init();
@@ -87,6 +87,7 @@ canvas.addEventListener('pointerdown', ev => {
   const { x, y } = toGame(ev);
   if (state === 'title') beginFromTitle();
   else if (state === 'intro') introAdvance();
+  else if (state === 'select' && stateT > 0.3 && modeAt(x, y)) setMode(modeAt(x, y));
   else if (state === 'select' && stateT > 0.3) { const i = selCardAt(x, y); if (i >= 0) { if (i === selectSel) chooseChar(i); else { selectSel = i; Sound.sfx.select(); } } }
   else if (state === 'gameover' && stateT > 1.2) startGame();
   else if (state === 'paused') setPaused(false);
@@ -180,8 +181,14 @@ const CH = () => CHARS[charId];
 // ---------------- Estado ----------------
 let state = 'title', stateT = 0, time = 0;
 let night = 1, score = 0, kills = 0, nightKills = 0, combo = 0, comboTimer = 0, maxCombo = 0;
-let best = +localStorage.getItem('eclipse_best') || 0;
-let bestNight = +localStorage.getItem('eclipse_bestNight') || 0;
+// Modo de juego: 'normal' o 'facil' (para las más chiquitas)
+let mode = localStorage.getItem('eclipse_mode') === 'facil' ? 'facil' : 'normal';
+const EASY = () => mode === 'facil';
+const bestKey = k => 'eclipse_' + k + (EASY() ? '_facil' : '');
+let best = 0, bestNight = 0;
+function loadBest() { best = +localStorage.getItem(bestKey('best')) || 0; bestNight = +localStorage.getItem(bestKey('bestNight')) || 0; }
+loadBest();
+function setMode(m) { mode = m; localStorage.setItem('eclipse_mode', m); loadBest(); Sound.sfx.select(); }
 let player;
 let enemies = [], projectiles = [], particles = [], texts = [], effects = [], pickups = [], shockwaves = [], afterimages = [];
 const cam = { x: (WORLD_W - W) / 2 };
@@ -199,7 +206,7 @@ function makePlayer() {
     attackTimer: 0, comboStep: -1, comboWindow: 0, attackQueued: false, attackId: 0,
     dodgeTimer: 0, dodgeDir: 1, dodgeCd: 0, invuln: 0, dashTimer: 0, dashDir: 1, dashId: 0,
     castT: 0, castFrom: 0, castTo: 0, focusing: false, walkT: 0, hurtT: 0, dead: false,
-    stats: { dmg: cs.dmg, regen: 1, speed: cs.speed, waveSize: 1, waveDmg: 1, twinWave: false, flowerChance: 0.07, flowerHeal: 12, killHeal: 0, airJumps: 1 },
+    stats: { dmg: cs.dmg, regen: EASY() ? 1.3 : 1, speed: cs.speed, waveSize: 1, waveDmg: 1, twinWave: false, flowerChance: EASY() ? 0.14 : 0.07, flowerHeal: EASY() ? 15 : 12, killHeal: 0, airJumps: 1 },
   };
 }
 player = makePlayer();
@@ -312,8 +319,8 @@ function chooseUpgrade(i) {
 function gameOver() {
   player.dead = true;
   setState('gameover');
-  if (score > best) { best = score; isNewBest = true; localStorage.setItem('eclipse_best', best); }
-  if (night > bestNight) { bestNight = night; localStorage.setItem('eclipse_bestNight', bestNight); }
+  if (score > best) { best = score; isNewBest = true; localStorage.setItem(bestKey('best'), best); }
+  if (night > bestNight) { bestNight = night; localStorage.setItem(bestKey('bestNight'), bestNight); }
   for (let i = 0; i < 40; i++) addParticle(player.x, player.y - 35, rand(-200, 200), rand(-300, 50), rand(0.6, 1.4), rand(2, 4), pick(['#9b7bff', '#ffd27a', '#1a1030']), 'ember', 300);
   Sound.sfx.gameover();
 }
@@ -538,8 +545,8 @@ function updateEclipse(dt) {
 function hurtPlayer(dmg, srcX, src = '?') {
   const p = player;
   if (p.invuln > 0 || state !== 'play' || p.dead) return;
-  dmg = Math.round(dmg);
-  p.hp -= dmg; p.invuln = 1.0;
+  dmg = Math.round(dmg * (EASY() ? 0.5 : 1));
+  p.hp -= dmg; p.invuln = EASY() ? 1.4 : 1.0;
   if (window.__eclipseLog) window.__eclipseLog.push({ t: time, night, src, dmg }); p.hurtT = 0.3;
   p.vx = (Math.sign(p.x - srcX) || 1) * 300; p.vy = -280;
   p.attackTimer = 0; p.attackQueued = false; p.dashTimer = 0; p.castT = 0;
@@ -574,7 +581,7 @@ function spawnEnemy(type, nearX) {
   }
   x = clamp(x, 40, WORLD_W - 40);
   const T = ETYPES[type];
-  const hpScale = 1 + (night - 1) * 0.18;
+  const hpScale = (1 + (night - 1) * 0.18) * (EASY() && type !== 'boss' ? 0.75 : 1);
   const e = {
     type, x, y: GROUND, vx: 0, vy: 0, w: T.w, h: T.h, hp: T.hp * hpScale, maxHp: T.hp * hpScale,
     speed: rand(T.speed[0], T.speed[1]) * (1 + night * 0.025), score: T.score,
@@ -591,7 +598,7 @@ function spawnEnemy(type, nearX) {
 function spawnBoss() {
   const n = Math.floor(night / 3);
   const e = spawnEnemy('boss');
-  e.hp = e.maxHp = 820 * (1 + (n - 1) * 0.55);
+  e.hp = e.maxHp = 820 * (1 + (n - 1) * 0.55) * (EASY() ? 0.65 : 1);
   boss = e; bossSpawned = true;
   shake = 14;
   banner = { title: 'Akaitsuki', sub: 'Demonio de la Luna Carmesí', t: 0, dur: 3, red: true };
@@ -601,7 +608,7 @@ function pickType() {
   const w = [['grunt', 1]];
   if (night >= 2) w.push(['leaper', 0.35 + night * 0.1]);
   if (night >= 3) w.push(['spitter', 0.25 + night * 0.08]);
-  if (night >= 5) w.push(['brute', 0.1 + night * 0.03]);
+  if (night >= (EASY() ? 7 : 5)) w.push(['brute', 0.1 + night * 0.03]);
   const total = w.reduce((s, x) => s + x[1], 0);
   let r = Math.random() * total;
   for (const [t, v] of w) { if ((r -= v) <= 0) return t; }
@@ -641,7 +648,7 @@ function damageEnemy(e, dmg, dir, kb, stagger, big = false) {
 }
 
 // Golpes seguidos antes de que el demonio se enfurezca (las primeras noches no se enfurecen)
-const poiseLimit = () => (night <= 2 ? 99 : night <= 5 ? 6 : 4);
+const poiseLimit = () => (EASY() || night <= 2 ? 99 : night <= 5 ? 6 : 4);
 const comboMult = () => 1 + Math.min(3, Math.floor(combo / 10) * 0.5);
 
 function killEnemy(e, burned = false) {
@@ -975,13 +982,13 @@ function updatePlay(dt) {
 
   spawnTimer -= dt;
   const alive = enemies.filter(e => e.type !== 'boss').length;
-  const maxE = isBossNight ? 2 + Math.floor(night / 3) : Math.min(14, 3 + Math.floor(night * 1.5));
-  const interval = Math.max(0.6, 2.4 - night * 0.22) * (isBossNight ? 2.4 : 1);
+  const maxE = isBossNight ? 2 + Math.floor(night / 3) : Math.min(EASY() ? 9 : 14, 3 + Math.floor(night * (EASY() ? 1 : 1.5)));
+  const interval = Math.max(0.6, 2.4 - night * 0.22) * (isBossNight ? 2.4 : 1) * (EASY() ? 1.3 : 1);
   if (spawnTimer <= 0) {
     const canSpawn = pendingDawn <= 0 && (!isBossNight || (bossSpawned && boss)) && (isBossNight || nightTimer > 2.5);
     if (canSpawn && alive < maxE) {
       // Emboscada: desde la noche 4 a veces llegan por los dos lados a la vez
-      if (!isBossNight && night >= 4 && alive < maxE - 1 && Math.random() < Math.min(0.45, 0.15 + night * 0.03)) {
+      if (!isBossNight && !EASY() && night >= 4 && alive < maxE - 1 && Math.random() < Math.min(0.45, 0.15 + night * 0.03)) {
         const l = player.x - 400, r = player.x + 400;
         spawnEnemy(pickType(), l < 60 ? r + 200 : l);
         spawnEnemy(pickType(), r > WORLD_W - 60 ? l - 200 : r);
@@ -1053,6 +1060,7 @@ function update(dt) {
       if (stateT > 0.3) {
         if (pressed.left) { selectSel = (selectSel + 2) % 3; Sound.sfx.select(); }
         if (pressed.right) { selectSel = (selectSel + 1) % 3; Sound.sfx.select(); }
+        if (pressed.mode || pressed.focus) setMode(EASY() ? 'normal' : 'facil');
         if (pressed.opt1) chooseChar(0);
         else if (pressed.opt2) chooseChar(1);
         else if (pressed.opt3) chooseChar(2);
@@ -1892,6 +1900,7 @@ function drawHUD() {
   strokeText(score.toLocaleString('es'), W - 70, 28, '#ffffff');
   ctx.font = `700 12px ${FONT}`;
   strokeText(`Récord ${Math.max(best, score).toLocaleString('es')}`, W - 70, 50, '#bfb0e0', 'rgba(0,0,0,0.7)', 3);
+  if (EASY()) strokeText('🌸 Modo fácil', W - 70, 68, '#ffb3d6', 'rgba(0,0,0,0.7)', 3);
   if (!isTouch) {
     ctx.fillStyle = 'rgba(255,255,255,0.35)'; ctx.fillRect(W - 44, 18, 5, 18); ctx.fillRect(W - 35, 18, 5, 18);
   }
@@ -2030,7 +2039,7 @@ function drawTitle() {
   ctx.globalAlpha = 1;
   if (best > 0) {
     ctx.font = `600 13px ${FONT}`;
-    strokeText(`Récord: ${best.toLocaleString('es')} puntos · Noche ${bestNight}`, cx, 440, '#d8bfe0');
+    strokeText(`Récord${EASY() ? ' (modo fácil)' : ''}: ${best.toLocaleString('es')} puntos · Noche ${bestNight}`, cx, 440, '#d8bfe0');
   }
   if (localStorage.getItem('eclipse_introSeen')) {
     ctx.font = `600 13px ${FONT}`;
@@ -2091,8 +2100,26 @@ function drawSelect() {
     ctx.textAlign = 'center';
     if (!isTouch) { ctx.font = `700 12px sans-serif`; ctx.fillStyle = '#8f7fb8'; ctx.fillText(`[${i + 1}]`, r.x + r.w / 2, y0 + r.h - 6); }
   });
-  ctx.font = `600 14px ${FONT}`;
-  strokeText(isTouch ? 'Toca una cazadora para elegirla (toca otra vez para empezar)' : '← → para elegir · ENTER para empezar · ESC para volver', W / 2, H - 30, '#c9b8e8');
+  // Botones de modo
+  ctx.textBaseline = 'middle';
+  for (const m of ['facil', 'normal']) {
+    const r = MODE_BTN[m], on = mode === m;
+    ctx.fillStyle = on ? (m === 'facil' ? 'rgba(255,120,180,0.9)' : 'rgba(120,90,200,0.9)') : 'rgba(22,14,40,0.85)';
+    ctx.strokeStyle = on ? '#ffffff' : '#5a4a7a'; ctx.lineWidth = on ? 2 : 1;
+    ctx.beginPath(); ctx.roundRect(r.x, r.y, r.w, r.h, 14); ctx.fill(); ctx.stroke();
+    ctx.font = `800 15px ${FONT}`; ctx.textAlign = 'center'; ctx.fillStyle = on ? '#ffffff' : '#a99cc9';
+    ctx.fillText(m === 'facil' ? '🌸 Modo fácil' : '⚔ Modo normal', r.x + r.w / 2, r.y + r.h / 2 + 1);
+  }
+  ctx.font = `600 12px ${FONT}`; ctx.textAlign = 'left'; ctx.fillStyle = '#c9b8e8';
+  ctx.fillText(EASY() ? 'Demonios más débiles y lentos, menos daño.' : 'El desafío de siempre.', MODE_BTN.normal.x + MODE_BTN.normal.w + 14, MODE_BTN.normal.y + 15);
+  ctx.textAlign = 'center';
+  ctx.font = `600 12px ${FONT}`;
+  strokeText(isTouch ? 'Toca una cazadora para elegirla (toca otra vez para empezar)' : '← → elegir · F cambiar modo · ENTER empezar · ESC volver', W / 2, H - 9, '#c9b8e8', 'rgba(0,0,0,0.8)', 3);
+}
+const MODE_BTN = { facil: { x: W / 2 - 250, y: 490, w: 150, h: 30 }, normal: { x: W / 2 - 90, y: 490, w: 150, h: 30 } };
+function modeAt(x, y) {
+  for (const m in MODE_BTN) { const r = MODE_BTN[m]; if (x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h) return m; }
+  return null;
 }
 
 function drawPause() {
@@ -2119,7 +2146,7 @@ function drawGameOver() {
   ctx.font = `800 64px ${FONT}`;
   strokeText('La noche te ha vencido', W / 2, H / 2 - 90, '#ff8a8a', 'rgba(0,0,0,0.9)', 8);
   ctx.font = `700 22px ${FONT}`;
-  strokeText(`Llegaste a la noche ${night} · ${kills} demonios purificados`, W / 2, H / 2 - 20, '#f0e6ff');
+  strokeText(`Llegaste a la noche ${night} · ${kills} demonios purificados${EASY() ? ' · Modo fácil' : ''}`, W / 2, H / 2 - 20, '#f0e6ff');
   ctx.font = `800 34px ${FONT}`;
   strokeText(`${score.toLocaleString('es')} puntos`, W / 2, H / 2 + 26, '#ffe9b8');
   if (isNewBest) { ctx.font = `800 18px ${FONT}`; strokeText('¡Nuevo récord!', W / 2, H / 2 + 62, '#ffd27a'); }
@@ -3132,6 +3159,7 @@ window.__eclipse = {
   get taken() { return taken; }, get upgradeOptions() { return upgradeOptions; }, get time() { return time; },
   freeze(on) { frozen = on; },
   gotoNight(n) { startNight(n); },
+  setMode(m) { setMode(m); },
   start(id) { charId = id; startGame(); },
   step(n, dt = 1 / 60, brain) {
     for (let i = 0; i < n; i++) {
