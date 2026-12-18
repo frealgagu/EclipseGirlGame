@@ -27,10 +27,13 @@ window.STORY = {
     sakura: {
       name: 'Sakura',
       look: 'Pelo largo, esponjoso y rosado como algodón de azúcar. Un ojo azul y el otro rosado. Siempre de rosa. Bumeranes rosas.',
+      portrait: 'img/sakura-portrait.png',
       story: 'Una gotita de sangre de demonio cayó en un cortecito de su dedo y la convirtió en mitad demonio. No recuerda lo que pasó.',
     },
     sumiku: {
-      name: 'Sumiku', // pendiente de confirmar el nombre
+      name: 'Sumiku',
+      look: 'Pelo negro largo. Kimono azul oscuro con copos de nieve. Adorno de copo de nieve en el pelo. Ojos gris azulado.',
+      portrait: 'img/sumiku-portrait.png',
       story: 'Toda su familia era de cazadores de demonios y estaba muy en contra de ellos, porque los demonios hacían mucho mal. '
            + 'Ella decidió ser cazadora también, pero sin dejar de ser quien es por dentro. Por eso es tan feliz.',
     },
