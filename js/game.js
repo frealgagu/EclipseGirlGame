@@ -133,7 +133,7 @@ const UPGRADES = [
   { id: 'speed', kanji: '影', name: 'Pasos de Sombra', desc: '+12% de velocidad y esquiva más frecuente.', apply: p => { p.stats.speed *= 1.12; } },
   { id: 'flower', kanji: '藤', name: 'Bendición de Glicina', desc: 'Los demonios sueltan más flores y curan más.', apply: p => { p.stats.flowerChance += 0.08; p.stats.flowerHeal += 8; } },
   { id: 'twin', kanji: '双', name: 'Técnica Gemela', desc: 'La Primera Forma se lanza también hacia atrás.', max: 1, apply: p => { p.stats.twinWave = true; } },
-  { id: 'will', kanji: '志', name: 'Voluntad Inquebrantable', desc: 'Recuperas 3 de vida por cada demonio eliminado.', apply: p => { p.stats.killHeal += 3; } },
+  { id: 'will', kanji: '志', name: 'Voluntad Inquebrantable', desc: 'Recuperas 1 de vida por cada demonio eliminado (máx. 2 veces).', max: 2, apply: p => { p.stats.killHeal += 1; } },
   { id: 'air', kanji: '跳', name: 'Salto Lunar', desc: 'Un salto adicional en el aire.', max: 2, apply: p => { p.stats.airJumps += 1; } },
   { id: 'lungs', kanji: '肺', name: 'Pulmones de Fuego', desc: '+25 de Aliento máximo y Aliento lleno.', apply: p => { p.maxBreath += 25; p.breath = p.maxBreath; } },
 ];
