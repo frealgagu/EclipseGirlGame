@@ -41,7 +41,7 @@ En el celular aparecen botones táctiles.
 |---|---|---|---|
 | **Sakura** | del Cerezo | Bumeranes rosas | Rápida; su bumerán va y vuelve |
 | **Sumiku** | de la Niebla | Katana | Pega más fuerte; su onda de niebla atraviesa |
-| **Yuki** | de la Nieve | Naginata | Más vida y alcance; lanza tres esquirlas de hielo |
+| **Shirayuki (Yuki)** | de la Nieve | Naginata | Más vida y alcance; lanza tres esquirlas de hielo |
 
 Se elige la cazadora antes de cada partida.
 

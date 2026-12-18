@@ -110,42 +110,42 @@ Escena: Sakura y Sumiku sentadas en un tejado bajo la luna. Sumiku sonríe enorm
 
 ---
 
-## Capítulo 4 · Yuki, la chica de la nieve
+## Capítulo 4 · Shirayuki, la chica de la nieve
 
-### 4.1 La familia en el hielo
-
-📎 Adjuntar: `yuki-referencia.jpg`
-
-```
-Ilustración anime de alta calidad, estilo manga shōjo moderno, muy detallada, colores suaves y brillantes, iluminación mágica, ojos grandes y expresivos. Ambientación del Japón tradicional con toque de fantasía. Ropa recatada, apta para todo público. Sin texto ni letras en la imagen. Formato horizontal 16:9.
-
-Yuki: chica anime de 14 años, pelo negro largo con mechas azules en las puntas, adorno plateado en el pelo, ojos azules intensos, expresión seria, kimono celeste y blanco con copos de nieve y haori blanco, naginata con hoja de hielo.
-
-Escena: Interior de una casa japonesa en las montañas, de noche, con luz roja entrando por la ventana. Tres personas (un papá, una mamá y un niño pequeño) duermen tranquilas dentro de grandes cristales de hielo azul brillante. Yuki, más pequeña, de rodillas frente a ellos, llorando. Triste pero no aterrador.
-```
-
-### 4.2 El entrenamiento
+### 4.1 Una infancia feliz
 
 📎 Adjuntar: `yuki-referencia.jpg`
 
 ```
 Ilustración anime de alta calidad, estilo manga shōjo moderno, muy detallada, colores suaves y brillantes, iluminación mágica, ojos grandes y expresivos. Ambientación del Japón tradicional con toque de fantasía. Ropa recatada, apta para todo público. Sin texto ni letras en la imagen. Formato horizontal 16:9.
 
-Yuki: chica anime de 14 años, pelo negro largo con mechas azules en las puntas, adorno plateado en el pelo, ojos azules intensos, expresión seria, kimono celeste y blanco con copos de nieve y haori blanco, naginata con hoja de hielo.
+Yuki (Shirayuki): chica anime de 14 años, japonesa con raíces colombianas, pelo negro largo con mechas azules en las puntas, adorno plateado en el pelo, ojos azules intensos, expresión seria, kimono celeste y blanco con copos de nieve y haori blanco, naginata con hoja de hielo.
 
-Escena: Yuki entrenando sola en un bosque nevado, girando su naginata y creando un remolino de copos de nieve brillantes. Expresión muy seria y decidida.
+Escena: Yuki de niña (unos 7 años) en una casa japonesa acogedora, riendo feliz de la mano de sus papás y de su hermano mayor (unos 12 años, pelo negro). Mesa con comida, luz cálida, un detalle colombiano en la casa (una bandera pequeña amarilla, azul y roja o una mochila tejida de colores). Ambiente tierno y feliz.
 ```
 
-### 4.3 La promesa
+### 4.2 Sola bajo la nieve
 
 📎 Adjuntar: `yuki-referencia.jpg`
 
 ```
 Ilustración anime de alta calidad, estilo manga shōjo moderno, muy detallada, colores suaves y brillantes, iluminación mágica, ojos grandes y expresivos. Ambientación del Japón tradicional con toque de fantasía. Ropa recatada, apta para todo público. Sin texto ni letras en la imagen. Formato horizontal 16:9.
 
-Yuki: chica anime de 14 años, pelo negro largo con mechas azules en las puntas, adorno plateado en el pelo, ojos azules intensos, expresión seria, kimono celeste y blanco con copos de nieve y haori blanco, naginata con hoja de hielo.
+Yuki (Shirayuki): chica anime de 14 años, japonesa con raíces colombianas, pelo negro largo con mechas azules en las puntas, adorno plateado en el pelo, ojos azules intensos, expresión seria, kimono celeste y blanco con copos de nieve y haori blanco, naginata con hoja de hielo.
 
-Escena: Yuki de pie en lo alto de una montaña nevada mirando hacia un pueblo lejano, el viento mueve su pelo y su haori. Al fondo una luna roja. Expresión seria.
+Escena: Yuki de niña, sola, sentada en la nieve frente a su casa de noche, abrazando la bufanda de su hermano mayor. Las ventanas de las casas vecinas están cerradas y oscuras. Triste pero no aterrador, sin sangre ni violencia.
+```
+
+### 4.3 La mejor amiga y la cazadora
+
+📎 Adjuntar: `yuki-referencia.jpg`
+
+```
+Ilustración anime de alta calidad, estilo manga shōjo moderno, muy detallada, colores suaves y brillantes, iluminación mágica, ojos grandes y expresivos. Ambientación del Japón tradicional con toque de fantasía. Ropa recatada, apta para todo público. Sin texto ni letras en la imagen. Formato horizontal 16:9.
+
+Yuki (Shirayuki): chica anime de 14 años, japonesa con raíces colombianas, pelo negro largo con mechas azules en las puntas, adorno plateado en el pelo, ojos azules intensos, expresión seria, kimono celeste y blanco con copos de nieve y haori blanco, naginata con hoja de hielo.
+
+Escena: imagen dividida en dos. A la izquierda, Yuki de niña riendo con su mejor amiga bajo un árbol de cerezo. A la derecha, Yuki ya adolescente, con su naginata de hielo, en lo alto de una montaña nevada mirando hacia un pueblo lejano bajo una luna roja, expresión seria y decidida.
 ```
 
 ---
@@ -174,7 +174,7 @@ Ilustración anime de alta calidad, estilo manga shōjo moderno, muy detallada, 
 
 Sakura: chica anime de 14 años, pelo rosado muy largo y esponjoso como algodón de azúcar, ojo DERECHO azul y ojo IZQUIERDO rosado, flores de cerezo en el pelo, kimono rosado con corazones y flores de cerezo, dos bumeranes rosados en forma de V.
 Sumiku: chica anime de 14 años, pelo negro largo y liso con flequillo, adorno de copo de nieve blanco en el pelo, ojos gris azulado, siempre sonriente, kimono azul marino con copos de nieve blancos, katana con empuñadura azul.
-Yuki: chica anime de 14 años, pelo negro largo con mechas azules en las puntas, adorno plateado en el pelo, ojos azules intensos, expresión seria, kimono celeste y blanco con copos de nieve y haori blanco, naginata con hoja de hielo.
+Yuki (Shirayuki): chica anime de 14 años, japonesa con raíces colombianas, pelo negro largo con mechas azules en las puntas, adorno plateado en el pelo, ojos azules intensos, expresión seria, kimono celeste y blanco con copos de nieve y haori blanco, naginata con hoja de hielo.
 
 Escena: Yuki cae del cielo apuntando su naginata de hielo hacia Sakura, que tiene los ojos brillando. Sumiku se mete en medio con los brazos abiertos para detenerla. Luna roja al fondo. Escena dinámica.
 ```
@@ -192,7 +192,7 @@ Ilustración anime de alta calidad, estilo manga shōjo moderno, muy detallada, 
 
 Sakura: chica anime de 14 años, pelo rosado muy largo y esponjoso como algodón de azúcar, ojo DERECHO azul y ojo IZQUIERDO rosado, flores de cerezo en el pelo, kimono rosado con corazones y flores de cerezo, dos bumeranes rosados en forma de V.
 Sumiku: chica anime de 14 años, pelo negro largo y liso con flequillo, adorno de copo de nieve blanco en el pelo, ojos gris azulado, siempre sonriente, kimono azul marino con copos de nieve blancos, katana con empuñadura azul.
-Yuki: chica anime de 14 años, pelo negro largo con mechas azules en las puntas, adorno plateado en el pelo, ojos azules intensos, expresión seria, kimono celeste y blanco con copos de nieve y haori blanco, naginata con hoja de hielo.
+Yuki (Shirayuki): chica anime de 14 años, japonesa con raíces colombianas, pelo negro largo con mechas azules en las puntas, adorno plateado en el pelo, ojos azules intensos, expresión seria, kimono celeste y blanco con copos de nieve y haori blanco, naginata con hoja de hielo.
 
 Escena: Dojo japonés de madera de día. Sumiku entrena feliz con su katana, Sakura practica con los bumeranes, y Yuki está apartada con los brazos cruzados, mirando a Sakura con desconfianza.
 ```
@@ -205,7 +205,7 @@ Escena: Dojo japonés de madera de día. Sumiku entrena feliz con su katana, Sak
 Ilustración anime de alta calidad, estilo manga shōjo moderno, muy detallada, colores suaves y brillantes, iluminación mágica, ojos grandes y expresivos. Ambientación del Japón tradicional con toque de fantasía. Ropa recatada, apta para todo público. Sin texto ni letras en la imagen. Formato horizontal 16:9.
 
 Sakura: chica anime de 14 años, pelo rosado muy largo y esponjoso como algodón de azúcar, ojo DERECHO azul y ojo IZQUIERDO rosado, flores de cerezo en el pelo, kimono rosado con corazones y flores de cerezo, dos bumeranes rosados en forma de V.
-Yuki: chica anime de 14 años, pelo negro largo con mechas azules en las puntas, adorno plateado en el pelo, ojos azules intensos, expresión seria, kimono celeste y blanco con copos de nieve y haori blanco, naginata con hoja de hielo.
+Yuki (Shirayuki): chica anime de 14 años, japonesa con raíces colombianas, pelo negro largo con mechas azules en las puntas, adorno plateado en el pelo, ojos azules intensos, expresión seria, kimono celeste y blanco con copos de nieve y haori blanco, naginata con hoja de hielo.
 
 Escena: De noche, un ogro demonio azul enorme con un garrote de hierro ataca. Sakura salta delante de Yuki para protegerla con sus bumeranes cruzados. Yuki, sorprendida, mira a Sakura.
 ```
@@ -218,7 +218,7 @@ Escena: De noche, un ogro demonio azul enorme con un garrote de hierro ataca. Sa
 Ilustración anime de alta calidad, estilo manga shōjo moderno, muy detallada, colores suaves y brillantes, iluminación mágica, ojos grandes y expresivos. Ambientación del Japón tradicional con toque de fantasía. Ropa recatada, apta para todo público. Sin texto ni letras en la imagen. Formato horizontal 16:9.
 
 Sakura: chica anime de 14 años, pelo rosado muy largo y esponjoso como algodón de azúcar, ojo DERECHO azul y ojo IZQUIERDO rosado, flores de cerezo en el pelo, kimono rosado con corazones y flores de cerezo, dos bumeranes rosados en forma de V.
-Yuki: chica anime de 14 años, pelo negro largo con mechas azules en las puntas, adorno plateado en el pelo, ojos azules intensos, expresión seria, kimono celeste y blanco con copos de nieve y haori blanco, naginata con hoja de hielo.
+Yuki (Shirayuki): chica anime de 14 años, japonesa con raíces colombianas, pelo negro largo con mechas azules en las puntas, adorno plateado en el pelo, ojos azules intensos, expresión seria, kimono celeste y blanco con copos de nieve y haori blanco, naginata con hoja de hielo.
 
 Escena: Yuki y Sakura sentadas en un banco de madera bajo un farol, Sakura con una curita en la mejilla. Yuki mira hacia abajo y casi sonríe. Ambiente tranquilo.
 ```
@@ -279,7 +279,7 @@ Ilustración anime de alta calidad, estilo manga shōjo moderno, muy detallada, 
 
 Sakura: chica anime de 14 años, pelo rosado muy largo y esponjoso como algodón de azúcar, ojo DERECHO azul y ojo IZQUIERDO rosado, flores de cerezo en el pelo, kimono rosado con corazones y flores de cerezo, dos bumeranes rosados en forma de V.
 Sumiku: chica anime de 14 años, pelo negro largo y liso con flequillo, adorno de copo de nieve blanco en el pelo, ojos gris azulado, siempre sonriente, kimono azul marino con copos de nieve blancos, katana con empuñadura azul.
-Yuki: chica anime de 14 años, pelo negro largo con mechas azules en las puntas, adorno plateado en el pelo, ojos azules intensos, expresión seria, kimono celeste y blanco con copos de nieve y haori blanco, naginata con hoja de hielo.
+Yuki (Shirayuki): chica anime de 14 años, japonesa con raíces colombianas, pelo negro largo con mechas azules en las puntas, adorno plateado en el pelo, ojos azules intensos, expresión seria, kimono celeste y blanco con copos de nieve y haori blanco, naginata con hoja de hielo.
 
 Escena: Vista en tres partes de un pueblo japonés de noche durante un eclipse: Sakura pelea en una calle con pétalos rosados, Sumiku en otra calle con niebla plateada, Yuki en otra calle con nieve. Todas rodeadas de demonios.
 ```
@@ -293,7 +293,7 @@ Ilustración anime de alta calidad, estilo manga shōjo moderno, muy detallada, 
 
 Sakura: chica anime de 14 años, pelo rosado muy largo y esponjoso como algodón de azúcar, ojo DERECHO azul y ojo IZQUIERDO rosado, flores de cerezo en el pelo, kimono rosado con corazones y flores de cerezo, dos bumeranes rosados en forma de V.
 Sumiku: chica anime de 14 años, pelo negro largo y liso con flequillo, adorno de copo de nieve blanco en el pelo, ojos gris azulado, siempre sonriente, kimono azul marino con copos de nieve blancos, katana con empuñadura azul.
-Yuki: chica anime de 14 años, pelo negro largo con mechas azules en las puntas, adorno plateado en el pelo, ojos azules intensos, expresión seria, kimono celeste y blanco con copos de nieve y haori blanco, naginata con hoja de hielo.
+Yuki (Shirayuki): chica anime de 14 años, japonesa con raíces colombianas, pelo negro largo con mechas azules en las puntas, adorno plateado en el pelo, ojos azules intensos, expresión seria, kimono celeste y blanco con copos de nieve y haori blanco, naginata con hoja de hielo.
 Akaitsuki: demonio con forma de mujer alta y elegante, pelo blanco muy largo, dos cuernos negros curvos, piel pálida, ojos rojos brillantes, luna creciente roja en la frente, kimono carmesí con lunas doradas, sonrisa burlona, aura roja.
 
 Escena: Sakura, Sumiku y Yuki juntas, atacando a la vez a Akaitsuki. De sus armas salen tres estelas de luz: rosada con pétalos, plateada con niebla y azul con nieve, que se unen en un eclipse de luz brillante. La luna roja se rompe en pétalos.
@@ -303,16 +303,16 @@ Escena: Sakura, Sumiku y Yuki juntas, atacando a la vez a Akaitsuki. De sus arma
 
 ## Capítulo 9 · El amanecer
 
-### 9.1 La mariposa de nieve
+### 9.1 Ya no estoy sola
 
 📎 Adjuntar: `yuki-referencia.jpg`
 
 ```
 Ilustración anime de alta calidad, estilo manga shōjo moderno, muy detallada, colores suaves y brillantes, iluminación mágica, ojos grandes y expresivos. Ambientación del Japón tradicional con toque de fantasía. Ropa recatada, apta para todo público. Sin texto ni letras en la imagen. Formato horizontal 16:9.
 
-Yuki: chica anime de 14 años, pelo negro largo con mechas azules en las puntas, adorno plateado en el pelo, ojos azules intensos, expresión seria, kimono celeste y blanco con copos de nieve y haori blanco, naginata con hoja de hielo.
+Yuki (Shirayuki): chica anime de 14 años, japonesa con raíces colombianas, pelo negro largo con mechas azules en las puntas, adorno plateado en el pelo, ojos azules intensos, expresión seria, kimono celeste y blanco con copos de nieve y haori blanco, naginata con hoja de hielo.
 
-Escena: Al amanecer, una mariposa hecha de nieve brillante se posa en la mano de Yuki. Yuki sonríe por primera vez, con lágrimas de felicidad. Cielo naranja y rosado.
+Escena: Al amanecer, Yuki mira el cielo naranja y rosado con lágrimas de felicidad, y sonríe por primera vez en mucho tiempo. En las nubes se adivinan suavemente las siluetas de sus papás, su hermano mayor y su mejor amiga, sonriéndole.
 ```
 
 ### 9.2 Las tres amigas
@@ -324,7 +324,7 @@ Ilustración anime de alta calidad, estilo manga shōjo moderno, muy detallada, 
 
 Sakura: chica anime de 14 años, pelo rosado muy largo y esponjoso como algodón de azúcar, ojo DERECHO azul y ojo IZQUIERDO rosado, flores de cerezo en el pelo, kimono rosado con corazones y flores de cerezo, dos bumeranes rosados en forma de V.
 Sumiku: chica anime de 14 años, pelo negro largo y liso con flequillo, adorno de copo de nieve blanco en el pelo, ojos gris azulado, siempre sonriente, kimono azul marino con copos de nieve blancos, katana con empuñadura azul.
-Yuki: chica anime de 14 años, pelo negro largo con mechas azules en las puntas, adorno plateado en el pelo, ojos azules intensos, expresión seria, kimono celeste y blanco con copos de nieve y haori blanco, naginata con hoja de hielo.
+Yuki (Shirayuki): chica anime de 14 años, japonesa con raíces colombianas, pelo negro largo con mechas azules en las puntas, adorno plateado en el pelo, ojos azules intensos, expresión seria, kimono celeste y blanco con copos de nieve y haori blanco, naginata con hoja de hielo.
 
 Escena: Sakura, Sumiku y Yuki juntas al amanecer en lo alto de una colina sobre el pueblo, abrazadas y sonriendo, con el sol saliendo detrás. Pétalos de cerezo en el aire. Sakura sonríe de verdad.
 ```

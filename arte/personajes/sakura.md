@@ -48,6 +48,16 @@ Empieza cada uno con: `[ESTILO] + [DESCRIPCIÓN FIJA] + [KIMONO DE CAZADORA] + [
 | `sakura-dolor.png` | `Gesto de dolor, ojos apretados, sujetándose la mano que le arde.` |
 | `sakura-brillo.png` | `Transformada: el pelo flota como si hubiera viento, los dos ojos brillan intensamente (azul y rosado), marquitas brillantes rosadas con forma de flor en los brazos, aura rosada mágica.` |
 
+## Forma demonio 😈
+
+**Referencia:** `referencias/sakura-forma-demonio.jpg`, la imagen que hicieron ustedes.
+
+```
+Sakura en su forma demonio: el pelo rosado se eriza y flota con fuerza, le salen dos cuernos curvos de color magenta oscuro, colmillos, uñas largas como garras de color morado oscuro y marcas rojizas como grietas en la cara y los brazos. Sus ojos brillan muchísimo (uno rosado y otro azul). La rodea un aura rosada y fucsia explosiva, con rocas flotando y pétalos de cerezo. Expresión furiosa. Viste su suéter blanco.
+```
+
+> Ojo con los ojos: en la historia el ojo **derecho** de Sakura es **azul** y el **izquierdo** es **rosado**. En esta imagen salieron al revés; si importa, pídanle a la IA que los corrija.
+
 ## Pose de combate
 
 ```

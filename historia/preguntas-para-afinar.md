@@ -12,10 +12,11 @@ Estas son cosas que **ustedes** deberían decidir. Respondan las que quieran y c
 5. ¿Por qué Sumiku piensa distinto a su familia? ¿Le pasó algo cuando era chiquita?
 6. ¿Su arma es la katana o quieren otra?
 
-## Yuki ❄️
-7. ¿Les gusta la idea de la familia dormida en el hielo, o tienen otra historia para Yuki?
-8. ¿Cómo se llama su hermanito? ¿Y su maestro?
-9. ¿Qué cosa le gusta a Yuki en secreto (algo tierno, aunque sea seria)?
+## Shirayuki (Yuki) ❄️
+7. ¿Cómo se llaman su hermano mayor y su mejor amiga?
+8. ¿El demonio que atacó su casa era Akaitsuki o uno de sus demonios? ¿Y el que se llevó a su amiga?
+9. ¿Qué tiene de sus raíces colombianas (una palabra, una comida, algo que guarda de su familia)?
+10. ¿Qué cosa le gusta en secreto (algo tierno, aunque sea seria)?
 
 ## Akaitsuki 🌕
 10. ¿Akaitsuki siempre fue mala, o tiene una historia triste?

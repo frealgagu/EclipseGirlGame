@@ -6,6 +6,7 @@ Aquí está **la historia completa inventada** para que la lean, la cambien y la
 |---|---|
 | `historia-completa.md` | La historia contada capítulo por capítulo, con los diálogos. **Empiecen por aquí.** |
 | `escenas-para-imagenes.md` | Cada escena importante con su **prompt listo para copiar y pegar en Gemini**. |
+| `personajes/` | Las historias **originales** que escribieron las autoras (por ejemplo, la de Shirayuki). |
 | `preguntas-para-afinar.md` | Cosas que ustedes tienen que decidir (nombres, secretos, la cuarta chica…). |
 
 ## Cómo usarla
@@ -23,7 +24,7 @@ Aquí está **la historia completa inventada** para que la lean, la cambien y la
 | 1. La sangre del demonio | La introducción (ya está) |
 | 2. La noche del eclipse | Antes de la noche 1 |
 | 3. Sumiku, la cazadora feliz | Antes de la noche 2 |
-| 4 y 5. Yuki y la primera luna roja | Antes de la noche 3 (primer jefe) |
+| 4 y 5. Shirayuki y la primera luna roja | Antes de la noche 3 (primer jefe) |
 | 6. Tres cazadoras | Antes de las noches 4 y 5 |
 | 7. La segunda luna roja | Antes de la noche 6 (segundo jefe) |
 | 8. La última noche del eclipse | Antes de la noche 9 (jefe final) |

@@ -107,7 +107,7 @@ canvas.addEventListener('pointermove', ev => {
 // ---------------- Imágenes ----------------
 const IMG = {};
 for (const [k, src] of [['trio', 'img/trio.jpg'], ['portrait', 'img/sakura-portrait.png'], ['kimono', 'img/sakura-kimono.jpg'], ['portrait_sumiku', 'img/sumiku-portrait.png'], ['portrait_yuki', 'img/yuki-portrait.png'],
-  ['p1', 'img/comic-p1.jpg'], ['p2', 'img/comic-p2.jpg'], ['p3', 'img/comic-p3.jpg'], ['p4', 'img/comic-p4.jpg']]) {
+  ['p1', 'img/comic-p1.jpg'], ['p2', 'img/comic-p2.jpg'], ['p3', 'img/comic-p3.jpg'], ['p4', 'img/comic-p4.jpg'], ['demon', 'img/sakura-demonio.jpg']]) {
   const im = new Image(); im.src = src; IMG[k] = im;
 }
 const imgReady = im => im && im.complete && im.naturalWidth > 0;
@@ -163,7 +163,7 @@ const CHARS = {
     fx: { parts: ['#e8ecff', '#c4cdee', '#ffffff'], ptype: 'smoke', main: '#a8b8f0', glow: '170,190,255', light: '235,240,255', ghost: '#b8c4ff', bar: ['#6a7ab8', '#eef2ff'], corona: ['240,245,255', '170,190,255', '120,140,220'] },
   },
   yuki: {
-    id: 'yuki', name: 'Yuki', kanji: '雪', voice: 540, title: 'Seria y brava',
+    id: 'yuki', name: 'Shirayuki', kanji: '雪', voice: 540, title: 'Seria y brava, con raíces colombianas',
     breath: 'Respiración de la Nieve', weapon: 'naginata', weaponName: 'Naginata',
     forms: ['Esquirlas de Nieve', 'Ventisca Feroz', 'Eclipse de Nieve'],
     desc: 'Más vida y la naginata llega más lejos. Lanza tres esquirlas de hielo a la vez.',
@@ -1840,6 +1840,19 @@ function drawEclipse() {
     ctx.beginPath(); ctx.arc(x, y, R + k * 600, 0, TAU); ctx.stroke();
   }
   ctx.restore();
+  // Sakura: aparece su forma demonio en una franja (corte de anime)
+  if (charId === 'sakura' && imgReady(IMG.demon) && t < 1.05) {
+    const im = IMG.demon, sIn = easeOut(clamp(t / 0.22, 0, 1)), sOut = clamp((1.05 - t) / 0.25, 0, 1);
+    const sc = W / im.naturalWidth, ih = im.naturalHeight * sc, slide = (1 - sIn) * W * 0.6;
+    ctx.save();
+    ctx.globalAlpha = sOut;
+    ctx.beginPath(); ctx.moveTo(0, 175); ctx.lineTo(W, 135); ctx.lineTo(W, 345); ctx.lineTo(0, 385); ctx.closePath();
+    ctx.fillStyle = '#ff5fa2'; ctx.save(); ctx.translate(0, -6); ctx.fill(); ctx.restore();
+    ctx.save(); ctx.translate(0, 6); ctx.fill(); ctx.restore();
+    ctx.clip();
+    ctx.drawImage(im, slide, 260 - ih * 0.4 - t * 20, W, ih);
+    ctx.restore();
+  }
 }
 
 function drawBar(x, y, w, h, v, col, bg = 'rgba(0,0,0,0.55)') {

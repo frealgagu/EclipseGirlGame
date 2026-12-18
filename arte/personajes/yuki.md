@@ -1,14 +1,14 @@
-# ❄️ Yuki
+# ❄️ Shirayuki (Yuki)
 
 **Referencia para adjuntar:** `referencias/yuki-referencia.jpg` (la del pelo con mechas azules, a la derecha en `las-tres.jpg`).
 
 ## Descripción fija (copiar siempre igual)
 
 ```
-Yuki: chica anime de unos 14 años, cazadora de demonios.
+Shirayuki (Yuki): chica anime de unos 14 años, japonesa con raíces colombianas, cazadora de demonios.
 Pelo negro muy largo y liso con mechas azules en las puntas, con flequillo, y un adorno plateado con forma de cascabel en el pelo.
 Ojos azules intensos.
-Personalidad: muy seria, brava y de pocas palabras, porque un demonio le hizo algo a su familia.
+Personalidad: muy seria, brava y de pocas palabras, porque un demonio le quitó a su familia y a su mejor amiga.
 Usa la Respiración de la Nieve.
 ```
 

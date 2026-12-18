@@ -49,13 +49,15 @@ window.STORY = {
            + 'Ella decidió ser cazadora también, pero sin dejar de ser quien es por dentro. Por eso es tan feliz.',
     },
     yuki: {
-      name: 'Yuki',
+      name: 'Shirayuki',
       look: 'Pelo negro largo con mechas azules. Kimono celeste y blanco. Adorno plateado en el pelo. Ojos azules.',
       portrait: 'img/yuki-portrait.png',
       // Bases anime propias (PNG con fondo transparente). Ejemplo:
       // images: { normal: 'img/personajes/yuki/normal.png', feliz: 'img/personajes/yuki/feliz.png' },
       images: {},
-      story: 'Es muy seria, porque un demonio le hizo algo a su familia. (Historia en construcción: que sea distinta a la de Sakura.)',
+      story: 'Shirayuki (Yuki) nació en Japón y tiene raíces colombianas. Un demonio le quitó a sus papás y a su hermano mayor, que murió protegiéndola; '
+           + 'los vecinos oyeron sus gritos y no ayudaron. Una mejor amiga la hizo volver a sonreír, pero un demonio también se la quitó. '
+           + 'Se hizo cazadora para que nadie más pase por lo mismo, y superó la Prueba Final.',
     },
   },
 
@@ -95,9 +97,11 @@ window.STORY = {
     3: [
       { scene: 'talk', bg: 'luna roja', chars: [{ id: 'yuki', pos: 'centro', expr: 'triste' }],
         lines: [
-          ['narr', 'Lejos, en las montañas, Akaitsuki había dejado dormida en el hielo a la familia de Yuki.'],
-          ['yuki', 'Dormirán hasta que se rompa la Luna Carmesí...', 'triste'],
-          ['yuki', 'No voy a sonreír hasta que mi familia despierte. Lo prometo.', 'enojada'],
+          ['narr', 'Shirayuki, a quien sus amigas llaman Yuki, perdió a sus papás por culpa de un demonio.'],
+          ['narr', 'Su hermano mayor intentó protegerla... y tampoco volvió.'],
+          ['narr', 'Después encontró una mejor amiga que la hizo sonreír otra vez. Pero un demonio también se la quitó.'],
+          ['yuki', 'Por eso me convertí en cazadora. Para que nadie más pase por lo mismo que yo.', 'triste'],
+          ['yuki', 'Los demonios vienen de la Luna Carmesí. Esta vez no voy a llegar tarde.', 'enojada'],
         ] },
       { scene: 'talk', bg: 'luna roja', sfx: [[0.3, 'roar']],
         chars: [{ id: 'sakura', pos: 'izq', expr: 'sorpresa' }, { id: 'akaitsuki', pos: 'der' }],
@@ -130,7 +134,7 @@ window.STORY = {
         lines: [
           ['narr', 'Esa noche, un ogro atacó a Yuki por la espalda. Sakura recibió el golpe por ella.'],
           ['yuki', '¿Por qué hiciste eso? Yo te traté mal.', 'sorpresa'],
-          ['sakura', 'Porque tú también estás protegiendo a alguien. Lo veo en tus ojos.', 'normal'],
+          ['sakura', 'Porque sé que tú también perdiste a alguien. No quiero que estés sola.', 'normal'],
           ['yuki', '...Gracias.', 'feliz'],
           ['sumiku', '¡Bien! ¡Cada una en su calle! ¡Si alguna necesita ayuda, gritamos fuerte!', 'feliz'],
         ] },
@@ -142,7 +146,15 @@ window.STORY = {
         lines: [
           ['akaitsuki', '¿Te arde la sangre, pequeña? Únete a mí y nunca más te dolerá.'],
           ['sakura', 'Ahora me acuerdo... la gotita... la cara de mi familia...', 'dolor'],
-          ['sakura', '¡Me arde, pero soy yo! ¡Soy Sakura, y nunca seré tuya!', 'brillo'],
+        ] },
+      // Imagen de la forma demonio de Sakura (img/sakura-demonio.jpg)
+      { scene: 'panel', img: 'demon', shake: true, dur: 6, sfx: [[0.2, 'transform'], [0.4, 'roar']],
+        lines: [
+          [0.6, 'narr', 'La sangre de demonio despertó por completo...'],
+          [2.8, 'sakura', '¡Me arde, pero soy yo! ¡Soy Sakura, y nunca seré tuya!'],
+        ] },
+      { scene: 'talk', bg: 'luna roja', chars: [{ id: 'sakura', pos: 'izq', expr: 'brillo' }, { id: 'akaitsuki', pos: 'der', expr: 'enojada' }],
+        lines: [
           ['akaitsuki', '¡Grrr! ¡Ya veremos!', 'enojada'],
         ] },
     ],
@@ -152,7 +164,7 @@ window.STORY = {
         chars: [{ id: 'sakura', pos: 'izq', expr: 'normal' }, { id: 'sumiku', pos: 'centro', expr: 'feliz' }, { id: 'yuki', pos: 'der', expr: 'enojada' }],
         lines: [
           ['narr', 'Llegó el gran eclipse. La Luna Carmesí brilló más que nunca.'],
-          ['yuki', 'Esta es la noche. Si rompemos la Luna Carmesí, mi familia despertará.', 'enojada'],
+          ['yuki', 'Esta es la noche. Por mi familia y por mi amiga... ¡nadie más va a sufrir!', 'enojada'],
           ['sumiku', '¡Entonces a darlo todo! ¡Cada una en su calle!', 'feliz'],
           ['sakura', 'Y cuando aparezca Akaitsuki... nos juntamos.', 'enojada'],
         ] },
@@ -188,9 +200,9 @@ window.STORY = {
       chars: [{ id: 'sakura', pos: 'izq', expr: 'cansada' }, { id: 'sumiku', pos: 'centro', expr: 'feliz' }, { id: 'yuki', pos: 'der', expr: 'sorpresa' }],
       lines: [
         ['narr', 'Por fin, salió el sol.'],
-        ['narr', 'Una mariposa de nieve llegó volando hasta Yuki, con un mensaje de su hermanito: "¡Despertamos!"'],
-        ['yuki', 'Despertaron... ¡Mi familia despertó!', 'feliz'],
-        ['sumiku', '¿Ves, Yuki? ¡Te dije que lo lograríamos!', 'feliz'],
+        ['yuki', 'Mamá, papá, hermano... lo logré. Esta noche nadie perdió a su familia.', 'triste'],
+        ['sumiku', '¡Y ya no estás sola, Yuki! ¡Nos tienes a nosotras!', 'feliz'],
+        ['yuki', '...Sí. Ya no estoy sola.', 'feliz'],
         ['sakura', 'Ahora me acuerdo de todo. Soy mitad demonio... pero sigo siendo yo.', 'triste'],
         ['sumiku', '¡Y eres nuestra amiga! Eso es lo que importa.', 'feliz'],
         ['yuki', 'Sí. Lo que importa es lo que llevas dentro.', 'feliz'],

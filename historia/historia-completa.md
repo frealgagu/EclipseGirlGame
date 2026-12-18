@@ -6,7 +6,7 @@
 
 - **Sakura** 🌸: 14 años. Pelo rosado como algodón de azúcar, un ojo azul y uno rosado, siempre de rosa. Es **mitad demonio** desde que una gotita de sangre cayó en un cortecito de su dedo. No recuerda esa noche, y desde entonces es más **seria**. Pelea con **bumeranes rosados** y la **Respiración del Cerezo**.
 - **Sumiku** 🌫️: 14 años. Kimono azul oscuro con copos de nieve. Toda su familia, los **Kirigaya**, son cazadores de demonios y odian a todos los demonios. Ella decidió ser cazadora **sin dejar de ser quien es por dentro**, y por eso es **súper feliz**. Pelea con una **katana** y la **Respiración de la Niebla**.
-- **Yuki** ❄️: 14 años. Pelo negro con mechas azules, kimono celeste. Es **seria y brava**. Viene de un pueblo en las montañas nevadas, donde un demonio dejó dormida a su familia dentro del hielo. Pelea con una **naginata** y la **Respiración de la Nieve**. ✏️ *Esta historia de Yuki es una propuesta: cámbienla como quieran.*
+- **Shirayuki (Yuki)** ❄️: 14 años. Nació en Japón y tiene **raíces colombianas** 🇯🇵🇨🇴. Pelo negro con mechas azules, kimono celeste. Es **seria y brava**. Un demonio le quitó a su familia y, más tarde, a su mejor amiga. Se hizo cazadora para que nadie más pase por lo mismo. Pelea con una **naginata** y la **Respiración de la Nieve**. *(Historia escrita por su autora: ver `personajes/shirayuki.md`.)*
 - **Akaitsuki** 🌕: el **Demonio de la Luna Carmesí**. Elegante, burlona y peligrosa. Solo tiene todo su poder cuando sale la luna roja.
 - **La familia de Sakura**: mamá, papá, la hermana mayor y la hermanita con su osito.
 
@@ -62,17 +62,22 @@ Por primera vez en un año, Sakura casi sonrió.
 
 ---
 
-## Capítulo 4 · Yuki, la chica de la nieve
+## Capítulo 4 · Shirayuki, la chica de la nieve
+*(Basado en la historia que escribió su autora.)*
 
-Lejos, en un pueblo de las montañas nevadas, vivía **Yuki** con sus papás y su hermanito ✏️ *(nombre)*.
+**Shirayuki** nació en Japón, pero tiene raíces colombianas. Sus amigas le dicen **Yuki**. Cuando era pequeña vivía feliz con sus papás y su **hermano mayor** ✏️ *(nombre)*. Su familia era lo más importante para ella.
 
-Una noche de **luna roja**, Akaitsuki llegó al pueblo y lanzó un hechizo: la familia de Yuki quedó **dormida dentro de cristales de hielo**. No estaban lastimados… pero no despertaban.
+Pero una noche, un **demonio** llegó a su casa. Sus papás no sobrevivieron. Su hermano mayor intentó protegerla… y también murió.
 
-> **Akaitsuki:** Dormirán hasta que la Luna Carmesí se rompa… y eso nunca pasará. Je, je…
+Shirayuki pidió ayuda con todas sus fuerzas, pero los vecinos oyeron sus gritos y **no hicieron nada**. Desde ese día dejó de ser la niña alegre que había sido.
 
-Yuki se salvó porque estaba afuera, buscando leña. Desde ese día entrenó sin descanso con un viejo maestro ✏️ *(nombre)*, y aprendió la **Respiración de la Nieve**.
+Después conoció a una **mejor amiga** ✏️ *(nombre)*. Ella la ayudó a superar sus miedos, y poco a poco Shirayuki volvió a sonreír. Pero ocurrió otra tragedia: **un demonio también se llevó a su mejor amiga**.
 
-> **Yuki:** No voy a sonreír hasta que mi familia despierte. Lo prometo.
+Shirayuki volvió a quedarse sola. Entonces decidió convertirse en **cazadora de demonios**, para proteger a otras personas y que nadie pasara por lo mismo que ella. Entrenó muchísimo y superó la **Prueba Final** de los cazadores. Con el tiempo se convirtió en una cazadora extraordinaria.
+
+> **Yuki:** Esta vez no voy a llegar tarde. Nadie más va a quedarse solo.
+
+Siguió el rastro de los demonios de la **Luna Carmesí**… hasta el pueblo de Sakura. ✏️ *¿El demonio que atacó su casa era Akaitsuki, o uno de sus demonios?*
 
 Siguió el rastro de Akaitsuki… hasta el pueblo de Sakura.
 
@@ -106,8 +111,8 @@ Una noche, un **ogro del garrote** atacó a Yuki por la espalda. Sakura saltó y
 
 > **Yuki:** ¿Por qué… por qué hiciste eso? Yo te traté mal.
 > **Sakura:** Porque tú también estás protegiendo a alguien. Lo veo en tus ojos.
-> **Yuki:** …Mi familia está dormida en el hielo. Fue Akaitsuki.
-> **Sakura:** Entonces la venceremos. Juntas.
+> **Yuki:** …Un demonio se llevó a mi familia. Y después a mi mejor amiga. Por eso no confío en nadie.
+> **Sakura:** Entonces no vas a pelear sola nunca más. Lo venceremos. Juntas.
 > **Yuki:** …Gracias. *(casi, casi sonríe)*
 
 Decidieron separarse cada noche para proteger más calles: **una en cada calle**, cuidándose de lejos.
@@ -139,7 +144,7 @@ La familia dudó. Akaitsuki aprovechó y se escapó otra vez.
 
 Llegó la noche más oscura: el **gran eclipse**. La Luna Carmesí brilló más que nunca, y salieron demonios por todas partes.
 
-> **Yuki:** Esta es la noche. Si rompemos la Luna Carmesí, mi familia despertará.
+> **Yuki:** Esta es la noche. Por mi familia y por mi amiga… ¡nadie más va a sufrir!
 > **Sumiku:** ¡Entonces a darlo todo! ¡Cada una en su calle!
 > **Sakura:** Y cuando aparezca Akaitsuki… nos juntamos.
 
@@ -156,10 +161,11 @@ Las tres respiraciones se unieron: **el Cerezo, la Niebla y la Nieve**. Un eclip
 
 Por fin salió el sol.
 
-Muy lejos, en las montañas, los cristales de hielo se derritieron. Una **mariposa de nieve** llegó volando hasta Yuki con un mensaje de su hermanito: *"¡Despertamos! ¿Cuándo vuelves?"*
+Shirayuki miró el cielo naranja y pensó en su familia y en su mejor amiga.
 
-> **Yuki:** Despertaron… ¡Despertaron! *(y por fin, sonrió)*
-> **Sumiku:** ¿Ves, Yuki? ¡Te dije que lo lograríamos!
+> **Yuki:** Mamá, papá, hermano… lo logré. Esta noche nadie perdió a su familia.
+> **Sumiku:** ¡Y ya no estás sola, Yuki! ¡Nos tienes a nosotras!
+> **Yuki:** …Sí. Ya no estoy sola. *(y por fin, volvió a sonreír)*
 > **Sakura:** Ahora me acuerdo de todo. Soy mitad demonio… pero sigo siendo yo.
 > **Sumiku:** ¡Y eres nuestra amiga! Eso es lo que importa.
 > **Yuki:** Sí. Lo que importa es lo que llevas dentro.
@@ -182,6 +188,6 @@ Por eso, **cada noche**, los demonios siguen llegando… *(y aquí empieza el **
 
 - **La cuarta cazadora**: la chica que falta. ¿Cuál es su respiración? ¿Cómo conoce a las demás?
 - ¿Quién dejó la caja con los bumeranes de Sakura?
-- La familia de Yuki viene a conocer a sus amigas.
+- Shirayuki visita Colombia con sus amigas y les muestra sus raíces 🇨🇴.
 - ¿Puede Sakura aprender a controlar su lado demonio para hacerse más fuerte?
 - ¿Y si Akaitsuki no es la jefa… y hay un demonio aún más fuerte?
