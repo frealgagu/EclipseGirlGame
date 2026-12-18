@@ -69,32 +69,140 @@ window.STORY = {
   //  Gestos: normal, feliz, triste, enojada, sorpresa, cansada, dolor, brillo
   // ==========================================================
   between: {
+    // Capítulo 2 · La noche del eclipse
     1: [
-      { scene: 'talk', bg: 'noche', chars: [{ id: 'heroina', pos: 'centro', expr: 'normal' }],
+      { scene: 'talk', bg: 'noche', chars: [{ id: 'sakura', pos: 'centro', expr: 'normal' }],
         lines: [
-          ['narr', 'Esa noche, la luna se oscureció...'],
-          ['heroina', 'Ya llegan los demonios...', 'sorpresa'],
-          ['heroina', '¡No dejaré que ninguno se acerque! ¡Resistiré hasta el amanecer!', 'enojada'],
+          ['narr', 'Pasó un año. Una noche, la luna se oscureció: era un eclipse.'],
+          ['sakura', 'Las sombras se mueven... ¡son demonios!', 'sorpresa'],
+          ['sakura', 'No sé qué me pasa... pero no dejaré que se acerquen a mi familia.', 'enojada'],
+          ['sakura', '¡Resistiré hasta el amanecer!', 'brillo'],
+          ['narr', 'Esa misma noche, en la otra calle, otras cazadoras también luchaban...'],
         ] },
     ],
+    // Capítulo 3 · Sumiku, la cazadora feliz
     2: [
-      { scene: 'talk', bg: 'noche', chars: [{ id: 'heroina', pos: 'centro', expr: 'cansada' }],
+      { scene: 'talk', bg: 'noche', chars: [{ id: 'sakura', pos: 'izq', expr: 'cansada' }, { id: 'sumiku', pos: 'der', expr: 'feliz' }],
         lines: [
-          ['heroina', 'Uff... sobreviví a la primera noche.'],
-          ['heroina', 'Pero esto apenas comienza. ¡Vamos!', 'feliz'],
+          ['narr', 'Al amanecer, una chica de kimono azul se acercó a Sakura.'],
+          ['sumiku', '¡Hola! ¡Soy Sumiku! Te vi pelear toda la noche, ¡fue increíble!', 'feliz'],
+          ['sakura', '...¿No me tienes miedo? Tengo ojos de demonio. Soy... rara.', 'triste'],
+          ['sumiku', 'Yo no veo con los ojos, veo con el corazón. ¡Y el tuyo es buenísimo!', 'feliz'],
+          ['sumiku', '¡Desde hoy somos amigas! Yo cuido la otra calle, ¿sí?', 'feliz'],
         ] },
     ],
+    // Capítulos 4 y 5 · Yuki y la primera luna roja
     3: [
+      { scene: 'talk', bg: 'luna roja', chars: [{ id: 'yuki', pos: 'centro', expr: 'triste' }],
+        lines: [
+          ['narr', 'Lejos, en las montañas, Akaitsuki había dejado dormida en el hielo a la familia de Yuki.'],
+          ['yuki', 'Dormirán hasta que se rompa la Luna Carmesí...', 'triste'],
+          ['yuki', 'No voy a sonreír hasta que mi familia despierte. Lo prometo.', 'enojada'],
+        ] },
       { scene: 'talk', bg: 'luna roja', sfx: [[0.3, 'roar']],
-        chars: [{ id: 'heroina', pos: 'izq', expr: 'sorpresa' }, { id: 'akaitsuki', pos: 'der' }],
+        chars: [{ id: 'sakura', pos: 'izq', expr: 'sorpresa' }, { id: 'akaitsuki', pos: 'der' }],
         lines: [
           ['akaitsuki', 'Je, je... ¿Tú eres la cazadora de la que todos hablan?'],
-          ['heroina', '¿Quién eres tú?', 'sorpresa'],
-          ['akaitsuki', 'Soy Akaitsuki, el Demonio de la Luna Carmesí.'],
-          ['heroina', '¡No te tengo miedo!', 'enojada'],
+          ['sakura', '¿Quién eres tú?', 'sorpresa'],
+          ['akaitsuki', 'Soy Akaitsuki, el Demonio de la Luna Carmesí. Y tú llevas MI sangre, pequeña.'],
+          ['sakura', '¿Q-qué...?', 'sorpresa'],
+        ] },
+      { scene: 'talk', bg: 'luna roja',
+        chars: [{ id: 'sakura', pos: 'izq', expr: 'brillo' }, { id: 'sumiku', pos: 'centro', expr: 'sorpresa' }, { id: 'yuki', pos: 'der', expr: 'enojada' }],
+        lines: [
+          ['yuki', '¡Otro demonio! ¡Prepárate!', 'enojada'],
+          ['sumiku', '¡Espera! ¡Ella es buena! ¡Es mi amiga!', 'sorpresa'],
+          ['yuki', 'Una cazadora no puede ser amiga de un demonio.', 'enojada'],
+          ['narr', 'Y mientras discutían, Akaitsuki atacó...'],
+        ] },
+    ],
+    // Capítulo 6 · Tres cazadoras
+    4: [
+      { scene: 'talk', bg: 'noche', chars: [{ id: 'sakura', pos: 'izq', expr: 'normal' }, { id: 'yuki', pos: 'der', expr: 'enojada' }],
+        lines: [
+          ['narr', 'Akaitsuki escapó. Ahora las tres entrenaban juntas... pero Yuki no confiaba en Sakura.'],
+          ['yuki', 'No te acerques. Te estoy vigilando.', 'enojada'],
+          ['sakura', 'Está bien. Te voy a demostrar quién soy.', 'normal'],
+        ] },
+    ],
+    5: [
+      { scene: 'talk', bg: 'noche', chars: [{ id: 'sakura', pos: 'izq', expr: 'cansada' }, { id: 'sumiku', pos: 'centro', expr: 'feliz' }, { id: 'yuki', pos: 'der', expr: 'sorpresa' }],
+        lines: [
+          ['narr', 'Esa noche, un ogro atacó a Yuki por la espalda. Sakura recibió el golpe por ella.'],
+          ['yuki', '¿Por qué hiciste eso? Yo te traté mal.', 'sorpresa'],
+          ['sakura', 'Porque tú también estás protegiendo a alguien. Lo veo en tus ojos.', 'normal'],
+          ['yuki', '...Gracias.', 'feliz'],
+          ['sumiku', '¡Bien! ¡Cada una en su calle! ¡Si alguna necesita ayuda, gritamos fuerte!', 'feliz'],
+        ] },
+    ],
+    // Capítulo 7 · La segunda luna roja
+    6: [
+      { scene: 'talk', bg: 'luna roja', sfx: [[0.3, 'roar']],
+        chars: [{ id: 'sakura', pos: 'izq', expr: 'dolor' }, { id: 'akaitsuki', pos: 'der' }],
+        lines: [
+          ['akaitsuki', '¿Te arde la sangre, pequeña? Únete a mí y nunca más te dolerá.'],
+          ['sakura', 'Ahora me acuerdo... la gotita... la cara de mi familia...', 'dolor'],
+          ['sakura', '¡Me arde, pero soy yo! ¡Soy Sakura, y nunca seré tuya!', 'brillo'],
+          ['akaitsuki', '¡Grrr! ¡Ya veremos!', 'enojada'],
+        ] },
+    ],
+    // Capítulo 8 · La última noche del eclipse
+    9: [
+      { scene: 'talk', bg: 'luna roja',
+        chars: [{ id: 'sakura', pos: 'izq', expr: 'normal' }, { id: 'sumiku', pos: 'centro', expr: 'feliz' }, { id: 'yuki', pos: 'der', expr: 'enojada' }],
+        lines: [
+          ['narr', 'Llegó el gran eclipse. La Luna Carmesí brilló más que nunca.'],
+          ['yuki', 'Esta es la noche. Si rompemos la Luna Carmesí, mi familia despertará.', 'enojada'],
+          ['sumiku', '¡Entonces a darlo todo! ¡Cada una en su calle!', 'feliz'],
+          ['sakura', 'Y cuando aparezca Akaitsuki... nos juntamos.', 'enojada'],
         ] },
     ],
   },
+
+  // ==========================================================
+  //  ESCENA FINAL (capítulos 8 y 9)
+  //  Se muestra al vencer a Akaitsuki en la noche 9.
+  //  Después empieza el modo infinito.
+  // ==========================================================
+  final: [
+    { scene: 'talk', bg: 'luna roja', sfx: [[0.2, 'roar']],
+      chars: [{ id: 'heroina', pos: 'izq', expr: 'enojada' }, { id: 'akaitsuki', pos: 'der', expr: 'enojada' }],
+      lines: [
+        ['akaitsuki', '¡No puede ser! ¡¿Cómo puede una sola cazadora vencerme?!', 'enojada'],
+        ['heroina', '¡No estoy sola!', 'brillo'],
+      ] },
+    { scene: 'talk', bg: 'luna roja',
+      chars: [{ id: 'sakura', pos: 'izq', expr: 'brillo' }, { id: 'sumiku', pos: 'centro', expr: 'brillo' }, { id: 'yuki', pos: 'der', expr: 'brillo' }],
+      lines: [
+        ['narr', 'Desde las otras calles llegaron corriendo sus compañeras.'],
+        ['sumiku', '¡Llegamos! ¡Todos los demonios de la otra calle están purificados!', 'feliz'],
+        ['yuki', 'Akaitsuki... por fin te encontramos.', 'enojada'],
+        ['sakura', '¡Juntas! ¡Ahora!', 'brillo'],
+      ] },
+    { scene: 'union', dur: 6.5, sfx: [[0.2, 'transform'], [3.0, 'eclipse'], [4.4, 'bossDie']],
+      lines: [
+        [0.4, 'narr', 'Las tres respiraciones se unieron: el Cerezo, la Niebla y la Nieve.'],
+        [4.0, 'narr', '¡Y la Luna Carmesí se rompió en mil pétalos!'],
+      ] },
+    { scene: 'talk', bg: 'amanecer', sfx: [[0.2, 'dawn']],
+      chars: [{ id: 'sakura', pos: 'izq', expr: 'cansada' }, { id: 'sumiku', pos: 'centro', expr: 'feliz' }, { id: 'yuki', pos: 'der', expr: 'sorpresa' }],
+      lines: [
+        ['narr', 'Por fin, salió el sol.'],
+        ['narr', 'Una mariposa de nieve llegó volando hasta Yuki, con un mensaje de su hermanito: "¡Despertamos!"'],
+        ['yuki', 'Despertaron... ¡Mi familia despertó!', 'feliz'],
+        ['sumiku', '¿Ves, Yuki? ¡Te dije que lo lograríamos!', 'feliz'],
+        ['sakura', 'Ahora me acuerdo de todo. Soy mitad demonio... pero sigo siendo yo.', 'triste'],
+        ['sumiku', '¡Y eres nuestra amiga! Eso es lo que importa.', 'feliz'],
+        ['yuki', 'Sí. Lo que importa es lo que llevas dentro.', 'feliz'],
+        ['narr', 'Y Sakura, después de mucho tiempo, volvió a sonreír.', { sakura: 'feliz' }],
+      ] },
+    { scene: 'black', sfx: [[0.5, 'roar']],
+      lines: [
+        ['narr', 'Pero entre las sombras, una pequeña chispa roja escapó...'],
+        ['akaitsuki', 'Volveré... cada noche... je, je...'],
+      ] },
+    { scene: 'card', dur: 6, sfx: [[0.3, 'gong']], title: 'FIN... ¿o no?', sub: 'Los demonios siguen llegando cada noche. ¡Modo infinito!', lines: [] },
+  ],
 
   intro: [
     { scene: 'title', dur: 4.5, sfx: [[0.2, 'gong']], lines: [] },

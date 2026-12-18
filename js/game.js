@@ -197,6 +197,8 @@ let nightTimer = 0, nightLength = 0, spawnTimer = 0, isBossNight = false, boss =
 let skyDawn = 0, dawnT = 0, dawnBurned = false;
 let upgradeOptions = [], upgradeSel = 0, taken = {};
 let eclipseFx = null, banner = null, formText = null, isNewBest = false;
+const FINAL_NIGHT = 9;
+let endless = false;   // true después de ver el final: modo infinito
 
 function makePlayer() {
   const cs = CH().stats;
@@ -249,8 +251,9 @@ function startGame() {
   player = makePlayer();
   enemies = []; projectiles = []; particles = []; texts = []; effects = []; pickups = []; shockwaves = []; afterimages = [];
   score = 0; kills = 0; combo = 0; comboTimer = 0; maxCombo = 0; taken = {}; isNewBest = false;
-  eclipseFx = null; pendingDawn = 0; hitStop = 0; flash = 0; hurtFlash = 0;
+  eclipseFx = null; pendingDawn = 0; hitStop = 0; flash = 0; hurtFlash = 0; endless = false;
   cam.x = clamp(player.x - W / 2, 0, WORLD_W - W);
+  initMates();
   beginNight(1);
   Sound.sfx.select();
 }
@@ -266,6 +269,8 @@ function startNight(n) {
   dawnT = 0;
   setState('play');
   banner = { title: `Noche ${n}`, sub: isBossNight ? 'La Luna Carmesí se alza...' : 'Resiste hasta el amanecer', t: 0, dur: 3.2 };
+  if (n === FINAL_NIGHT) banner.sub = 'La última noche del eclipse';
+  if (endless) { banner.title = `Noche ${n} · ∞`; if (n === FINAL_NIGHT + 1) { banner.sub = 'Modo infinito: ¿hasta dónde llegarás?'; banner.dur = 4; } }
 }
 
 function beginFromTitle() {
@@ -295,6 +300,14 @@ function beginDawn() {
   projectiles = projectiles.filter(p => p.owner === 'player');
   shockwaves = [];
   Sound.sfx.dawn();
+}
+
+// Escena final: al vencer a Akaitsuki en la última noche del eclipse
+function startFinal() {
+  endless = true;
+  localStorage.setItem('eclipse_final_' + charId, '1');
+  score += 5000;
+  playCutscene(STORY.final || [], () => openUpgrade(), 'final');
 }
 
 function openUpgrade() {
@@ -1011,6 +1024,7 @@ function updatePlay(dt) {
   if (pickups.length) tip('flower');
   updateTips(dt);
   updateWorld(dt);
+  updateMates(dt);
   updateFx(dt);
   updateCamera(dt);
 }
@@ -1036,10 +1050,11 @@ function updateDawn(dt) {
   for (const pr of projectiles) { pr.life -= dt; pr.x += pr.vx * dt; if (pr.life <= 0) pr.dead = true; }
   projectiles = projectiles.filter(p => !p.dead);
   updateWorld(0);
+  updateMates(dt);
   for (const k of pickups) { k.t += dt; }
   updateFx(dt);
   updateCamera(dt);
-  if (dawnT > 4.6) openUpgrade();
+  if (dawnT > 4.6) { if (night === FINAL_NIGHT && !endless) startFinal(); else openUpgrade(); }
 }
 
 function update(dt) {
@@ -2099,6 +2114,7 @@ function drawSelect() {
     });
     ctx.textAlign = 'center';
     if (!isTouch) { ctx.font = `700 12px sans-serif`; ctx.fillStyle = '#8f7fb8'; ctx.fillText(`[${i + 1}]`, r.x + r.w / 2, y0 + r.h - 6); }
+    if (localStorage.getItem('eclipse_final_' + id)) { ctx.font = `800 13px ${FONT}`; ctx.textAlign = 'right'; ctx.fillStyle = '#ffd27a'; ctx.fillText('★ Final', r.x + r.w - 12, y0 + 18); ctx.textAlign = 'center'; }
   });
   // Botones de modo
   ctx.textBaseline = 'middle';
@@ -2150,6 +2166,7 @@ function drawGameOver() {
   ctx.font = `800 34px ${FONT}`;
   strokeText(`${score.toLocaleString('es')} puntos`, W / 2, H / 2 + 26, '#ffe9b8');
   if (isNewBest) { ctx.font = `800 18px ${FONT}`; strokeText('¡Nuevo récord!', W / 2, H / 2 + 62, '#ffd27a'); }
+  if (endless) { ctx.font = `800 18px ${FONT}`; strokeText('★ Completaste la historia · Modo infinito', W / 2, H / 2 - 150, '#ffd27a'); }
   if (stateT > 1.2) {
     ctx.globalAlpha = 0.55 + Math.sin(time * 4) * 0.45;
     ctx.font = `700 20px ${FONT}`;
@@ -2202,6 +2219,116 @@ function drawTip() {
   ctx.restore();
 }
 
+// ---------------- Las compañeras en la otra calle ----------------
+// Las otras dos cazadoras pelean al fondo (no interactúan con quien juega, por ahora).
+const BACK = { par: 0.5, y: GROUND - 70, s: 0.55 };
+let mates = [], backDemons = [];
+function initMates() {
+  const off = cam.x * BACK.par;
+  mates = CHAR_ORDER.filter(id => id !== charId).map((id, i) => ({
+    id, home: i === 0 ? 0.18 : 0.82, x: off + W * (i === 0 ? 0.18 : 0.82), y: 0, vy: 0, vx: 0,
+    facing: i === 0 ? 1 : -1, walkT: 0, atk: 0, step: 0, cd: rand(0.5, 1.5), dodge: 0, target: null,
+  }));
+  backDemons = [];
+}
+function updateMates(dt) {
+  const off = cam.x * BACK.par, dawn = state === 'dawn';
+  for (const d of backDemons) {
+    d.t += dt; d.flash = Math.max(0, d.flash - dt);
+    if (d.emerging > 0) { d.emerging -= dt; continue; }
+    d.vx *= Math.pow(0.02, dt); d.x += d.vx * dt;
+    if (d.state === 'stagger' && (d.timer -= dt) <= 0) d.state = 'walk';
+    if (dawn) {
+      if ((d.burn -= dt) <= 0) d.dead = true;
+      if (Math.random() < 0.4) addParticle(d.x - off + cam.x + rand(-8, 8), BACK.y - rand(0, 30), rand(-10, 10), rand(-80, -30), 0.5, 2, pick(['#ff8a3d', '#ffd27a']), 'ember', -40);
+    }
+    if (d.dead) for (let i = 0; i < 12; i++) addParticle(d.x - off + cam.x, BACK.y - rand(0, 30), rand(-50, 50), rand(-120, -20), rand(0.5, 1), rand(1.5, 3), pick(['#1b1020', '#ff7a3c', '#4a1a2a']), 'ember', -40, 0.5);
+  }
+  backDemons = backDemons.filter(d => !d.dead);
+  for (const m of mates) {
+    const homeX = off + W * m.home, fx = CHARS[m.id].fx;
+    m.cd -= dt; m.atk = Math.max(0, m.atk - dt); m.dodge = Math.max(0, m.dodge - dt);
+    if (m.y < 0 || m.vy) { m.vy += 1500 * dt; m.y += m.vy * dt; if (m.y >= 0) { m.y = 0; m.vy = 0; } }
+    let d = m.target && !m.target.dead ? m.target : null;
+    if (!d) {
+      m.target = null;
+      if (!dawn && state === 'play' && m.cd <= 0 && backDemons.length < 4) {
+        const side = Math.random() < 0.5 ? -1 : 1, type = Math.random() < 0.7 ? 'grunt' : 'leaper', T = ETYPES[type];
+        d = { type, w: T.w, h: T.h, x: homeX + side * rand(90, 170), hp: 3 + Math.floor(rand(0, 3)), maxHp: 1, t: rand(0, 5), emerging: 0.7,
+              flash: 0, facing: -side, state: 'walk', timer: 0, vx: 0, onGround: true, armor: 0, bite: rand(1.2, 2.6), burn: rand(0.1, 1) };
+        d.maxHp = d.hp; backDemons.push(d); m.target = d;
+      }
+    }
+    if (m.dodge > 0) { m.x += m.vx * dt; continue; }
+    const want = d ? d.x - (Math.sign(d.x - m.x) || 1) * 30 : homeX;
+    const dist = want - m.x;
+    if (Math.abs(dist) > 5 && m.atk <= 0) { m.vx = Math.sign(dist) * Math.min(Math.abs(homeX - m.x) > W * 0.3 ? 420 : 190, Math.abs(dist) * 4); m.facing = d ? (Math.sign(d.x - m.x) || 1) : Math.sign(dist); }
+    else m.vx = 0;
+    m.x += m.vx * dt;
+    if (Math.abs(m.vx) > 20) m.walkT += dt * Math.abs(m.vx) * 0.09;
+    if (d && d.emerging <= 0) {
+      d.facing = Math.sign(m.x - d.x) || 1;
+      if (Math.abs(d.x - m.x) > 34) d.x += d.facing * 40 * dt;
+      // a veces el demonio ataca y ella lo esquiva con un salto
+      if ((d.bite -= dt) <= 0 && Math.abs(d.x - m.x) < 50) {
+        d.bite = rand(1.5, 3); m.dodge = 0.3; m.vx = -m.facing * 220; m.vy = -380; m.y = -1;
+        d.state = 'strike'; d.timer = 0.2;
+      } else if (Math.abs(d.x - m.x) < 46 && m.atk <= 0 && !dawn) {
+        m.step = (m.step + 1) % 3; m.atk = m.step === 2 ? 0.42 : 0.28;
+        d.hp--; d.flash = 0.12; d.vx = m.facing * (m.step === 2 ? 160 : 70); d.state = 'stagger'; d.timer = 0.25;
+        for (let i = 0; i < 5; i++) addParticle(d.x - off + cam.x, BACK.y - 18, m.facing * rand(30, 140), rand(-90, 10), 0.35, rand(1.5, 2.5), pick(fx.parts), 'spark');
+        if (d.hp <= 0) { d.dead = true; m.target = null; m.cd = rand(0.6, 1.8); }
+      }
+    }
+  }
+}
+function drawBackStreet() {
+  if (!mates.length || state === 'title' || state === 'select') return;
+  const off = cam.x * BACK.par, S = BACK.s;
+  // la terraza de la otra calle
+  const tc = mix('#1c1430', '#6a5a70', skyDawn * 0.5);
+  ctx.fillStyle = tc; ctx.fillRect(0, BACK.y, W, 7);
+  ctx.fillStyle = mix('#120c22', '#4a3e58', skyDawn * 0.5); ctx.fillRect(0, BACK.y + 7, W, 4);
+  ctx.strokeStyle = mix('#2a1f44', '#7a6a80', skyDawn * 0.5); ctx.lineWidth = 2;
+  line(0, BACK.y - 14, W, BACK.y - 14);
+  const po = off % 60;
+  for (let x = -po; x < W + 60; x += 60) line(x, BACK.y - 16, x, BACK.y);
+  for (let x = -((off * 1) % 240); x < W + 240; x += 240) {
+    const gl = 0.35 + Math.sin(time * 3 + x) * 0.05;
+    ctx.fillStyle = `rgba(255,190,110,${gl * (1 - skyDawn)})`; circle(x + 30, BACK.y - 24, 4);
+    ctx.fillStyle = `rgba(255,170,90,${0.12 * (1 - skyDawn)})`; circle(x + 30, BACK.y - 24, 14);
+  }
+  for (const d of backDemons) {
+    const sx = d.x - off;
+    if (sx < -60 || sx > W + 60) continue;
+    ctx.save(); ctx.translate(sx, BACK.y); ctx.scale(S, S);
+    drawEnemy({ ...d, x: cam.x, y: 0, hp: d.maxHp, state: d.state === 'strike' ? 'strike' : d.state });
+    ctx.restore();
+  }
+  for (const m of mates) {
+    const sx = m.x - off;
+    if (sx < -60 || sx > W + 60) continue;
+    const k = m.step, A = COMBO[k];
+    let swordA = Math.abs(m.vx) > 20 ? 2.5 : -0.45 + Math.sin(time * 2 + m.home * 9) * 0.05;
+    if (m.atk > 0) swordA = lerp(A.from, A.to, easeOut(clamp(1 - m.atk / A.dur, 0, 1)));
+    if (m.y < 0) swordA = -0.9;
+    ctx.save(); ctx.translate(sx, BACK.y); ctx.scale(S, S);
+    const hg = ctx.createRadialGradient(0, m.y - 36, 4, 0, m.y - 36, 70);
+    hg.addColorStop(0, `rgba(${CHARS[m.id].fx.glow},${0.28 * (1 - skyDawn * 0.7)})`); hg.addColorStop(1, `rgba(${CHARS[m.id].fx.glow},0)`);
+    ctx.fillStyle = hg; circle(0, m.y - 36, 70);
+    drawHeroine(0, m.y, m.facing, { swordA, moving: Math.abs(m.vx) > 20 && m.y >= 0, walkT: m.walkT, focusing: false, air: m.y < 0, vy: m.vy, vx: m.vx, hurt: false, dodge: false }, null, m.id);
+    if (m.atk > 0) {
+      ctx.strokeStyle = `rgba(${CHARS[m.id].fx.light},${m.atk * 2})`; ctx.lineWidth = 5;
+      ctx.beginPath(); ctx.arc(0, m.y - 40, 62, m.facing > 0 ? -1.2 : Math.PI - 0.6, m.facing > 0 ? 0.6 : Math.PI + 1.2); ctx.stroke();
+    }
+    ctx.restore();
+  }
+  // bruma: hace que la otra calle se vea lejos
+  const g = ctx.createLinearGradient(0, BACK.y - 90, 0, BACK.y + 6);
+  g.addColorStop(0, 'rgba(30,20,60,0)'); g.addColorStop(1, `rgba(30,20,60,${0.35 * (1 - skyDawn * 0.6)})`);
+  ctx.fillStyle = g; ctx.fillRect(0, BACK.y - 90, W, 96);
+}
+
 // Flechas en el borde de la pantalla para los demonios que no se ven
 function drawOffscreen() {
   for (const side of [-1, 1]) {
@@ -2231,6 +2358,7 @@ function render() {
   drawRidge(ridgeFar, PAR.far, mix(isBossNight && state !== 'title' ? '#240a18' : '#1b1236', '#7a6a8e', skyDawn * 0.7));
   drawRidge(ridgeNear, PAR.near, mix(isBossNight && state !== 'title' ? '#1a0711' : '#150d2a', '#5e4e70', skyDawn * 0.7));
   drawMid();
+  drawBackStreet();
   drawGround();
   drawPickups();
   if (state !== 'title' && state !== 'select') for (const e of enemies) drawEnemy(e);
@@ -2917,18 +3045,47 @@ const SCENES = {
     if (k > 0) drawBloodDrop(W / 2, H / 2 + 40 + k * 10, 4 + k * 6, t);
     ctx.fillStyle = 'rgba(0,0,0,0.25)'; ctx.fillRect(0, 0, W, H);
   },
-  card(t) {
+  union(t) {
+    ctx.fillStyle = '#07030f'; ctx.fillRect(0, 0, W, H);
+    const cx = W / 2, cy = H / 2 - 20;
+    // luna roja que se rompe
+    const crack = clamp((t - 3.6) / 1.2, 0, 1);
+    if (crack < 1) {
+      ctx.globalAlpha = 1 - crack;
+      const g = ctx.createRadialGradient(cx, cy, 10, cx, cy, 130);
+      g.addColorStop(0, '#ff6a6a'); g.addColorStop(0.7, '#a3122a'); g.addColorStop(1, 'rgba(120,0,20,0)');
+      ctx.fillStyle = g; circle(cx, cy, 130 * (1 + crack * 0.5));
+      ctx.globalAlpha = 1;
+    }
+    const cols = ['255,120,190', '200,210,255', '120,200,255'];
+    const k = clamp(t / 3, 0, 1);
+    for (let i = 0; i < 3; i++) {
+      for (let j = 0; j < 14; j++) {
+        const a = t * 3 + i * TAU / 3 - j * 0.07, r = 320 * (1 - easeOut(k)) + 20 - j * 2;
+        ctx.fillStyle = `rgba(${cols[i]},${(1 - j / 14) * 0.9})`;
+        circle(cx + Math.cos(a) * r, cy + Math.sin(a) * r * 0.75, 12 - j * 0.6);
+      }
+    }
+    if (t > 3) {
+      const f = clamp((t - 3) / 0.5, 0, 1), fo = clamp((t - 3.5) / 2.5, 0, 1);
+      ctx.fillStyle = `rgba(255,250,240,${f * (1 - fo)})`; ctx.fillRect(0, 0, W, H);
+      ctx.strokeStyle = `rgba(255,240,250,${1 - fo})`; ctx.lineWidth = 6;
+      ctx.beginPath(); ctx.arc(cx, cy, 60 + (t - 3) * 260, 0, TAU); ctx.stroke();
+    }
+    if (t > 3.8) introPetals(t, 60, ['#ffb3d6', '#ffffff', '#bfe6ff', '#d6dcff']);
+  },
+  card(t, shot) {
     ctx.fillStyle = '#05020c'; ctx.fillRect(0, 0, W, H);
     introPetals(t, 50);
     const a = clamp(t / 1, 0, 1);
     ctx.globalAlpha = a;
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.font = `800 72px ${FONT}`;
-    strokeText('¿CONTINUARÁ...?', W / 2, H / 2 - 20, '#ffd6ea', 'rgba(80,0,40,0.9)', 9);
+    strokeText(shot.title || '¿CONTINUARÁ...?', W / 2, H / 2 - 20, '#ffd6ea', 'rgba(80,0,40,0.9)', 9);
     if (t > 2) {
       ctx.globalAlpha = clamp((t - 2) / 0.8, 0, 1);
       ctx.font = `700 20px ${FONT}`;
-      strokeText('Ahora Sakura deberá enfrentarse a los demonios de la noche...', W / 2, H / 2 + 50, '#f2e6ff');
+      strokeText(shot.sub || 'Ahora Sakura deberá enfrentarse a los demonios de la noche...', W / 2, H / 2 + 50, '#f2e6ff');
     }
     ctx.globalAlpha = 1;
   },
@@ -3046,6 +3203,11 @@ function drawTalkBg(bg, t) {
   if (!bg || bg === 'negro') { ctx.fillStyle = '#05020c'; ctx.fillRect(0, 0, W, H); return; }
   if (bg === 'cuarto') return roomBg(t);
   if (bg === 'comedor') return diningBg(t);
+  if (bg === 'amanecer') {
+    const sd = skyDawn; skyDawn = 1;
+    drawSky(); drawRidge(ridgeFar, PAR.far, '#7a6a8e'); drawRidge(ridgeNear, PAR.near, '#5e4e70'); drawMid(); drawGround();
+    skyDawn = sd; return;
+  }
   if (bg === 'noche' || bg === 'luna roja') {
     const saveBoss = isBossNight; isBossNight = bg === 'luna roja';
     drawSky(); drawRidge(ridgeFar, PAR.far, '#1b1236'); drawRidge(ridgeNear, PAR.near, '#150d2a'); drawMid(); drawGround();
@@ -3159,6 +3321,7 @@ window.__eclipse = {
   get taken() { return taken; }, get upgradeOptions() { return upgradeOptions; }, get time() { return time; },
   freeze(on) { frozen = on; },
   gotoNight(n) { startNight(n); },
+  startFinal() { startFinal(); }, get endless() { return endless; }, get mates() { return mates; },
   setMode(m) { setMode(m); },
   start(id) { charId = id; startGame(); },
   step(n, dt = 1 / 60, brain) {

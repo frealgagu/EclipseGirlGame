@@ -25,6 +25,8 @@ En el celular aparecen botones táctiles.
 
 - Sobrevive cada noche hasta el **amanecer**: el sol quema a los demonios que queden.
 - Cada 3 noches aparece **Akaitsuki, el Demonio de la Luna Carmesí**.
+- Al vencer a Akaitsuki en la **noche 9** llega la **escena final** de la historia. Después sigue el **modo infinito** (las noches siguen hasta que pierdas). La cazadora con la que viste el final queda marcada con ★.
+- Mientras juegas, las otras dos cazadoras pelean contra sus propios demonios en la **otra calle** (la terraza del fondo).
 - Después de cada noche eliges una mejora.
 - Golpea los orbes de sangre para desviarlos y recoge flores de glicina para curarte.
 - Desde la noche 4 pueden llegar por los dos lados a la vez (las flechas rojas en el borde avisan).
@@ -96,3 +98,8 @@ Para probarlo en tu computadora:
 python3 -m http.server 8000
 # abrir http://localhost:8000
 ```
+
+## Historia y arte
+
+- `historia/`: la historia completa (9 capítulos), las escenas con sus prompts listos para Gemini y preguntas para que las autoras la afinen.
+- `arte/`: guía de estilo, fichas de cada personaje e imágenes de referencia para crear imágenes con Gemini.
