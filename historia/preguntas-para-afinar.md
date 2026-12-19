@@ -8,7 +8,7 @@ Estas son cosas que **ustedes** deberían decidir. Respondan las que quieran y c
 3. ¿Sakura puede usar su lado demonio para hacerse más fuerte, o le da miedo?
 
 ## Sumiku 🌫️
-4. Su hermano se llama **Kaito Zuki** (nombre inventado para no usar el de Demon Slayer) y **sigue vivo**. ¿Les gusta el nombre? ¿Cómo es él (edad, pelo, arma, respiración)? En el borrador aparece al final diciéndole que está orgulloso de ella.
+4. ✅ Su hermano es **Kaito Zuki**: sigue vivo y es cazador de demonios. Falta saber cómo es (edad, pelo, ropa, arma, respiración) para dibujarlo. En el borrador aparece al final diciéndole que está orgulloso de ella.
 5. ¿Cómo se llama su mamá? ¿La familia Zuki cambia al final y le pide perdón (así quedó en el borrador)?
 5b. Sumiku también tiene sangre de demonio en su herida, como Sakura. ¿Es sangre de **Akaitsuki**? ¿Su cicatriz brilla cuando Akaitsuki está cerca?
 5c. ¿Les gusta la idea de que se escriba los nombres de sus amigas en la mano para no olvidarlos?
