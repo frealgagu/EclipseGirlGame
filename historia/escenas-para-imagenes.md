@@ -80,7 +80,7 @@ Ilustración anime de alta calidad, estilo manga shōjo moderno, muy detallada, 
 Sumiku de pequeña: niña anime de unos 7 años, pelo negro largo y liso con flequillo, adorno de copo de nieve blanco, ojos gris azulado, kimono azul marino con copos de nieve, una herida pequeña en el cuello.
 Kaito: chico anime de unos 17 años, hermano mayor de Sumiku, pelo negro corto, mirada valiente, kimono de cazador gris oscuro con detalles plateados y una katana.
 
-Escena: De noche en un bosque con niebla, Kaito se pone delante de la pequeña Sumiku con los brazos abiertos y la katana en alto para protegerla de una sombra de demonio con ojos rojos. Una sola gotita roja brillante cae hacia el cuello de Sumiku. Ambiente de recuerdo, colores un poco apagados, bordes difuminados. Sin sangre explícita.
+Escena: De noche en un bosque con niebla, Kaito se pone delante de la pequeña Sumiku con los brazos abiertos y la katana en alto para protegerla de una sombra de demonio con ojos rojos. Ambiente de recuerdo, colores un poco apagados, bordes difuminados. Sin sangre explícita.
 ```
 
 ### 3.1 Llega Sumiku

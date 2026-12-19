@@ -51,7 +51,7 @@ window.STORY = {
       // images: { normal: 'img/personajes/sumiku/normal.png', feliz: 'img/personajes/sumiku/feliz.png' },
       images: {},
       story: 'Sumiku Zuki tiene 11 años y es muy amable. De chiquita, en su casa la trataban mal y se le olvidaban las cosas. '
-           + 'Un demonio la atacó y su hermano mayor Kaito (que sigue vivo) la protegió, pero cayó sangre de demonio en la herida de su cuello. '
+           + 'Un demonio la atacó y su hermano mayor Kaito (que sigue vivo) la protegió, pero ella quedó inconsciente con una herida en el cuello. '
            + 'Desde entonces olvida muchísimas cosas, y se escribe en la mano los nombres de sus amigas.',
     },
     yuki: {
@@ -96,7 +96,7 @@ window.STORY = {
           ['narr', 'Al amanecer, una niña de kimono azul se acercó a Sakura.'],
           ['sumiku', '¡Hola! ¡Soy Sumiku Zuki! Te vi pelear toda la noche, ¡fue increíble!', 'feliz'],
           ['sakura', '...¿No me tienes miedo? Tengo ojos de demonio. Soy... rara.', 'triste'],
-          ['sumiku', 'Yo también tengo una gotita de sangre de demonio, aquí en mi cicatriz. Mi hermano Kaito me salvó... pero desde entonces se me olvida todo.', 'normal'],
+          ['sumiku', '¿Ves esta cicatriz? Un demonio me atacó. Mi hermano Kaito me salvó... pero desde ese día se me olvida todo.', 'normal'],
           ['sumiku', 'Pero lo que siento nunca se me olvida. ¡Y tu corazón es buenísimo!', 'feliz'],
           ['sumiku', '¡Desde hoy somos amigas! Me escribo tu nombre en la mano... ¿cómo era? ¿Sakuri?', 'sorpresa'],
           ['sakura', '...Sakura.', 'normal'],
@@ -118,7 +118,7 @@ window.STORY = {
         lines: [
           ['akaitsuki', 'Je, je... ¿Tú eres la cazadora de la que todos hablan?'],
           ['sakura', '¿Quién eres tú?', 'sorpresa'],
-          ['akaitsuki', 'Soy Akaitsuki, el Demonio de la Luna Carmesí. Y tú llevas MI sangre, pequeña.'],
+          ['akaitsuki', 'Soy Akaitsuki, el Demonio de la Luna Carmesí. Y tú llevas sangre de demonio, pequeña. Puedo olerla.'],
           ['sakura', '¿Q-qué...?', 'sorpresa'],
         ] },
       { scene: 'talk', bg: 'luna roja',

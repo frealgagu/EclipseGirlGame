@@ -5,7 +5,7 @@
 ## Personajes
 
 - **Sakura** 🌸: 14 años. Pelo rosado como algodón de azúcar, un ojo azul y uno rosado, siempre de rosa. Es **mitad demonio** desde que una gotita de sangre cayó en un cortecito de su dedo. No recuerda esa noche, y desde entonces es más **seria**. Pelea con **bumeranes rosados** y la **Respiración del Cerezo**.
-- **Sumiku Zuki** 🌫️: **11 años**. Kimono azul oscuro con copos de nieve y una **cicatriz en el cuello**. Es muy **amable** y **súper feliz**, pero tiene **problemas de memoria**: de chiquita, en su casa la trataban mal, y un demonio la atacó. Su hermano mayor **Kaito** la protegió, pero cayó **sangre de demonio** en su herida y desde entonces olvida muchísimas cosas. Se escribe los nombres de sus amigas en la mano para no olvidarlos. Pelea con una **katana** y la **Respiración de la Niebla**. *(Historia escrita por su autora: ver `personajes/sumiku.md`.)*
+- **Sumiku Zuki** 🌫️: **11 años**. Kimono azul oscuro con copos de nieve y una **cicatriz en el cuello**. Es muy **amable** y **súper feliz**, pero tiene **problemas de memoria**: de chiquita, en su casa la trataban mal, y un demonio la atacó. Su hermano mayor **Kaito** (vivo, cazador de demonios) la protegió, pero ella quedó inconsciente y desde entonces olvida muchísimas cosas. Se escribe los nombres de sus amigas en la mano para no olvidarlos. Pelea con una **katana** y la **Respiración de la Niebla**. *(Historia escrita por su autora: ver `personajes/sumiku.md`.)*
 - **Shirayuki (Yuki)** ❄️: 14 años. Nació en Japón y tiene **raíces colombianas** 🇯🇵🇨🇴. Pelo negro con mechas azules, kimono celeste. Es **seria y brava**. Un demonio le quitó a su familia y, más tarde, a su mejor amiga. Se hizo cazadora para que nadie más pase por lo mismo. Pelea con una **naginata** y la **Respiración de la Nieve**. *(Historia escrita por su autora: ver `personajes/shirayuki.md`.)*
 - **Akaitsuki** 🌕: el **Demonio de la Luna Carmesí**. Elegante, burlona y peligrosa. Solo tiene todo su poder cuando sale la luna roja.
 - **La familia de Sakura**: mamá, papá, la hermana mayor y la hermanita con su osito.
@@ -46,13 +46,13 @@ Peleó toda la noche. Cuando salió el sol, los demonios que quedaban **se quema
 
 Al día siguiente llegó al pueblo una niña con un kimono azul y una katana: **Sumiku Zuki**, de 11 años. Su familia, los **Zuki**, son cazadores de demonios muy estrictos, y la habían mandado a investigar los demonios del eclipse.
 
-Sumiku tenía una **cicatriz en el cuello**. Cuando era chiquita, en su casa la trataban mal: le gritaban y nunca la escuchaban, y por eso se le olvidaban las cosas. Una noche, un demonio olió esa herida y la atacó. Su hermano mayor, **Kaito**, uno de los cazadores más fuertes, se puso delante para protegerla… pero una gota de **sangre de demonio** cayó en la herida de Sumiku. Se desmayó, y desde ese día **olvida muchísimas cosas**. Kaito sobrevivió, y sigue cazando demonios lejos de casa; es la persona que Sumiku más quiere en el mundo.
+Sumiku tenía una **cicatriz en el cuello**. Cuando era chiquita, en su casa la trataban mal: le gritaban y nunca la escuchaban, y por eso se le olvidaban las cosas. Una noche, un demonio olió esa herida y la atacó. Su hermano mayor, **Kaito**, uno de los cazadores más fuertes, se puso delante para protegerla… pero el demonio alcanzó a herir a Sumiku en el cuello. Se desmayó, y desde ese día **olvida muchísimas cosas**. Kaito sobrevivió, y sigue cazando demonios lejos de casa; es la persona que Sumiku más quiere en el mundo.
 
 Por eso Sumiku se escribe en la mano los nombres de las personas que quiere. Y aunque olvide casi todo, nunca dejó de ser amable.
 
 Esa noche Sumiku vio a Sakura pelear… y vio sus **ojos de demonio** brillando.
 
-> **Sumiku (pensando):** Mi familia dice que todos los demonios son malos. Que hay que cazarlos a todos… Aunque yo también llevo una gotita de sangre de demonio, y no soy mala… creo. ¿O sí? Ay, no me acuerdo.
+> **Sumiku (pensando):** Mi familia dice que todos los demonios son malos. Que hay que cazarlos a todos… Pero ella me salvó a ese gatito… Los demonios no hacen eso. ¿O sí? Ay, no me acuerdo.
 
 Pero entonces vio a Sakura lanzarse para salvar a un gatito de un demonio, aunque eso la lastimó.
 
@@ -95,7 +95,7 @@ La tercera noche, la luna se puso **roja como la sangre**. Apareció Akaitsuki.
 
 > **Akaitsuki:** Je, je… Así que tú eres la cazadora de la que todos hablan.
 > **Sakura:** ¿Quién eres tú?
-> **Akaitsuki:** Soy Akaitsuki, el Demonio de la Luna Carmesí. Y tú… tú llevas **mi sangre**, pequeña.
+> **Akaitsuki:** Soy Akaitsuki, el Demonio de la Luna Carmesí. Y tú… tú llevas **sangre de demonio**, pequeña. Puedo olerla. ✏️ *(No es sangre de Akaitsuki: ¿de qué demonio es?)*
 > **Sakura:** ¿Q-qué…?
 > **Akaitsuki:** Escondí esa gotita en tu casa hace muchos años. Quería una hija demonio que me sirviera. ¡Y aquí estás!
 

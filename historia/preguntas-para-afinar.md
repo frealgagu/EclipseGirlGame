@@ -10,7 +10,7 @@ Estas son cosas que **ustedes** deberían decidir. Respondan las que quieran y c
 ## Sumiku 🌫️
 4. ✅ Su hermano es **Kaito Zuki**: sigue vivo y es cazador de demonios. Falta saber cómo es (edad, pelo, ropa, arma, respiración) para dibujarlo. En el borrador aparece al final diciéndole que está orgulloso de ella.
 5. ¿Cómo se llama su mamá? ¿La familia Zuki cambia al final y le pide perdón (así quedó en el borrador)?
-5b. Sumiku también tiene sangre de demonio en su herida, como Sakura. ¿Es sangre de **Akaitsuki**? ¿Su cicatriz brilla cuando Akaitsuki está cerca?
+5b. ✅ Solo Sakura tiene sangre de demonio (Sumiku no), y esa sangre **no es de Akaitsuki**. Entonces: ¿de qué demonio es la gotita que cayó en el dedo de Sakura? ¿Por qué estaba escondida en el techo de su casa?
 5c. ¿Les gusta la idea de que se escriba los nombres de sus amigas en la mano para no olvidarlos?
 6. ¿Su arma es la katana o quieren otra?
 
