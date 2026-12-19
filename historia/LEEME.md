@@ -6,7 +6,7 @@ Aquí está **la historia completa inventada** para que la lean, la cambien y la
 |---|---|
 | `historia-completa.md` | La historia contada capítulo por capítulo, con los diálogos. **Empiecen por aquí.** |
 | `escenas-para-imagenes.md` | Cada escena importante con su **prompt listo para copiar y pegar en Gemini**. |
-| `personajes/` | Las historias **originales** que escribieron las autoras (por ejemplo, la de Shirayuki). |
+| `personajes/` | Las historias **originales** que escribieron las autoras (la de Shirayuki y la de Sumiku). |
 | `preguntas-para-afinar.md` | Cosas que ustedes tienen que decidir (nombres, secretos, la cuarta chica…). |
 
 ## Cómo usarla

@@ -44,14 +44,15 @@ window.STORY = {
     },
     sumiku: {
       name: 'Sumiku',
-      look: 'Pelo negro largo. Kimono azul oscuro con copos de nieve. Adorno de copo de nieve en el pelo. Ojos gris azulado.',
+      look: '11 años. Pelo negro largo. Kimono azul oscuro con copos de nieve. Adorno de copo de nieve en el pelo. Ojos gris azulado. Cicatriz en el cuello.',
       portrait: 'img/sumiku-portrait.png',
       card: 'img/carta-sumiku.jpg',   // dibujo original para los diálogos (recuadro de manga)
       // Bases anime propias (PNG con fondo transparente). Ejemplo:
       // images: { normal: 'img/personajes/sumiku/normal.png', feliz: 'img/personajes/sumiku/feliz.png' },
       images: {},
-      story: 'Toda su familia era de cazadores de demonios y estaba muy en contra de ellos, porque los demonios hacían mucho mal. '
-           + 'Ella decidió ser cazadora también, pero sin dejar de ser quien es por dentro. Por eso es tan feliz.',
+      story: 'Sumiku Zuki tiene 11 años y es muy amable. De chiquita, en su casa la trataban mal y se le olvidaban las cosas. '
+           + 'Un demonio la atacó y su hermano mayor Kaito la protegió, pero cayó sangre de demonio en la herida de su cuello. '
+           + 'Desde entonces olvida muchísimas cosas, y se escribe en la mano los nombres de sus amigas.',
     },
     yuki: {
       name: 'Shirayuki',
@@ -92,11 +93,14 @@ window.STORY = {
     2: [
       { scene: 'talk', bg: 'noche', chars: [{ id: 'sakura', pos: 'izq', expr: 'cansada' }, { id: 'sumiku', pos: 'der', expr: 'feliz' }],
         lines: [
-          ['narr', 'Al amanecer, una chica de kimono azul se acercó a Sakura.'],
-          ['sumiku', '¡Hola! ¡Soy Sumiku! Te vi pelear toda la noche, ¡fue increíble!', 'feliz'],
+          ['narr', 'Al amanecer, una niña de kimono azul se acercó a Sakura.'],
+          ['sumiku', '¡Hola! ¡Soy Sumiku Zuki! Te vi pelear toda la noche, ¡fue increíble!', 'feliz'],
           ['sakura', '...¿No me tienes miedo? Tengo ojos de demonio. Soy... rara.', 'triste'],
-          ['sumiku', 'Yo no veo con los ojos, veo con el corazón. ¡Y el tuyo es buenísimo!', 'feliz'],
-          ['sumiku', '¡Desde hoy somos amigas! Yo cuido la otra calle, ¿sí?', 'feliz'],
+          ['sumiku', 'Yo también tengo una gotita de sangre de demonio, aquí en mi cicatriz. Desde entonces se me olvida todo.', 'normal'],
+          ['sumiku', 'Pero lo que siento nunca se me olvida. ¡Y tu corazón es buenísimo!', 'feliz'],
+          ['sumiku', '¡Desde hoy somos amigas! Me escribo tu nombre en la mano... ¿cómo era? ¿Sakuri?', 'sorpresa'],
+          ['sakura', '...Sakura.', 'normal'],
+          ['sumiku', '¡Sakura! ¡Listo, ya no se me olvida! Yo cuido la otra calle, ¿sí?', 'feliz'],
         ] },
     ],
     // Capítulos 4 y 5 · Yuki y la primera luna roja

@@ -5,7 +5,7 @@
 ## Personajes
 
 - **Sakura** 🌸: 14 años. Pelo rosado como algodón de azúcar, un ojo azul y uno rosado, siempre de rosa. Es **mitad demonio** desde que una gotita de sangre cayó en un cortecito de su dedo. No recuerda esa noche, y desde entonces es más **seria**. Pelea con **bumeranes rosados** y la **Respiración del Cerezo**.
-- **Sumiku** 🌫️: 14 años. Kimono azul oscuro con copos de nieve. Toda su familia, los **Kirigaya**, son cazadores de demonios y odian a todos los demonios. Ella decidió ser cazadora **sin dejar de ser quien es por dentro**, y por eso es **súper feliz**. Pelea con una **katana** y la **Respiración de la Niebla**.
+- **Sumiku Zuki** 🌫️: **11 años**. Kimono azul oscuro con copos de nieve y una **cicatriz en el cuello**. Es muy **amable** y **súper feliz**, pero tiene **problemas de memoria**: de chiquita, en su casa la trataban mal, y un demonio la atacó. Su hermano mayor **Kaito** la protegió, pero cayó **sangre de demonio** en su herida y desde entonces olvida muchísimas cosas. Se escribe los nombres de sus amigas en la mano para no olvidarlos. Pelea con una **katana** y la **Respiración de la Niebla**. *(Historia escrita por su autora: ver `personajes/sumiku.md`.)*
 - **Shirayuki (Yuki)** ❄️: 14 años. Nació en Japón y tiene **raíces colombianas** 🇯🇵🇨🇴. Pelo negro con mechas azules, kimono celeste. Es **seria y brava**. Un demonio le quitó a su familia y, más tarde, a su mejor amiga. Se hizo cazadora para que nadie más pase por lo mismo. Pelea con una **naginata** y la **Respiración de la Nieve**. *(Historia escrita por su autora: ver `personajes/shirayuki.md`.)*
 - **Akaitsuki** 🌕: el **Demonio de la Luna Carmesí**. Elegante, burlona y peligrosa. Solo tiene todo su poder cuando sale la luna roja.
 - **La familia de Sakura**: mamá, papá, la hermana mayor y la hermanita con su osito.
@@ -44,11 +44,15 @@ Peleó toda la noche. Cuando salió el sol, los demonios que quedaban **se quema
 
 ## Capítulo 3 · Sumiku, la cazadora feliz
 
-Al día siguiente llegó al pueblo una chica con un kimono azul y una katana: **Sumiku Kirigaya**. Su familia la había mandado a investigar los demonios del eclipse.
+Al día siguiente llegó al pueblo una niña con un kimono azul y una katana: **Sumiku Zuki**, de 11 años. Su familia, los **Zuki**, son cazadores de demonios muy estrictos, y la habían mandado a investigar los demonios del eclipse.
+
+Sumiku tenía una **cicatriz en el cuello**. Cuando era chiquita, en su casa la trataban mal: le gritaban y nunca la escuchaban, y por eso se le olvidaban las cosas. Una noche, un demonio olió esa herida y la atacó. Su hermano mayor, **Kaito**, uno de los cazadores más fuertes, se puso delante para protegerla… pero una gota de **sangre de demonio** cayó en la herida de Sumiku. Se desmayó, y desde ese día **olvida muchísimas cosas**.
+
+Por eso Sumiku se escribe en la mano los nombres de las personas que quiere. Y aunque olvide casi todo, nunca dejó de ser amable.
 
 Esa noche Sumiku vio a Sakura pelear… y vio sus **ojos de demonio** brillando.
 
-> **Sumiku (pensando):** Mi familia dice que todos los demonios son malos. Que hay que cazarlos a todos…
+> **Sumiku (pensando):** Mi familia dice que todos los demonios son malos. Que hay que cazarlos a todos… Aunque yo también llevo una gotita de sangre de demonio, y no soy mala… creo. ¿O sí? Ay, no me acuerdo.
 
 Pero entonces vio a Sakura lanzarse para salvar a un gatito de un demonio, aunque eso la lastimó.
 
@@ -56,7 +60,9 @@ Pero entonces vio a Sakura lanzarse para salvar a un gatito de un demonio, aunqu
 > **Sakura:** …Sakura. ¿No me tienes miedo? Soy… rara.
 > **Sumiku:** ¿Miedo? ¡Para nada! Yo no veo con los ojos, veo con el corazón. ¡Y el tuyo es buenísimo!
 > **Sakura:** …
-> **Sumiku:** Tu secreto está a salvo conmigo. ¡Desde hoy somos amigas!
+> **Sumiku:** Tu secreto está a salvo conmigo. ¡Desde hoy somos amigas! *(saca un pincel y escribe "SAKURA" en su mano)* Así no se me olvida.
+> **Sakura:** ¿Por qué te escribes en la mano?
+> **Sumiku:** Porque se me olvidan las cosas. ¡Pero lo que siento nunca se me olvida!
 
 Por primera vez en un año, Sakura casi sonrió.
 
@@ -133,10 +139,10 @@ Recordó **lo que de verdad pasó**: aquella noche le salieron cuernos y garras,
 
 > **Sakura:** Ahora me acuerdo… Me ardía… pero era yo. ¡Soy Sakura! ¡Y nunca seré tuya!
 
-Entonces llegaron los **Kirigaya**, la familia de Sumiku, y vieron los ojos de demonio de Sakura. La mamá de Sumiku levantó su espada.
+Entonces llegaron los **Zuki**, la familia de Sumiku, y vieron los ojos de demonio de Sakura. La mamá de Sumiku levantó su espada.
 
 > **Mamá de Sumiku:** ¡Apártate, Sumiku! ¡Es un demonio!
-> **Sumiku:** ¡No! ¡Ella es mi amiga! Ustedes me enseñaron a proteger a la gente… ¡y ella protege a la gente!
+> **Sumiku:** ¡No! ¡Ella es mi amiga! Ustedes nunca me escuchan… ¡pero hoy sí me van a escuchar! Ella protege a la gente, igual que Kaito me protegió a mí.
 
 La familia dudó. Akaitsuki aprovechó y se escapó otra vez.
 
@@ -172,7 +178,7 @@ Shirayuki miró el cielo naranja y pensó en su familia y en su mejor amiga.
 > **Sumiku:** ¡Y eres nuestra amiga! Eso es lo que importa.
 > **Yuki:** Sí. Lo que importa es lo que llevas dentro.
 
-La familia de Sumiku se acercó a Sakura y le hizo una reverencia: *"Hoy aprendimos algo. Gracias, Sakura."*
+La familia de Sumiku se acercó a Sakura y le hizo una reverencia: *"Hoy aprendimos algo. Gracias, Sakura."* Luego la mamá abrazó a Sumiku por primera vez en mucho tiempo: *"Perdónanos, hija. Desde hoy te vamos a escuchar."* Sumiku no se escribió eso en la mano… porque supo que nunca lo iba a olvidar.
 
 Esa mañana, Sakura volvió a casa y le contó todo a su familia. Todos la abrazaron. *(Ya hay imágenes de esta parte: `arte/referencias/estilo-comic-pagina-final.jpg`.)*
 

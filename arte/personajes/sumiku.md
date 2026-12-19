@@ -1,14 +1,14 @@
-# 🌫️ Sumiku
+# 🌫️ Sumiku Zuki
 
 **Referencia para adjuntar:** `referencias/sumiku-referencia.jpg` (la del kimono azul, a la izquierda en `las-tres.jpg`).
 
 ## Descripción fija (copiar siempre igual)
 
 ```
-Sumiku: chica anime de unos 14 años, cazadora de demonios de una familia de cazadores.
+Sumiku: niña anime de 11 años (más bajita que sus amigas), cazadora de demonios de una familia de cazadores.
 Pelo negro muy largo y liso, con flequillo, y un adorno de copo de nieve blanco en el pelo.
-Ojos gris azulado.
-Personalidad: súper feliz, alegre y con buen corazón.
+Ojos gris azulado. Una pequeña cicatriz en el lado del cuello.
+Personalidad: muy amable, súper feliz y un poco despistada (olvida muchas cosas).
 Usa la Respiración de la Niebla.
 ```
 
@@ -38,6 +38,7 @@ Empieza cada uno con: `[ESTILO] + [DESCRIPCIÓN FIJA] + [ATUENDO] + [bloque de r
 | `sumiku-triste.png` | `Expresión triste, mirando hacia abajo, con los ojos brillantes.` |
 | `sumiku-enojada.png` | `Expresión decidida y valiente, cejas fruncidas, mano en la empuñadura de la katana.` |
 | `sumiku-sorpresa.png` | `Muy sorprendida, ojos muy abiertos, boca abierta.` |
+| `sumiku-olvido.png` | `Confundida y sonriendo, con un dedo en la mejilla, mirando la palma de su mano donde tiene una mancha de tinta. Signos de interrogación pequeños alrededor.` |
 | `sumiku-cansada.png` | `Cansada pero sonriente, con una gotita de sudor.` |
 | `sumiku-dolor.png` | `Gesto de dolor, un ojo cerrado, apretando los dientes.` |
 | `sumiku-brillo.png` | `Usando su poder: la rodea una niebla plateada brillante, los ojos le brillan, la katana desenvainada envuelta en niebla.` |

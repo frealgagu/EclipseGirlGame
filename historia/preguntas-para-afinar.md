@@ -8,8 +8,10 @@ Estas son cosas que **ustedes** deberían decidir. Respondan las que quieran y c
 3. ¿Sakura puede usar su lado demonio para hacerse más fuerte, o le da miedo?
 
 ## Sumiku 🌫️
-4. ¿Cómo se llama su mamá? ¿Y alguien más de la familia Kirigaya (un abuelo, un hermano)?
-5. ¿Por qué Sumiku piensa distinto a su familia? ¿Le pasó algo cuando era chiquita?
+4. Su hermano se llama **Kaito Zuki** (nombre inventado para no usar el de Demon Slayer). ¿Les gusta, o prefieren otro? ¿Kaito sigue vivo, o murió protegiéndola?
+5. ¿Cómo se llama su mamá? ¿La familia Zuki cambia al final y le pide perdón (así quedó en el borrador)?
+5b. Sumiku también tiene sangre de demonio en su herida, como Sakura. ¿Es sangre de **Akaitsuki**? ¿Su cicatriz brilla cuando Akaitsuki está cerca?
+5c. ¿Les gusta la idea de que se escriba los nombres de sus amigas en la mano para no olvidarlos?
 6. ¿Su arma es la katana o quieren otra?
 
 ## Shirayuki (Yuki) ❄️

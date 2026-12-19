@@ -174,7 +174,7 @@ const CHARS = {
     fx: { parts: ['#ffb3d6', '#ff8fc4', '#ffffff'], ptype: 'petal', main: '#ff5fa2', glow: '255,80,160', light: '255,190,225', ghost: '#ff7ab8', bar: ['#ff5fa2', '#ffd6ea'], corona: ['255,235,245', '255,120,190', '255,80,160'] },
   },
   sumiku: {
-    id: 'sumiku', name: 'Sumiku', kanji: '霧', voice: 760, title: 'Hija de cazadores, súper feliz',
+    id: 'sumiku', name: 'Sumiku', kanji: '霧', voice: 760, title: 'Muy amable y feliz, aunque olvida cosas',
     breath: 'Respiración de la Niebla', weapon: 'katana', weaponName: 'Katana',
     forms: ['Velo de Niebla', 'Paso Nebuloso', 'Eclipse de Niebla'],
     desc: 'Pega más fuerte con su katana. Su onda de niebla atraviesa a todos los demonios.',

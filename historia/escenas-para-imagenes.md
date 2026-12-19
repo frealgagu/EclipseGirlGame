@@ -70,6 +70,19 @@ Escena: Sakura de pie en la puerta de su casa, de noche, con sus bumeranes listo
 
 ## Capítulo 3 · Sumiku, la cazadora feliz
 
+### 3.0 El recuerdo de Sumiku (Kaito la protege)
+
+📎 Adjuntar: `sumiku-referencia.jpg`
+
+```
+Ilustración anime de alta calidad, estilo manga shōjo moderno, muy detallada, colores suaves y brillantes, iluminación mágica, ojos grandes y expresivos. Ambientación del Japón tradicional con toque de fantasía. Ropa recatada, apta para todo público. Sin texto ni letras en la imagen. Formato horizontal 16:9.
+
+Sumiku de pequeña: niña anime de unos 7 años, pelo negro largo y liso con flequillo, adorno de copo de nieve blanco, ojos gris azulado, kimono azul marino con copos de nieve, una herida pequeña en el cuello.
+Kaito: chico anime de unos 17 años, hermano mayor de Sumiku, pelo negro corto, mirada valiente, kimono de cazador gris oscuro con detalles plateados y una katana.
+
+Escena: De noche en un bosque con niebla, Kaito se pone delante de la pequeña Sumiku con los brazos abiertos y la katana en alto para protegerla de una sombra de demonio con ojos rojos. Una sola gotita roja brillante cae hacia el cuello de Sumiku. Ambiente de recuerdo, colores un poco apagados, bordes difuminados. Sin sangre explícita.
+```
+
 ### 3.1 Llega Sumiku
 
 📎 Adjuntar: `sumiku-referencia.jpg`
@@ -77,7 +90,7 @@ Escena: Sakura de pie en la puerta de su casa, de noche, con sus bumeranes listo
 ```
 Ilustración anime de alta calidad, estilo manga shōjo moderno, muy detallada, colores suaves y brillantes, iluminación mágica, ojos grandes y expresivos. Ambientación del Japón tradicional con toque de fantasía. Ropa recatada, apta para todo público. Sin texto ni letras en la imagen. Formato horizontal 16:9.
 
-Sumiku: chica anime de 14 años, pelo negro largo y liso con flequillo, adorno de copo de nieve blanco en el pelo, ojos gris azulado, siempre sonriente, kimono azul marino con copos de nieve blancos, katana con empuñadura azul.
+Sumiku: niña anime de 11 años (más bajita que sus amigas), pelo negro largo y liso con flequillo, adorno de copo de nieve blanco en el pelo, ojos gris azulado, siempre sonriente, una pequeña cicatriz en el cuello, kimono azul marino con copos de nieve blancos, katana con empuñadura azul.
 
 Escena: Sumiku llegando al pueblo de día por un camino con cerezos, saludando alegremente con la mano, con una mochila de viaje. Pétalos en el aire.
 ```
@@ -90,7 +103,7 @@ Escena: Sumiku llegando al pueblo de día por un camino con cerezos, saludando a
 Ilustración anime de alta calidad, estilo manga shōjo moderno, muy detallada, colores suaves y brillantes, iluminación mágica, ojos grandes y expresivos. Ambientación del Japón tradicional con toque de fantasía. Ropa recatada, apta para todo público. Sin texto ni letras en la imagen. Formato horizontal 16:9.
 
 Sakura: chica anime de 14 años, pelo rosado muy largo y esponjoso como algodón de azúcar, ojo DERECHO azul y ojo IZQUIERDO rosado, flores de cerezo en el pelo, kimono rosado con corazones y flores de cerezo, dos bumeranes rosados en forma de V.
-Sumiku: chica anime de 14 años, pelo negro largo y liso con flequillo, adorno de copo de nieve blanco en el pelo, ojos gris azulado, siempre sonriente, kimono azul marino con copos de nieve blancos, katana con empuñadura azul.
+Sumiku: niña anime de 11 años (más bajita que sus amigas), pelo negro largo y liso con flequillo, adorno de copo de nieve blanco en el pelo, ojos gris azulado, siempre sonriente, una pequeña cicatriz en el cuello, kimono azul marino con copos de nieve blancos, katana con empuñadura azul.
 
 Escena: De noche en una calle con faroles, Sakura abraza a un gatito blanco para protegerlo mientras lanza un bumerán contra un demonio. Sus ojos brillan. Al fondo, escondida detrás de un muro, Sumiku la mira con sorpresa.
 ```
@@ -103,9 +116,9 @@ Escena: De noche en una calle con faroles, Sakura abraza a un gatito blanco para
 Ilustración anime de alta calidad, estilo manga shōjo moderno, muy detallada, colores suaves y brillantes, iluminación mágica, ojos grandes y expresivos. Ambientación del Japón tradicional con toque de fantasía. Ropa recatada, apta para todo público. Sin texto ni letras en la imagen. Formato horizontal 16:9.
 
 Sakura: chica anime de 14 años, pelo rosado muy largo y esponjoso como algodón de azúcar, ojo DERECHO azul y ojo IZQUIERDO rosado, flores de cerezo en el pelo, kimono rosado con corazones y flores de cerezo, dos bumeranes rosados en forma de V.
-Sumiku: chica anime de 14 años, pelo negro largo y liso con flequillo, adorno de copo de nieve blanco en el pelo, ojos gris azulado, siempre sonriente, kimono azul marino con copos de nieve blancos, katana con empuñadura azul.
+Sumiku: niña anime de 11 años (más bajita que sus amigas), pelo negro largo y liso con flequillo, adorno de copo de nieve blanco en el pelo, ojos gris azulado, siempre sonriente, una pequeña cicatriz en el cuello, kimono azul marino con copos de nieve blancos, katana con empuñadura azul.
 
-Escena: Sakura y Sumiku sentadas en un tejado bajo la luna. Sumiku sonríe enorme y le tiende la mano. Sakura, tímida y seria, casi sonríe. Ambiente cálido y tierno.
+Escena: Sakura y Sumiku sentadas en un tejado bajo la luna. Sumiku sonríe enorme y le muestra la palma de su mano, donde escribió con tinta el nombre de su nueva amiga (una mancha de tinta, sin letras legibles). Sakura, tímida y seria, casi sonríe. Ambiente cálido y tierno.
 ```
 
 ---
@@ -173,7 +186,7 @@ Escena: Akaitsuki flotando sobre los tejados frente a una enorme luna roja, señ
 Ilustración anime de alta calidad, estilo manga shōjo moderno, muy detallada, colores suaves y brillantes, iluminación mágica, ojos grandes y expresivos. Ambientación del Japón tradicional con toque de fantasía. Ropa recatada, apta para todo público. Sin texto ni letras en la imagen. Formato horizontal 16:9.
 
 Sakura: chica anime de 14 años, pelo rosado muy largo y esponjoso como algodón de azúcar, ojo DERECHO azul y ojo IZQUIERDO rosado, flores de cerezo en el pelo, kimono rosado con corazones y flores de cerezo, dos bumeranes rosados en forma de V.
-Sumiku: chica anime de 14 años, pelo negro largo y liso con flequillo, adorno de copo de nieve blanco en el pelo, ojos gris azulado, siempre sonriente, kimono azul marino con copos de nieve blancos, katana con empuñadura azul.
+Sumiku: niña anime de 11 años (más bajita que sus amigas), pelo negro largo y liso con flequillo, adorno de copo de nieve blanco en el pelo, ojos gris azulado, siempre sonriente, una pequeña cicatriz en el cuello, kimono azul marino con copos de nieve blancos, katana con empuñadura azul.
 Yuki (Shirayuki): chica anime de 14 años, japonesa con raíces colombianas, pelo negro largo con mechas azules en las puntas, adorno plateado en el pelo, ojos azules intensos, expresión seria, kimono celeste y blanco con copos de nieve y haori blanco, naginata con hoja de hielo.
 
 Escena: Yuki cae del cielo apuntando su naginata de hielo hacia Sakura, que tiene los ojos brillando. Sumiku se mete en medio con los brazos abiertos para detenerla. Luna roja al fondo. Escena dinámica.
@@ -191,7 +204,7 @@ Escena: Yuki cae del cielo apuntando su naginata de hielo hacia Sakura, que tien
 Ilustración anime de alta calidad, estilo manga shōjo moderno, muy detallada, colores suaves y brillantes, iluminación mágica, ojos grandes y expresivos. Ambientación del Japón tradicional con toque de fantasía. Ropa recatada, apta para todo público. Sin texto ni letras en la imagen. Formato horizontal 16:9.
 
 Sakura: chica anime de 14 años, pelo rosado muy largo y esponjoso como algodón de azúcar, ojo DERECHO azul y ojo IZQUIERDO rosado, flores de cerezo en el pelo, kimono rosado con corazones y flores de cerezo, dos bumeranes rosados en forma de V.
-Sumiku: chica anime de 14 años, pelo negro largo y liso con flequillo, adorno de copo de nieve blanco en el pelo, ojos gris azulado, siempre sonriente, kimono azul marino con copos de nieve blancos, katana con empuñadura azul.
+Sumiku: niña anime de 11 años (más bajita que sus amigas), pelo negro largo y liso con flequillo, adorno de copo de nieve blanco en el pelo, ojos gris azulado, siempre sonriente, una pequeña cicatriz en el cuello, kimono azul marino con copos de nieve blancos, katana con empuñadura azul.
 Yuki (Shirayuki): chica anime de 14 años, japonesa con raíces colombianas, pelo negro largo con mechas azules en las puntas, adorno plateado en el pelo, ojos azules intensos, expresión seria, kimono celeste y blanco con copos de nieve y haori blanco, naginata con hoja de hielo.
 
 Escena: Dojo japonés de madera de día. Sumiku entrena feliz con su katana, Sakura practica con los bumeranes, y Yuki está apartada con los brazos cruzados, mirando a Sakura con desconfianza.
@@ -260,7 +273,7 @@ Escena: Sakura transformada: el pelo rosado flota, sus dos ojos brillan (azul y 
 Ilustración anime de alta calidad, estilo manga shōjo moderno, muy detallada, colores suaves y brillantes, iluminación mágica, ojos grandes y expresivos. Ambientación del Japón tradicional con toque de fantasía. Ropa recatada, apta para todo público. Sin texto ni letras en la imagen. Formato horizontal 16:9.
 
 Sakura: chica anime de 14 años, pelo rosado muy largo y esponjoso como algodón de azúcar, ojo DERECHO azul y ojo IZQUIERDO rosado, flores de cerezo en el pelo, kimono rosado con corazones y flores de cerezo, dos bumeranes rosados en forma de V.
-Sumiku: chica anime de 14 años, pelo negro largo y liso con flequillo, adorno de copo de nieve blanco en el pelo, ojos gris azulado, siempre sonriente, kimono azul marino con copos de nieve blancos, katana con empuñadura azul.
+Sumiku: niña anime de 11 años (más bajita que sus amigas), pelo negro largo y liso con flequillo, adorno de copo de nieve blanco en el pelo, ojos gris azulado, siempre sonriente, una pequeña cicatriz en el cuello, kimono azul marino con copos de nieve blancos, katana con empuñadura azul.
 La familia de Sumiku: cazadores de demonios con kimonos azul oscuro y espadas, una mamá seria con el pelo negro recogido.
 
 Escena: Sumiku con los brazos abiertos delante de Sakura, protegiéndola de su propia familia de cazadores, que levantan sus espadas. Sumiku tiene lágrimas pero está firme.
@@ -278,7 +291,7 @@ Escena: Sumiku con los brazos abiertos delante de Sakura, protegiéndola de su p
 Ilustración anime de alta calidad, estilo manga shōjo moderno, muy detallada, colores suaves y brillantes, iluminación mágica, ojos grandes y expresivos. Ambientación del Japón tradicional con toque de fantasía. Ropa recatada, apta para todo público. Sin texto ni letras en la imagen. Formato horizontal 16:9.
 
 Sakura: chica anime de 14 años, pelo rosado muy largo y esponjoso como algodón de azúcar, ojo DERECHO azul y ojo IZQUIERDO rosado, flores de cerezo en el pelo, kimono rosado con corazones y flores de cerezo, dos bumeranes rosados en forma de V.
-Sumiku: chica anime de 14 años, pelo negro largo y liso con flequillo, adorno de copo de nieve blanco en el pelo, ojos gris azulado, siempre sonriente, kimono azul marino con copos de nieve blancos, katana con empuñadura azul.
+Sumiku: niña anime de 11 años (más bajita que sus amigas), pelo negro largo y liso con flequillo, adorno de copo de nieve blanco en el pelo, ojos gris azulado, siempre sonriente, una pequeña cicatriz en el cuello, kimono azul marino con copos de nieve blancos, katana con empuñadura azul.
 Yuki (Shirayuki): chica anime de 14 años, japonesa con raíces colombianas, pelo negro largo con mechas azules en las puntas, adorno plateado en el pelo, ojos azules intensos, expresión seria, kimono celeste y blanco con copos de nieve y haori blanco, naginata con hoja de hielo.
 
 Escena: Vista en tres partes de un pueblo japonés de noche durante un eclipse: Sakura pelea en una calle con pétalos rosados, Sumiku en otra calle con niebla plateada, Yuki en otra calle con nieve. Todas rodeadas de demonios.
@@ -292,7 +305,7 @@ Escena: Vista en tres partes de un pueblo japonés de noche durante un eclipse: 
 Ilustración anime de alta calidad, estilo manga shōjo moderno, muy detallada, colores suaves y brillantes, iluminación mágica, ojos grandes y expresivos. Ambientación del Japón tradicional con toque de fantasía. Ropa recatada, apta para todo público. Sin texto ni letras en la imagen. Formato horizontal 16:9.
 
 Sakura: chica anime de 14 años, pelo rosado muy largo y esponjoso como algodón de azúcar, ojo DERECHO azul y ojo IZQUIERDO rosado, flores de cerezo en el pelo, kimono rosado con corazones y flores de cerezo, dos bumeranes rosados en forma de V.
-Sumiku: chica anime de 14 años, pelo negro largo y liso con flequillo, adorno de copo de nieve blanco en el pelo, ojos gris azulado, siempre sonriente, kimono azul marino con copos de nieve blancos, katana con empuñadura azul.
+Sumiku: niña anime de 11 años (más bajita que sus amigas), pelo negro largo y liso con flequillo, adorno de copo de nieve blanco en el pelo, ojos gris azulado, siempre sonriente, una pequeña cicatriz en el cuello, kimono azul marino con copos de nieve blancos, katana con empuñadura azul.
 Yuki (Shirayuki): chica anime de 14 años, japonesa con raíces colombianas, pelo negro largo con mechas azules en las puntas, adorno plateado en el pelo, ojos azules intensos, expresión seria, kimono celeste y blanco con copos de nieve y haori blanco, naginata con hoja de hielo.
 Akaitsuki: demonio con forma de mujer alta y elegante, pelo blanco muy largo, dos cuernos negros curvos, piel pálida, ojos rojos brillantes, luna creciente roja en la frente, kimono carmesí con lunas doradas, sonrisa burlona, aura roja.
 
@@ -323,7 +336,7 @@ Escena: Al amanecer, Yuki mira el cielo naranja y rosado con lágrimas de felici
 Ilustración anime de alta calidad, estilo manga shōjo moderno, muy detallada, colores suaves y brillantes, iluminación mágica, ojos grandes y expresivos. Ambientación del Japón tradicional con toque de fantasía. Ropa recatada, apta para todo público. Sin texto ni letras en la imagen. Formato horizontal 16:9.
 
 Sakura: chica anime de 14 años, pelo rosado muy largo y esponjoso como algodón de azúcar, ojo DERECHO azul y ojo IZQUIERDO rosado, flores de cerezo en el pelo, kimono rosado con corazones y flores de cerezo, dos bumeranes rosados en forma de V.
-Sumiku: chica anime de 14 años, pelo negro largo y liso con flequillo, adorno de copo de nieve blanco en el pelo, ojos gris azulado, siempre sonriente, kimono azul marino con copos de nieve blancos, katana con empuñadura azul.
+Sumiku: niña anime de 11 años (más bajita que sus amigas), pelo negro largo y liso con flequillo, adorno de copo de nieve blanco en el pelo, ojos gris azulado, siempre sonriente, una pequeña cicatriz en el cuello, kimono azul marino con copos de nieve blancos, katana con empuñadura azul.
 Yuki (Shirayuki): chica anime de 14 años, japonesa con raíces colombianas, pelo negro largo con mechas azules en las puntas, adorno plateado en el pelo, ojos azules intensos, expresión seria, kimono celeste y blanco con copos de nieve y haori blanco, naginata con hoja de hielo.
 
 Escena: Sakura, Sumiku y Yuki juntas al amanecer en lo alto de una colina sobre el pueblo, abrazadas y sonriendo, con el sol saliendo detrás. Pétalos de cerezo en el aire. Sakura sonríe de verdad.
