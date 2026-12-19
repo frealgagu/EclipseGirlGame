@@ -12,7 +12,7 @@ Para que el juego sea **original** (sin nombres ni términos de Demon Slayer):
 
 | En el texto original | En el juego |
 |---|---|
-| Su hermano, personaje de Demon Slayer | **Kaito Zuki**, su hermano mayor, uno de los cazadores más fuertes ✏️ |
+| Su hermano, personaje de Demon Slayer | **Kaito Zuki**, su hermano mayor, uno de los cazadores más fuertes. **Sigue vivo.** |
 | "Pilar de la serpiente" | "uno de los cazadores más fuertes" |
 | Su familia la maltrataba | En su casa la trataban mal: le gritaban y nunca la escuchaban (contado suave, porque el juego es para chicas pequeñas) |
 

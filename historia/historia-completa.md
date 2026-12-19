@@ -46,7 +46,7 @@ Peleó toda la noche. Cuando salió el sol, los demonios que quedaban **se quema
 
 Al día siguiente llegó al pueblo una niña con un kimono azul y una katana: **Sumiku Zuki**, de 11 años. Su familia, los **Zuki**, son cazadores de demonios muy estrictos, y la habían mandado a investigar los demonios del eclipse.
 
-Sumiku tenía una **cicatriz en el cuello**. Cuando era chiquita, en su casa la trataban mal: le gritaban y nunca la escuchaban, y por eso se le olvidaban las cosas. Una noche, un demonio olió esa herida y la atacó. Su hermano mayor, **Kaito**, uno de los cazadores más fuertes, se puso delante para protegerla… pero una gota de **sangre de demonio** cayó en la herida de Sumiku. Se desmayó, y desde ese día **olvida muchísimas cosas**.
+Sumiku tenía una **cicatriz en el cuello**. Cuando era chiquita, en su casa la trataban mal: le gritaban y nunca la escuchaban, y por eso se le olvidaban las cosas. Una noche, un demonio olió esa herida y la atacó. Su hermano mayor, **Kaito**, uno de los cazadores más fuertes, se puso delante para protegerla… pero una gota de **sangre de demonio** cayó en la herida de Sumiku. Se desmayó, y desde ese día **olvida muchísimas cosas**. Kaito sobrevivió, y sigue cazando demonios lejos de casa; es la persona que Sumiku más quiere en el mundo.
 
 Por eso Sumiku se escribe en la mano los nombres de las personas que quiere. Y aunque olvide casi todo, nunca dejó de ser amable.
 
@@ -179,6 +179,8 @@ Shirayuki miró el cielo naranja y pensó en su familia y en su mejor amiga.
 > **Yuki:** Sí. Lo que importa es lo que llevas dentro.
 
 La familia de Sumiku se acercó a Sakura y le hizo una reverencia: *"Hoy aprendimos algo. Gracias, Sakura."* Luego la mamá abrazó a Sumiku por primera vez en mucho tiempo: *"Perdónanos, hija. Desde hoy te vamos a escuchar."* Sumiku no se escribió eso en la mano… porque supo que nunca lo iba a olvidar.
+
+Y detrás de la familia apareció **Kaito**, que había vuelto al oír lo del eclipse. Le revolvió el pelo a su hermanita: *"Estoy orgulloso de ti, Sumiku."* ✏️
 
 Esa mañana, Sakura volvió a casa y le contó todo a su familia. Todos la abrazaron. *(Ya hay imágenes de esta parte: `arte/referencias/estilo-comic-pagina-final.jpg`.)*
 
