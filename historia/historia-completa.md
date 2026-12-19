@@ -95,7 +95,7 @@ La tercera noche, la luna se puso **roja como la sangre**. Apareció Akaitsuki.
 
 > **Akaitsuki:** Je, je… Así que tú eres la cazadora de la que todos hablan.
 > **Sakura:** ¿Quién eres tú?
-> **Akaitsuki:** Soy Akaitsuki, el Demonio de la Luna Carmesí. Y tú… tú llevas **sangre de demonio**, pequeña. Puedo olerla. ✏️ *(No es sangre de Akaitsuki: ¿de qué demonio es?)*
+> **Akaitsuki:** Soy Akaitsuki, el Demonio de la Luna Carmesí. Y tú… tú llevas **sangre de demonio**, pequeña. Puedo olerla. *(No es sangre de Akaitsuki; de qué demonio era no importa.)*
 > **Sakura:** ¿Q-qué…?
 > **Akaitsuki:** Escondí esa gotita en tu casa hace muchos años. Quería una hija demonio que me sirviera. ¡Y aquí estás!
 
